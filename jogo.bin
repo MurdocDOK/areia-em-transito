@@ -1,0 +1,710 @@
+AREIA1 1 4
+LQBwD49x2CnLO7pC3tKTUF05kfKa7GL10JVroNkHfiwHxfjGMBGajjcHYuob/DCsSZlpl3d2DDVXGNuORXUt38pXCeMILv36nqmjUKZU07i9bNdVnycUK+59IU87VJlTUhuIZqKnyfov13W15sPcAeMH8MVETUWDMzP2cOeQUmScC0kIvevAwhsUP45TlmZYU6iSqzgEeMoP5a4wu9bs74dl0/+RSbpwcKnLXd0W/2vtZkQnbM/+8h93AztIRjBGpQgCK49GmqEbJJYXNtzpLJNqDiTA4miHw1chd9cNblpd/hWRen8UbqwcHFcwPDtaUNLzPPhGeSt/8lMwAxubnFcX//NHJon7rxzU/i0jKH1yOF/TgXopxotgDlazHpHkB/NkWf+7y67Qj3Rvu8YiZU1IylO8CrV7M2ghdneTT5uiY+8m9zX4qfI6N4ZNySPR5ngL/fstUSv/PZMpShIN78jjsKnV/StMEbnQXUycqWoE0y/IXc5wuiF3tBtQCzim
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Areia em Trânsito</title>
+<meta name="claude:search" content="Jogo de quebra-cabeça em português: um desenho feito de grãos de areia desaba enquanto carros, caminhões e ônibus de cada cor saem de um estacionamento congestionado para recolher a areia. São 10 fases com progresso salvo no aparelho, e o jogador pode usar uma foto própria como fase. Parecido com car jam, bus jam e sand puzzle.">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #f2dfb8; color: #3a2a1a;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    height: 100dvh; overflow: hidden; user-select: none; -webkit-user-select: none;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  header, nav, #msg { width: 100%; max-width: 480px; padding: 6px 12px 0; }
+  header { display: flex; align-items: baseline; justify-content: space-between; }
+  nav { display: flex; gap: 6px; }
+  nav button { flex: 1 1 auto; }
+  [hidden] { display: none !important; }
+  @media (max-width: 400px) { nav { gap: 5px; } nav button { padding: 0 4px; font-size: 13px; } }
+  h1 { font-size: 21px; line-height: 1.1; }
+  button {
+    font: inherit; font-weight: 700; font-size: 14px; color: #fff; background: #8a4b22; border: 0;
+    border-radius: 10px; padding: 0 8px; min-height: 44px; white-space: nowrap; cursor: pointer; box-shadow: 0 3px 0 #5e3115;
+  }
+  button:active { transform: translateY(2px); box-shadow: 0 1px 0 #5e3115; }
+  button:focus-visible { outline: 3px solid #1d56c9; outline-offset: 2px; }
+  #msg { font-size: 14px; line-height: 20px; height: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #pct { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #stage { flex: 1; min-height: 0; width: 100%; display: flex; justify-content: center; align-items: flex-start; }
+  canvas { display: block; touch-action: manipulation; border-radius: 12px; }
+  #levels { position: fixed; inset: 0; background: #f2dfb8; overflow-y: auto; padding: 12px; z-index: 2; }
+  #levels > div { max-width: 480px; margin: 0 auto; }
+  #levels header { padding: 0 0 12px; align-items: center; }
+  #bMarks { width: 100%; margin-bottom: 12px; }
+  #grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #grid button { display: flex; align-items: center; gap: 8px; padding: 6px; text-align: left; white-space: normal; background: #fff6e2; color: #3a2a1a; box-shadow: 0 3px 0 #d3b98a; }
+  #grid button:disabled { opacity: .6; cursor: default; }
+  #grid .now { outline: 3px solid #8a4b22; }
+  #grid canvas { width: 76px; height: 57px; border-radius: 6px; flex: none; }
+  #grid small { display: block; font-size: 13px; font-weight: 400; color: #2c6b35; }
+  #over { position: fixed; inset: 0; background: rgba(40,25,12,.6); display: flex; align-items: center; justify-content: center; padding: 20px; }
+  #over[hidden] { display: none; }
+  #card { background: #fff6e2; border-radius: 18px; padding: 26px 24px; max-width: 330px; text-align: center; }
+  #card h2 { font-size: 24px; margin-bottom: 8px; }
+  #card p { font-size: 16px; line-height: 1.4; margin-bottom: 18px; }
+</style>
+</head>
+<body>
+<header><h1 id="name">Areia em Trânsito</h1><span id="pct">0%</span></header>
+<nav>
+  <button id="bLevels">Fases</button>
+  <button id="bPhoto">Usar foto</button>
+  <button id="bHint">Dica: 3</button>
+  <button id="bSound" aria-pressed="true">Som: sim</button>
+  <button id="bRestart">Reiniciar</button>
+  <input id="file" type="file" accept="image/*" hidden>
+</nav>
+<p id="msg" aria-live="polite"></p>
+<div id="stage"><canvas id="cv" aria-label="Tabuleiro do jogo"></canvas></div>
+<div id="over" hidden><div id="card" role="dialog" aria-labelledby="oT"><h2 id="oT"></h2><p id="oP"></p><button id="oB">Jogar de novo</button> <button id="oL">Ver fases</button></div></div>
+<div id="levels" hidden><div role="dialog" aria-labelledby="lT"><header><h2 id="lT">Areia em Trânsito</h2><button id="bClose">Fechar</button></header><button id="bMarks" aria-pressed="false"></button><div id="grid"></div></div></div>
+
+<script>
+/*CORE-START  regras puras do jogo, sem tela (também usadas nos testes) */
+const CFG = { max: 5, seed: 7, rate: .03, speed: 220, unit: 450, cols: 12, rows: 9 };
+const GW = 180, GH = 135;
+// medidas da tela usadas também pelas regras: areia, pista em loop e estacionamento
+const W = 420, H = 680, SX = 30, SY = 8, PX = 2, C = 30, LX = 30, LY = 376, LANE_B = LY + 9 * C + 15, SC = .66;
+const XL = 51, XR = 369, YT = 306, TR = 23, YB = YT + 2 * TR, ST = XR - XL, ARC = Math.PI * TR, LAP = 2 * (ST + ARC);
+// cores: 1 ciano, 2 azul, 3 laranja, 4 amarelo, 5 verde, 6 vermelho, 7 branco
+function rng(a) {
+  return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+const lab = ([r, g, b]) => {
+  const f = v => { v /= 255; return v > .04045 ? ((v + .055) / 1.055) ** 2.4 : v / 12.92; }, h = t => t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
+  r = f(r); g = f(g); b = f(b);
+  const X = h((.4124 * r + .3576 * g + .1805 * b) / .9505), Y = h(.2126 * r + .7152 * g + .0722 * b), Z = h((.0193 * r + .1192 * g + .9505 * b) / 1.089);
+  return [116 * Y - 16, 500 * (X - Y), 200 * (Y - Z)];
+};
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+// reduz uma foto (RGBA, no tamanho GW x GH) a no máximo k cores bem diferentes entre si
+function photoLevel(rgba, k, seed) {
+  const r = rng(seed), N = GW * GH, px = [], L = [], top = [];
+  for (let i = 0; i < N; i++) top.push(Math.max(rgba[i * 4], rgba[i * 4 + 1], rgba[i * 4 + 2]));
+  const hi = top.sort((a, b) => a - b)[Math.floor(N * .95)], gain = hi < 130 ? Math.min(6, 170 / Math.max(1, hi)) : 1; // clareia foto escura
+  for (let i = 0; i < N; i++) { const p = [0, 1, 2].map(j => Math.min(255, rgba[i * 4 + j] * gain)); px.push(p); L.push(lab(p)); }
+  let cen = [L[Math.floor(r() * N)]];
+  while (cen.length < k) { let b = 0, bd = -1; for (let t = 0; t < 1500; t++) { const i = Math.floor(r() * N), d = Math.min(...cen.map(c => dist(c, L[i]))) * (.5 + r()); if (d > bd) { bd = d; b = i; } } cen.push(L[b]); }
+  const as = new Uint8Array(N);
+  const assign = () => { for (let i = 0; i < N; i++) { let b = 0, bd = 1e9; for (let c = 0; c < cen.length; c++) { const d = dist(cen[c], L[i]); if (d < bd) { bd = d; b = c; } } as[i] = b; } };
+  const recenter = () => { const m = cen.map(() => [0, 0, 0, 0]); for (let i = 0; i < N; i++) { const q = m[as[i]]; for (let j = 0; j < 3; j++) q[j] += L[i][j]; q[3]++; } cen = m.filter(q => q[3]).map(q => [q[0] / q[3], q[1] / q[3], q[2] / q[3]]); };
+  for (let t = 0; t < 10; t++) { assign(); recenter(); }
+  for (;;) { // junta cores parecidas ou raras demais
+    assign(); const n = cen.map(() => 0); for (const a of as) n[a]++;
+    let kill = n.findIndex(q => q < 225);
+    if (kill < 0) { let bd = 19; for (let a = 0; a < cen.length; a++) for (let b = 0; b < a; b++) { const d = dist(cen[a], cen[b]); if (d < bd) { bd = d; kill = n[a] < n[b] ? a : b; } } }
+    if (kill < 0 || cen.length < 2) break;
+    cen.splice(kill, 1); assign(); recenter();
+  }
+  if (cen.length < 2) return null;
+  assign();
+  let g = as.map(v => v + 1);
+  for (let t = 0; t < 2; t++) { const o = g.slice(); for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { // tira pontinhos soltos
+    const n = new Array(8).fill(0); for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < GW && Y < GH) n[g[Y * GW + X]]++; }
+    const m = Math.max(...n); if (m >= 5) o[y * GW + x] = n.indexOf(m); } g = o; }
+  let pal;
+  for (;;) { // confere as cores finais: nenhuma rara demais nem parecida com outra
+    const sum = cen.map(() => [0, 0, 0, 0]); for (let i = 0; i < N; i++) { const q = sum[g[i] - 1]; for (let j = 0; j < 3; j++) q[j] += px[i][j]; q[3]++; }
+    pal = [null, ...sum.map(q => q.slice(0, 3).map(v => Math.max(28, Math.round(v / Math.max(1, q[3])))))];
+    const on = sum.map((q, i) => i + 1).filter(c => sum[c - 1][3]), T = pal.map(p => p && lab(p)); if (on.length < 2) return null;
+    let from = 0, to = 0, bd = 19;
+    const few = on.find(c => sum[c - 1][3] < 225);
+    if (few) { from = few; to = on.filter(c => c !== few).sort((a, b) => dist(T[a], T[few]) - dist(T[b], T[few]))[0]; }
+    else for (const a of on) for (const b of on) if (sum[a - 1][3] <= sum[b - 1][3] && a !== b && dist(T[a], T[b]) < bd) { bd = dist(T[a], T[b]); from = a; to = b; }
+    if (!from) break;
+    g = g.map(v => v === from ? to : v);
+  }
+  const lum = p => .3 * p[0] + .59 * p[1] + .11 * p[2] + 12, li = new Float32Array(N);
+  for (let i = 0; i < N; i++) li[i] = Math.max(.66, Math.min(1.28, (lum(px[i]) / lum(pal[g[i]])) ** .9));
+  return { pic: finish3D(g, li), pal };
+}
+// só examina os trechos de cada fileira perto de onde algo mudou (g.lo a g.hi); o resto está parado
+function touch(g, y, x) { if (y < 0 || y > GH - 2) return; if (x - 2 < g.lo[y]) g.lo[y] = Math.max(0, x - 2); if (x + 2 > g.hi[y]) g.hi[y] = Math.min(GW - 1, x + 2); }
+function sandStep(g) {
+  if (!g.lo) { g.lo = new Int16Array(GH); g.hi = new Int16Array(GH).fill(GW - 1); }
+  const lo = g.lo, hi = g.hi; let moved = false;
+  for (let y = GH - 2; y >= 0; y--) {
+    let x = lo[y], end = hi[y]; lo[y] = GW; hi[y] = -1;
+    for (let i = y * GW + x; x <= end; x++, i++) {
+      const v = g[i]; if (!v) continue;
+      const b = i + GW; let to = -1;
+      if (!g[b]) to = b;
+      else {
+        const l = x > 0 && !g[b - 1] && !g[i - 1], r = x < GW - 1 && !g[b + 1] && !g[i + 1];
+        if (l || r) to = b + (l && r ? ((x * 7 + y * 3) & 1 ? 1 : -1) : l ? -1 : 1);
+      }
+      if (to < 0) continue;
+      g[to] = v; g[i] = 0; moved = true; if (end < x + 2) end = Math.min(GW - 1, x + 2);
+      touch(g, y + 1, x); touch(g, y, x); touch(g, y - 1, x);
+    }
+  }
+  return moved;
+}
+// ponto da pista a s pixels do início (sentido horário, começando no alto à esquerda)
+function trackPos(s) {
+  s = ((s % LAP) + LAP) % LAP;
+  if (s < ST) return { x: XL + s, y: YT, a: 0 };
+  s -= ST; if (s < ARC) { const q = s / TR; return { x: XR + Math.sin(q) * TR, y: YT + TR - Math.cos(q) * TR, a: q }; }
+  s -= ARC; if (s < ST) return { x: XR - s, y: YB, a: Math.PI };
+  const q = (s - ST) / TR; return { x: XL - Math.sin(q) * TR, y: YT + TR + Math.cos(q) * TR, a: Math.PI + q };
+}
+// onde cada veículo entra na pista, conforme o lado por onde saiu
+function joinAt(v) {
+  const x = LX + (v.gx + (v.dir & 1 ? v.len / 2 : .5)) * C;
+  if (v.dir === 0) return ST + ARC + XR - Math.max(XL, Math.min(XR, x));
+  return v.dir === 1 || (v.dir === 2 && x >= W / 2) ? ST + ARC : 2 * ST + ARC;
+}
+const carLen = v => v.len * C * SC;
+function canJoin(v, s, track) {
+  return track.every(t => { const d = Math.abs(((s - t.s) % LAP + LAP) % LAP); return Math.min(d, LAP - d) > (carLen(v) + carLen(t)) / 2 + 3; });
+}
+// um passo do jogo (1/60 s): a areia cai, os veículos andam e recolhem o que está logo acima.
+// devolve true quando nada mais pode ser recolhido por quem está na pista
+function tick(g, track, onTake) {
+  if (!g.still) { const a = sandStep(g), b = sandStep(g), c = sandStep(g); g.still = !(a || b || c); }
+  const base = (GH - 1) * GW;
+  for (const t of track.slice()) {
+    t.s = (t.s + CFG.speed / 60) % LAP;
+    const p = trackPos(t.s); if (p.y > YT + 14) continue;
+    const cx = Math.round((p.x - SX) / PX), reach = Math.round(carLen(t) / 2 / PX), rate = Math.max(6, Math.round(CFG.rate * t.cap / (t.len - 1))); let k = 0;
+    for (let d = 0; d <= reach && k < rate && t.got < t.cap; d++) for (const x of d ? [cx - d, cx + d] : [cx]) {
+      if (x < 0 || x >= GW || k >= rate || t.got >= t.cap) continue;
+      const v = g[base + x];
+      if (v && (v & 7) === t.c) { g[base + x] = 0; g.still = false; if (g.lo) touch(g, GH - 2, x); t.got++; k++; if (onTake) onTake(x, v, t); }
+    }
+    if (t.got >= t.cap) { track.splice(track.indexOf(t), 1); if (t.onFull) t.onFull(); }
+  }
+  if (!g.still) return false;
+  const e = exposed(g); return !track.some(t => e[t.c]);
+}
+function exposed(g) { const n = new Array(8).fill(0); for (let x = 0; x < GW; x++) n[g[(GH - 1) * GW + x] & 7]++; n[0] = 0; return n; }
+const isEmpty = g => g.every(v => !v);
+// joga sozinho para descobrir uma ordem de saída que vence
+function shareOut(n, list) { const U = list.reduce((a, v) => a + v.k, 0); let q = 0; for (const v of list) { const a = Math.round(n * q / U); q += v.k; v.cap = Math.round(n * q / U) - a; } }
+const countColors = g => { const n = new Array(8).fill(0); for (const v of g) n[v & 7]++; return n; };
+function planOrder(pic, rand, unit, mix) {
+  const g = pic.slice(), track = [], bag = [], order = [];
+  const cnt = countColors(g);
+  for (let c = 1; c < 8; c++) {
+    let n = cnt[c] && Math.max(1, Math.round(cnt[c] / unit)); bag[c] = [];
+    while (n > 0) { const o = mix.filter(k => k <= n), k = o[Math.floor(rand() * o.length)]; bag[c].push({ k }); n -= k; }
+    if (bag[c].length) shareOut(cnt[c], bag[c]);
+  }
+  for (;;) {
+    while (!tick(g, track));
+    if (isEmpty(g)) return order;
+    if (track.length >= CFG.max) return null;
+    const e = exposed(g); let best = 0, bs = -1;
+    for (let c = 1; c < 8; c++) if (e[c] && bag[c].length) { const q = e[c] * (.4 + rand()); if (q > bs) { bs = q; best = c; } }
+    if (!best) return null;
+    const t = { c: best, ...bag[best].splice(Math.floor(rand() * bag[best].length), 1)[0], got: 0 };
+    t.len = t.k + 1; t.s = ST + ARC + rand() * ST;
+    while (!canJoin(t, t.s, track)) tick(g, track);
+    order.push({ c: t.c, cap: t.cap, k: t.k }); track.push(t);
+  }
+}
+const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
+function cellsOf(v) {
+  const o = []; for (let k = 0; k < v.len; k++) o.push(v.dir & 1 ? [v.gx + k, v.gy] : [v.gx, v.gy + k]); return o;
+}
+// primeiro obstáculo à frente (ou null se o caminho está livre)
+function blocker(v, occ) {
+  const cs = cellsOf(v); let [x, y] = v.dir === 1 || v.dir === 2 ? cs[cs.length - 1] : cs[0];
+  for (;;) { x += DX[v.dir]; y += DY[v.dir];
+    if (x < 0 || y < 0 || x >= CFG.cols || y >= CFG.rows) return null;
+    if (occ[y][x]) return occ[y][x]; }
+}
+// monta o estacionamento de trás para frente: quem sai por último entra primeiro
+function layout(order, rand) {
+  for (let attempt = 0; attempt < 400; attempt++) {
+    const occ = Array.from({ length: CFG.rows }, () => new Array(CFG.cols).fill(null)), out = []; let ok = true;
+    for (let i = order.length - 1; i >= 0 && ok; i--) {
+      const len = order[i].k + 1; let best = null, bs = 1e9;
+      for (let dir = 0; dir < 4; dir++) for (let gy = 0; gy < CFG.rows; gy++) for (let gx = 0; gx < CFG.cols; gx++) {
+        const v = { gx, gy, dir, len }, cs = cellsOf(v);
+        if (cs.some(([x, y]) => x >= CFG.cols || y >= CFG.rows || occ[y][x]) || blocker(v, occ)) continue;
+        const [mx, my] = cs.reduce((a, b) => [a[0] + b[0] / len, a[1] + b[1] / len], [0, 0]);
+        const q = Math.hypot((mx - (CFG.cols - 1) / 2) * .8, my - (CFG.rows - 1) / 2) + rand() * 1.6;
+        if (q < bs) { bs = q; best = v; }
+      }
+      if (!best) { ok = false; break; }
+      Object.assign(best, order[i], { id: i, got: 0, state: 'lot' });
+      cellsOf(best).forEach(([x, y]) => occ[y][x] = best); out.push(best);
+    }
+    if (ok) return { occ, vehicles: out.sort((a, b) => a.id - b.id) };
+  }
+  return null;
+}
+// joga uma fase inteira com as regras reais; pick escolhe o próximo veículo
+function play(L, pick, wait = 0) {
+  const g = L.pic.slice(), track = [], lot = L.vehicles.map(v => ({ ...v })), occ = L.occ.map(r => r.map(v => v && lot[v.id]));
+  for (let n = 0; ; n++) {
+    let c = 0; while (!tick(g, track)) if (++c > 50000) return 'LOOP';
+    if (isEmpty(g)) return lot.every(v => v.out) && !track.length ? 'win' : 'BUG';
+    if (track.length >= CFG.max) return 'loss';
+    const free = lot.filter(v => !v.out && !blocker(v, occ)); if (!free.length) return 'STUCK';
+    const v = pick(free, exposed(g), track, n, lot);
+    if (v.out || blocker(v, occ)) return 'BLOCKED';
+    v.out = true; cellsOf(v).forEach(([x, y]) => occ[y][x] = null); v.s = joinAt(v);
+    for (let k = 0; k < wait * (n % 3 + 1); k++) tick(g, track);
+    while (!canJoin(v, v.s, track)) tick(g, track);
+    track.push(v);
+  }
+}
+function makeLevel(pic, seed, tries = 60, unit = CFG.unit, mix = [3, 3, 3, 2, 2, 1]) {
+  const rand = rng(seed);
+  for (let i = 1; i <= tries; i++) { const o = planOrder(pic, rand, unit, mix); if (!o) continue; const l = layout(o, rand); if (!l) continue;
+    // só aceita a fase se a solução vencer de verdade, em três ritmos diferentes
+    const L = { pic, tries: i, ...l }; if ([0, 31, 67].every(w => play(L, (f, e, t, n, lot) => lot[n], w) === 'win')) return L; }
+  return null;
+}
+function photoToLevel(rgba) {
+  for (const n of [6, 5, 4, 3]) { const p = photoLevel(rgba, n, 5); if (!p) return null; const l = makeLevel(p.pic, 3, 3); if (l) return { ...l, pal: p.pal }; }
+  return null;
+}
+// ---------- desenhos ----------
+// cada desenho recebe um ponto (x 0-120, y 0-90) e devolve [cor, luz]; a luz só clareia ou escurece a mesma cor
+const el = (x, y, cx, cy, rx, ry = rx) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1;
+const box = (x, y, a, b, c, d) => x >= a && x <= c && y >= b && y <= d;
+const poly = (x, y, ...p) => { let o = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if ((p[i + 1] > y) !== (p[j + 1] > y) && x < (p[j] - p[i]) * (y - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) o = !o; return o; };
+const ball = (x, y, cx, cy, rx, ry = rx) => 1.22 - .5 * Math.min(1, Math.hypot((x - cx) / rx + .35, (y - cy) / ry + .4) / 1.5);
+const seg = (x, y, a, b, c, d) => { const u = c - a, v = d - b, t = Math.max(0, Math.min(1, ((x - a) * u + (y - b) * v) / (u * u + v * v))); return Math.hypot(x - a - t * u, y - b - t * v); };
+const flower = (x, y, cx, cy, r, n) => Math.hypot(x - cx, y - cy) < r * (.8 + .2 * Math.cos(n * Math.atan2(y - cy, x - cx)));
+const cloud = (x, y, cx, cy, k) => el(x, y, cx, cy, 11 * k, 5 * k) || el(x, y, cx - 5 * k, cy - 3 * k, 5.5 * k) || el(x, y, cx + 3 * k, cy - 4.5 * k, 6.5 * k) || el(x, y, cx + 10 * k, cy, 5 * k, 4 * k);
+const ART = {
+  maca: { name: 'Maçã', pal: [null, [250, 208, 84], [220, 40, 48], [62, 160, 72]], paint(x, y) {
+    let c = 1, f = 1.12 - Math.hypot(x - 45, y - 25) / 260; if (y > 72) f -= .07; if (el(x, y, 62, 81, 40, 5)) f = .8;
+    const L = el(x, y, 47, 53, 25, 28), D = el(x, y, 72, 53, 25, 28);
+    if (L || D) { c = 2; f = ball(x, y, 59.5, 52, 40, 32); if (el(x, y, 59.5, 27, 13, 5)) f *= .8; if (Math.abs(Math.sin(x * .55 + y * .06)) < .1) f *= .95; if (el(x, y, 37, 42, 4.5, 9)) f = 1.3; if (el(x, y, 44, 33, 3, 2.2)) f = 1.3; }
+    if (seg(x, y, 60, 30, 63, 12) < 2) { c = 3; f = .72; }
+    const u = (x - 80) * .92 + (y - 15) * -.39, w = (x - 80) * .39 + (y - 15) * .92;
+    if (Math.abs(w) < 9.5 * (1 - (u / 21) ** 2)) { c = 3; f = w < 0 ? 1.18 : .95; if (Math.abs(w) < .7 || Math.abs((u + Math.abs(w) * -.9 + 40) % 6 - 3) < .45) f = .75; }
+    return [c, f]; } },
+  balao: { name: 'Balão', pal: [null, [104, 196, 238], [226, 52, 60], [254, 204, 58], [250, 249, 245]], paint(x, y) {
+    let c = 1, f = .88 + y / 330; if (cloud(x, y, 16, 22, 1.05)) { c = 4; f = 1.08 - Math.max(0, y - 20) * .03; } if (cloud(x, y, 101, 52, 1)) { c = 4; f = 1.08 - Math.max(0, y - 50) * .03; }
+    if (cloud(x, y, 10, 88, 2) || cloud(x, y, 104, 87, 2.3)) { c = 4; f = 1.06 - Math.max(0, y - 78) * .012; }
+    const h = y < 34 ? Math.sqrt(Math.max(0, 1 - ((y - 34) / 30) ** 2)) : 1 - .77 * ((y - 34) / 34) ** 1.7;
+    if (y > 4 && y < 68 && Math.abs(x - 60) < 31 * h) { const a = Math.asin((x - 60) / (31 * h)); c = Math.floor((a + 1.571) / 3.1416 * 9) % 2 ? 2 : 3; f = 1.2 - .42 * Math.abs(a + .5) / 2.07 - Math.max(0, y - 34) * .005; const s = (a + 1.571) / 3.1416 * 9 % 1; if (s < .07 || s > .93) f *= .85; if (Math.abs(y - 63) < 1.2) f *= .7; }
+    if (seg(x, y, 53.5, 68, 54.5, 76) < .7 || seg(x, y, 66.5, 68, 65.5, 76) < .7 || seg(x, y, 60, 68, 60, 76) < .5) { c = 2; f = .66; }
+    if (poly(x, y, 52.5, 75, 67.5, 75, 66, 86, 54, 86)) { c = 2; f = (Math.floor(x / 2) + Math.floor(y / 2)) % 2 ? .95 : .74; if (y < 77) f = 1.15; } return [c, f]; } },
+  casa: { name: 'Casa', pal: [null, [112, 198, 242], [78, 172, 80], [208, 62, 56], [250, 208, 104]], paint(x, y) {
+    let c = 1, f = .9 + y / 300; if (Math.hypot(x - 105, y - 14) < 17) f = 1.13; if (el(x, y, 105, 14, 9)) { c = 4; f = ball(x, y, 105, 14, 9) + .05; }
+    const G = 70 + 2.5 * Math.sin(x / 14); if (y > G) { c = 2; f = 1.1 - (y - G) * .012 + (Math.sin(x * 2.1 + Math.sin(y * 1.7) * 2) > .7 ? -.13 : 0); }
+    if (box(x, y, 11, 58, 15.5, 76)) { c = 3; f = x < 13 ? .8 : .66; }
+    for (const [a, b, r] of [[13, 44, 12], [7, 53, 9], [20, 53, 9.5]]) if (el(x, y, a, b, r)) { c = 2; f = ball(x, y, 12, 48, 18, 19) - (Math.sin(x * 1.3) * Math.sin(y * 1.5) > .55 ? .14 : 0); }
+    if (box(x, y, 78, 13, 86, 36)) { c = 3; f = (y % 3 < .6 || (x + (Math.floor(y / 3) % 2) * 2) % 4 < .5) ? .72 : .95; if (y < 15.5) f = 1.15; }
+    if (box(x, y, 33, 42, 89, 79)) { c = 4; f = x < 62 ? 1.08 : .98; if (y < 46) f = .78; if (y > 75) f = .82; }
+    if (poly(x, y, 24, 43.5, 61, 12, 98, 43.5)) { c = 3; const q = Math.floor(y / 3.5); f = 1.12 - y * .006 - (y % 3.5 < .7 || (x + (q % 2) * 2.5) % 5 < .6 ? .2 : 0); if (y > 42) f = .7; }
+    if (box(x, y, 53, 55, 69, 79)) { c = 3; f = .7; } if (box(x, y, 54.5, 56.5, 67.5, 79)) { c = 3; f = 1; if (box(x, y, 56.5, 59, 60, 66) || box(x, y, 62, 59, 65.5, 66) || box(x, y, 56.5, 69, 60, 76) || box(x, y, 62, 69, 65.5, 76)) f = .82; } if (el(x, y, 65.8, 67.8, 1.1)) { c = 4; f = 1.2; }
+    for (const a of [38, 74]) { if (box(x, y, a - 1.5, 49, a + 11.5, 62)) { c = 3; f = .8; } if (box(x, y, a, 50.5, a + 10, 60.5)) { c = 1; f = Math.abs(x - y - a + 50) % 9 < 2.5 ? 1.25 : .92; if (Math.abs(x - a - 5) < .6 || Math.abs(y - 55.5) < .6) { c = 3; f = .8; } } if (box(x, y, a - 1, 62, a + 11, 65)) { c = 2; f = Math.sin(x * 2.4) > 0 ? 1.15 : .8; } }
+    if (poly(x, y, 54, 79, 68, 79, 86, 91, 36, 91)) { c = 4; f = Math.abs((y - 79) % 4 - 2) < .4 || Math.abs((x - 61) / (7 + (y - 79) * 1.5) * 2 % 1) < .1 ? .8 : 1.03; } return [c, f]; } },
+  barco: { name: 'Veleiro', pal: [null, [136, 212, 242], [252, 204, 72], [36, 100, 208], [214, 50, 56], [250, 248, 241]], paint(x, y) {
+    let c = 1, f = .86 + y / 260; if (Math.hypot(x - 102, y - 17) < 18) f = 1.12; if (el(x, y, 102, 17, 10.5)) { c = 2; f = ball(x, y, 102, 17, 10.5) + .06; }
+    const s = 61 + 1.3 * Math.sin(x / 5); if (y > s) { c = 3; f = 1.12 - (y - s) * .012 + .13 * Math.sin(y * 1.1 + Math.sin(x / 5) * 1.6); if (x > 86 && Math.sin(y * 2.2) > .5 && y < 78) f = 1.3; if (Math.abs(y - 80 - 2 * Math.sin(x / 5)) < 1.1 && x % 38 < 22 || Math.abs(y - 75.5 - Math.sin(x / 4)) < 1 && x > 30 && x < 92) { c = 5; f = 1; } }
+    if (poly(x, y, 58, 7, 58, 53, 25, 53)) { c = 5; f = 1.06 - (58 - x) * .006 - (y % 10 < .7 ? .15 : 0); } if (poly(x, y, 64, 15, 64, 53, 95, 53)) { c = 5; f = .96 - (x - 64) * .006 - (y % 10 < .7 ? .14 : 0); }
+    if (box(x, y, 59.4, 5, 62.6, 58)) { c = 4; f = x < 61 ? .85 : .66; } if (poly(x, y, 59.4, 5, 59.4, 11, 48, 8)) { c = 4; f = 1.1; }
+    if (poly(x, y, 21, 57, 101, 57, 86, 75, 37, 75)) { c = 4; f = 1.12 - (y - 57) * .02 - (y % 4.5 < .6 ? .14 : 0); if (y < 59.4) { c = 5; f = 1; } for (const a of [44, 56, 68, 80]) { if (el(x, y, a, 65.5, 2.9)) { c = 2; f = .8; } if (el(x, y, a, 65.5, 1.9)) { c = 3; f = 1.1; } } }
+    if (el(x, y, 10, 93, 35, 13) || el(x, y, 112, 94, 28, 13)) { c = 2; f = 1 + .07 * Math.sin(y * 2 + x * .25); if (Math.sin(x * 3.1) * Math.sin(y * 2.7) > .8) f = .78; } return [c, f]; } },
+  gato: { name: 'Gato', pal: [null, [44, 164, 172], [248, 148, 54], [246, 138, 164], [252, 248, 241], [56, 46, 66], [128, 82, 182]], paint(x, y) {
+    const m = Math.abs(x - 60); let c = 1, f = 1.08 - Math.hypot(x - 60, y - 40) / 330; if (el((x + (Math.floor(y / 12) % 2) * 6) % 12, y % 12, 6, 6, 1.7)) f += .13;
+    if (el(m, y, 0, 96, 42, 25)) { c = 2; f = .95 - m * .005; if (Math.abs((y + m * .4) % 8 - 4) < 1 && m > 20) f = .75; }
+    if (poly(m, y, 37, 44, 34, 4, 5, 20)) { c = 2; f = m > 31 ? .85 : 1; } if (poly(m, y, 31.5, 25, 30.5, 11, 16, 20)) { c = 3; f = .8 + (31 - m) * .025; }
+    if (el(m, y, 0, 48, 39, 31)) { c = 2; f = ball(x, y, 60, 48, 42, 34); const q = Math.sin(Math.atan2(y - 50, m) * 26 + Math.hypot(m, y - 50) * .1); if (Math.hypot(m, y - 48) > 31) f += q * .06; if (m > 27 && (Math.abs(y - 47 + (m - 27) * .25) < 1.3 || Math.abs(y - 54 + (m - 27) * .1) < 1.3)) f = .72; }
+    if (m < 2 && y > 17.5 && y < 30 || Math.abs(m - 8 - (y - 18) * .1) < 1.6 && y > 18.5 && y < 27) { c = 5; f = 1; }
+    if (el(m, y, 9, 62, 11.5, 8.5)) { c = 4; f = ball(m, y, 8, 61, 13, 10); for (const [a, b] of [[8, 61], [12, 63], [8, 65.5]]) if (el(m, y, a, b, .8)) { c = 5; f = 1; } }
+    if (m < .8 && y > 58 && y < 66) { c = 5; f = 1; } if (Math.abs(Math.hypot(m - 5, y - 64) - 5) < .7 && y > 65.5) { c = 5; f = 1; } if (poly(m, y, 0, 52.5, 6, 52.5, 0, 59.5) || m < .1 && y > 52.5 && y < 59) { c = 3; f = y < 54.5 ? 1.15 : .92; }
+    if (el(m, y, 17, 42, 7.6, 9)) { c = 5; f = .9; } if (el(m, y, 17, 42.4, 6.4, 7.8)) { c = 6; f = 1.3 - (y < 42 ? .35 : 0); } if (el(m, y, 17, 42.4, 3, 6.6)) { c = 5; f = .7; } if (el(x, y, 41, 38.5, 2.3) || el(x, y, 75, 38.5, 2.3)) { c = 4; f = 1.1; }
+    if (m > 22 && m < 48 && (Math.abs(y - 58.5 + (m - 22) * .14) < .75 || Math.abs(y - 62.5 - (m - 22) * .03) < .75 || Math.abs(y - 66.5 - (m - 22) * .2) < .75)) { c = m > 38 ? 4 : 5; f = 1; }
+    if (m < 31 && Math.abs(y - 81 + m * m / 150) < 3.4) { c = 6; f = 1.1 - Math.abs(y - 80 + m * m / 150) * .08; } if (el(x, y, 60, 86, 5.4)) { c = 4; f = ball(x, y, 60, 86, 5.4) - .08; if (Math.abs(y - 86) < .7 || el(x, y, 60, 88.4, 1.3)) { c = 5; f = 1; } }
+    if (el(m, y, 55, 91, 12, 14)) { c = 6; f = ball(m, y, 55, 91, 12, 14); } return [c, f]; } },
+  peixe: { name: 'Peixe', pal: [null, [96, 214, 236], [38, 92, 214], [255, 132, 32], [250, 204, 70], [48, 166, 78], [226, 52, 74], [250, 247, 240]], paint(x, y) {
+    const S = 36 + 3 * Math.sin(x / 9), ray = Math.sin((x + y * .55) / 7) > .55 ? .09 : 0; let c = 1, f = 1.1 - y * .004 + ray; if (y > S) { c = 2; f = 1.2 - (y - S) * .007 + ray; }
+    const B = 77 + 2.5 * Math.sin(x / 10); if (y > B) { c = 4; f = 1.1 - (y - B) * .012 + .08 * Math.sin(y * 1.5 + Math.sin(x / 6) * 2); if (Math.sin(x * 2.9) * Math.sin(y * 3.3) > .82) f = .75; }
+    for (const [bx, top] of [[12, 44], [24, 56], [80, 60]]) { const q = x - bx - 3 * Math.sin(y / 6), w = Math.min(3.8, (y - top) * .6); if (y > top && Math.abs(q) < w) { c = 5; f = q < 0 ? 1.15 : .85; if (Math.abs(q) < .5) f = .7; } }
+    for (const [bx, s] of [[102, 1], [48, .62]]) { const X = (x - bx) / s, Y = (y - 88) / s, d = Math.min(seg(X, Y, 0, 4, 0, -34) - 3.4, seg(X, Y, 0, -14, -10, -22) - 3, seg(X, Y, -10, -22, -11, -34) - 2.8, seg(X, Y, 0, -18, 10, -26) - 3, seg(X, Y, 10, -26, 10, -40) - 2.8, seg(X, Y, 0, -34, -4, -43) - 2.6, seg(X, Y, 0, -32, 4, -46) - 2.4); if (d < 0) { c = 6; f = 1.2 + d * -.02 - (d > -1 ? .3 : 0); if (Math.sin(X * 2) * Math.sin(Y * 1.6) > .7) f = 1.28; } }
+    if (el(x, y, 58, 37, 28, 17) === false && poly(x, y, 80, 37, 101, 19, 97, 37, 101, 55)) { c = 3; f = 1.05 - Math.abs(Math.sin(Math.atan2(y - 37, x - 72) * 16)) * .22; }
+    if (poly(x, y, 44, 24, 52, 10, 66, 13, 76, 25) || poly(x, y, 52, 51, 60, 62, 70, 58, 68, 50)) { c = 3; f = 1 - Math.abs(Math.sin((x - y * .4) * .9)) * .22; }
+    if (el(x, y, 58, 37, 28, 17)) { c = 3; f = ball(x, y, 58, 37, 30, 19); if (x > 48) { const r = Math.floor(y / 4), u = (x + (r % 2) * 2.5) % 5 - 2.5, v = y % 4; if (Math.abs(Math.hypot(u, v) - 3) < .45) f -= .15; }
+      const k = ((y - 37) / 8) ** 2; for (const a of [47, 68]) { const q = Math.abs(x - a - k); if (q < 3.8) { c = 5; f = .5; c = 2; f = .62; } if (q < 3) { c = 7; f = 1.05 - Math.abs(y - 34) * .012; } }
+      if (poly(x, y, 55, 38, 66, 34, 64, 47)) { c = 3; f = 1.2 - Math.abs(Math.sin(y * 1.1)) * .3; } if (Math.abs(Math.hypot(x - 32, y - 38) - 5) < .7 && y > 40) f = .65; }
+    if (el(x, y, 39, 32, 4.6)) { c = 7; f = 1.1; } if (el(x, y, 38.3, 32, 2.9)) { c = 2; f = .62; } if (el(x, y, 37.4, 30.8, 1)) { c = 7; f = 1.2; }
+    for (const [a, b, r] of [[19, 22, 4.2], [26, 10, 3.2], [13, 8, 2.4], [108, 14, 3]]) { const q = Math.hypot(x - a, y - b); if (q < r) { c = q > r - 1.1 || el(x, y, a - r * .35, b - r * .35, r * .28) ? 7 : 1; f = c === 7 ? 1.05 : 1.2; } } return [c, f]; } },
+  cacto: { name: 'Deserto', pal: [null, [252, 156, 72], [132, 80, 162], [250, 214, 116], [46, 146, 80], [216, 46, 66]], paint(x, y) {
+    let c = 1, f = .84 + y / 190; const s = Math.hypot(x - 98, y - 17); if (s < 24) f += .07; if (s < 17) f += .07; if (s < 10.5) { c = 5; f = ball(x, y, 98, 17, 10.5) + .04; }
+    if (poly(x, y, -2, 62, 26, 25, 58, 62)) { c = 2; f = x < 26 + 3 * Math.sin(y / 3) ? 1.15 : .8; if (y < 33 + 2 * Math.sin(x * 1.3)) f += .16; } if (poly(x, y, 50, 62, 92, 32, 126, 62)) { c = 2; f = x < 92 + 3 * Math.sin(y / 3) ? 1.05 : .72; if (y < 38 + 1.6 * Math.sin(x * 1.3)) f += .16; }
+    const G = 60 + 2 * Math.sin(x / 12); if (y > G) { c = 3; f = 1.12 - (y - G) * .006 + .09 * Math.sin(y * 1.2 + Math.sin(x / 9) * 2.4); } if (el(x, y, 74, 82, 24, 3)) f = .78;
+    const d = Math.min(seg(x, y, 60, 18, 60, 82) - 7.6, seg(x, y, 39.5, 30, 39.5, 44) - 3.8, seg(x, y, 39.5, 45.5, 56, 45.5) - 3.8, seg(x, y, 80.5, 21, 80.5, 36) - 3.8, seg(x, y, 80.5, 37.5, 64, 37.5) - 3.8);
+    if (d < 0 && y < 82) { const X = Math.abs(x - 60) < 7.6 ? x - 60 : x < 60 ? (x - 39.5) * 1.6 : (x - 80.5) * 1.6; c = 4; f = 1.08 - X * .025 + .13 * Math.cos(X * 1.7); if (y % 5 < .8 && Math.abs(X % 3.7) < .8) { c = 3; f = 1.15; } }
+    if (flower(x, y, 60, 9, 7, 5)) { c = 5; f = 1.2 - Math.hypot(x - 60, y - 9) * .05; if (el(x, y, 60, 9, 2)) { c = 3; f = 1; } } if (flower(x, y, 80.5, 16.5, 4, 5)) { c = 5; f = 1.1; }
+    if (el(x, y, 22, 91, 16, 10)) { c = 5; f = ball(x, y, 22, 91, 16, 10) - (Math.abs(Math.sin(x * .5 + y * .3)) < .12 ? .2 : 0); } if (el(x, y, 101, 92, 15, 15)) { c = 4; f = ball(x, y, 101, 92, 15, 15) + .1 * Math.cos((x - 101) * 1.4); if (y % 5 < .8 && Math.abs((x - 101) % 4.5) < .7) { c = 3; f = 1.1; } } if (el(x, y, 66, 93, 14, 7)) { c = 2; f = ball(x, y, 66, 93, 14, 7); } return [c, f]; } },
+  borboleta: { name: 'Borboleta', pal: [null, [156, 216, 136], [126, 74, 194], [244, 112, 162], [252, 214, 76], [250, 144, 48], [50, 42, 62], [252, 250, 244]], paint(x, y) {
+    const m = Math.abs(x - 60); let c = 1, f = 1.08 - y * .002 + (Math.sin(x / 6 + Math.sin(y / 9) * 2) > .6 ? -.08 : 0);
+    const wing = (a, b, rx, ry, k) => { const q = ((m - a) / rx) ** 2 + ((y - b) / ry) ** 2; if (q > 1) return; if (q > .84) { c = 6; f = 1; return; } c = k; f = 1.18 - q * .35; const v = Math.sin(Math.atan2(y - 46, m) * 15); if (Math.abs(v) < .1) f = .66; };
+    wing(22, 63, 21, 19, 3); wing(27, 31, 28, 23, 2);
+    if (el(m, y, 30, 28, 12, 9)) { c = 4; f = ball(m, y, 30, 28, 13, 10); if (el(m, y, 31, 28, 5, 4)) { c = 5; f = 1.05; } } if (el(m, y, 25, 64, 9, 8)) { c = 5; f = ball(m, y, 25, 64, 10, 9); if (el(m, y, 26, 64, 3.6)) { c = 4; f = 1.1; } } if (el(m, y, 12, 44, 3, 5)) { c = 4; f = 1; }
+    if (el(m, y, 0, 47, 4.2, 29)) { c = 6; f = 1.25 - m * .13 - (y > 40 && y % 5 < 1 ? .3 : 0); } if (el(m, y, 0, 19, 4.6)) { c = 6; f = 1.15; if (el(m, y, 2.2, 18, 1.2)) { c = 7; f = 1.1; } } if (seg(m, y, 1, 16, 12, 4) < .8 || el(m, y, 12.5, 3.8, 1.9)) { c = 6; f = 1; }
+    for (const [a, b] of [[14, 81], [106, 81], [60, 88]]) { if (flower(x, y, a, b, 12, 9)) { c = 7; f = .86 + .16 * Math.cos(9 * Math.atan2(y - b, x - a)); } if (el(x, y, a, b, 4.4)) { c = 4; f = ball(x, y, a, b, 4.4); } } for (const a of [35, 85]) { if (flower(x, y, a, 91, 9.5, 6)) { c = 5; f = 1 + .14 * Math.cos(6 * Math.atan2(y - 91, x - a)); } if (el(x, y, a, 91, 3)) { c = 6; f = 1; } } if (c === 5) { c = 4; f *= .84; } return [c, f]; } },
+  foguete: { name: 'Foguete', pal: [null, [38, 50, 118], [248, 246, 241], [222, 50, 62], [96, 208, 234], [255, 140, 42], [254, 216, 76], [152, 96, 204]], paint(x, y) {
+    const m = Math.abs(x - 60); let c = 1, f = .88 + .22 * Math.sin(x / 19 + Math.sin(y / 14) * 1.5) * Math.sin(y / 17 + 1); if (Math.sin(x * 12.99 + y * 78.2) * 43758.5 % 1 > .993) f = 1.3;
+    for (const [a, b, r] of [[12, 12, 5], [30, 30, 4], [14, 54, 4], [86, 58, 4.5], [109, 62, 3.6], [36, 8, 3.6], [82, 8, 4], [104, 6, 3]]) if (Math.sqrt(Math.abs(x - a)) + Math.sqrt(Math.abs(y - b)) < Math.sqrt(r) || el(x, y, a, b, r * .3)) { c = 2; f = 1.05; }
+    const pu = (x - 100) * .95 - (y - 28) * -.3, pv = (y - 28) * .95 + (x - 100) * .3, ring = Math.hypot(pu / 20, pv / 4.5), front = pv > 0; if (el(x, y, 100, 28, 12)) { c = 7; f = ball(x, y, 100, 28, 12) + .08 * Math.sin(pv * 1.1); } if (ring < 1 && ring > .72 && (front || !el(x, y, 100, 28, 12))) { c = 6; f = ring > .88 ? 1.1 : .85; }
+    if (el(x, y, 60, 112, 92, 30)) { c = 7; f = 1.12 - (y - 82) * .02; for (const [a, b, p, q] of [[24, 89, 10, 3.6], [97, 89, 11, 3.6], [42, 86, 4, 1.4], [80, 86.5, 5, 1.5]]) if (el(x, y, a, b, p, q)) { f = .72; if (p > 9 && el(x, y, a, b + 1.3, p * .85, q * .7)) { c = 4; f = .95; } } }
+    const w = 1.2 * Math.sin(y * .9); if (el(m + w, y, 0, 69, 10, 20)) { c = 5; f = 1.12 - Math.max(0, y - 66) * .012; } if (el(m - w * .5, y, 0, 67, 5.8, 14)) { c = 6; f = 1.15; } if (el(m, y, 0, 64, 2.6, 8)) { c = 2; f = 1.1; }
+    if (poly(m, y, 11, 38, 29, 62, 29, 72, 10, 62)) { c = 3; f = x < 60 ? 1.1 : .82; if (m > 27) f *= .8; } if (el(m, y, 0, 62, 9, 3.4)) { c = 1; f = 1.3; }
+    if (el(m, y, 0, 36, 15, 34) && y < 62) { const g = Math.sqrt(Math.max(.05, 1 - ((y - 36) / 34) ** 2)) * 15, t = (x - 60) / g; c = y < 18 ? 3 : 2; f = 1.1 - Math.abs(t + .3) * .32; if (Math.abs(y - 18.5) < .7 || Math.abs(y - 50) < .5) f = .66; if (y > 55 && y < 58.5) { c = 3; f = 1.1 - Math.abs(t + .3) * .3; } if (Math.abs(y - 52.5) < .7 && Math.abs(x % 4 - 2) < .7) f = .7; }
+    if (el(x, y, 60, 34, 8)) { c = 3; f = .85; } if (el(x, y, 60, 34, 6.2)) { c = 4; f = ball(x, y, 60, 34, 6.2); if (seg(x, y, 56.5, 34, 60, 30) < .9) f = 1.3; } if (box(x, y, 58.6, 46, 61.4, 70)) { c = 3; f = x < 60 ? 1 : .7; } return [c, f]; } },
+  tucano: { name: 'Tucano', pal: [null, [92, 184, 100], [48, 46, 62], [252, 250, 243], [255, 138, 34], [56, 134, 228], [142, 92, 54], [254, 218, 74]], paint(x, y) {
+    let c = 1, f = .92; for (const [a, b, r, t] of [[100, 10, 26, .5], [24, 30, 24, -.7], [108, 48, 22, 1.2], [8, 70, 24, .2], [74, 62, 20, -.4], [30, 6, 20, .3]]) { const u = (x - a) * Math.cos(t) + (y - b) * Math.sin(t), v = (y - b) * Math.cos(t) - (x - a) * Math.sin(t); if (Math.abs(v) < 8 * (1 - (u / r) ** 2)) { f = v < 0 ? 1.14 : 1; if (Math.abs(v) < .5 || Math.abs((u + Math.abs(v) + 60) % 5 - 2.5) < .35) f = .8; } }
+    for (const [a, b, r] of [[104, 64, 8.5], [11, 12, 8.5]]) if (el(x, y, a, b, r)) { c = 7; f = ball(x, y, a, b, r); } for (const [a, b] of [[14, 47], [52, 90]]) { if (flower(x, y, a, b, 11, 5)) { c = 5; f = .98 + .16 * Math.cos(5 * Math.atan2(y - b, x - a)); } if (el(x, y, a, b, 2.8)) { c = 7; f = 1; } } if (flower(x, y, 92, 91, 15, 7)) { c = 7; f = 1 + .13 * Math.cos(7 * Math.atan2(y - 91, x - 92)); if (el(x, y, 92, 91, 4)) { c = 4; f = 1; } }
+    const b = y - 78 - (x - 60) * .03; if (Math.abs(b) < 4.5) { c = 6; f = 1.12 - (b + 4.5) * .05 - (Math.sin(b * 2.4 + Math.sin(x / 7)) > .75 ? .18 : 0); }
+    if (poly(x, y, 27, 58, 47, 73, 25, 91, 7, 91)) { c = 2; f = 1 + (Math.abs((x - y * -.75) % 6 - 3) < .5 ? .3 : 0); }
+    if (el(x, y, 45, 52, 24, 25) || el(x, y, 56, 25, 19, 18)) { c = 2; f = ball(x, y, 50, 38, 30, 42); } if (el(x, y, 37, 55, 15, 20)) { f = 1.12; const r = Math.floor(y / 5); if (Math.abs(Math.hypot((x + (r % 2) * 3) % 6 - 3, y % 5) - 3.6) < .5) f = .75; }
+    if (el(x, y, 61, 40, 13, 13)) { c = 3; f = ball(x, y, 61, 40, 15, 15) - (Math.sin(x * 1.4) * Math.sin(y * 1.1) > .7 ? .07 : 0); } if (el(x, y, 58, 53, 10, 2.6)) { c = 4; f = 1; }
+    const k = 24 + ((x - 72) / 38) ** 2 * 6; if (x > 70 && x < 112 && Math.abs(y - k) < 11 * Math.sqrt(Math.max(0, 1 - ((x - 74) / 38) ** 2.6))) { c = x > 102 ? 2 : y < k - 4 ? 7 : 4; f = 1.15 - Math.abs(y - k + 5) * .025; if (Math.abs(y - k - 2) < .6) f = .7; if (x < 72.5) { c = 2; f = .8; } }
+    if (el(x, y, 60, 21, 6.6)) { c = 5; f = 1.1; } if (el(x, y, 60.6, 21, 4)) { c = 2; f = .7; } if (el(x, y, 59.3, 19.6, 1.2)) { c = 3; f = 1.1; } for (const a of [45, 54]) if (seg(x, y, a, 73, a, 80) < 1.7 || seg(x, y, a - 2.6, 80.5, a + 2.6, 80.5) < 1.5) { c = 4; f = .92; } return [c, f]; } },
+};
+const LEVELS = [
+  { key: 'maca', cars: '12471127102283222421133632224311740115511243131543' },
+  { key: 'balao', cars: '434111357142942123101226331721222534124311521128303156111432125312255132543' },
+  { key: 'casa', cars: '23a30434812313233471134131223013932433631162112830333201142011730115311245321543' },
+  { key: 'barco', cars: '213733113033a4051223227213240043513129305316312571122321152113563113331283041353125515253312441' },
+  { key: 'peixe', cars: '4297142b3023a00522624290023013635832171152403230233313221a4223473318523241113932122321282072423133303166113720134323155161543' },
+  { key: 'cacto', cars: '3270143b42325813121032142230202330133a32117111113351362136711241113452522403266142310139221352142552313401283241420216511153323443' },
+  { key: 'gato', cars: '23b22630421103323013418715381113383625032314242a221125223411131233123223471239201234013832124611372211523124531243311543' },
+  { key: 'foguete', cars: '7308311a7112203110521102031a5251781412621211013b3011483112131181112503119621314232a2211413113621182111851216111347113220317612162113320214636184121420316521273121742714401253271630' },
+  { key: 'tucano', cars: '1197212a626203011a207270112b20234816136212951117715291013252133032321343132722221281011573113201276122610128412134011751615201246323422327222155331543' },
+  { key: 'borboleta', cars: '13b30712624387163012128617260113a103348131362315101213232220639222161023471238104340013310222534272023461126532153312443' },
+];
+// grão = cor (3 bits) + luz (5 bits)
+const lightOf = v => .62 + (v >> 3) * .022;
+const grain = (c, f) => c | Math.max(0, Math.min(31, Math.round((f - .62) / .022))) << 3;
+// realça os contornos e dá uma leve variação de grão, sem mudar a cor de nenhum
+function finish3D(cls, light) {
+  const g = new Uint8Array(GW * GH), r = rng(99);
+  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
+    const i = y * GW + x, c = cls[i]; let f = light[i];
+    if ((x < GW - 1 && cls[i + 1] !== c) || (y < GH - 1 && cls[i + GW] !== c)) f *= .84;
+    else if ((x && cls[i - 1] !== c) || (y && cls[i - GW] !== c)) f *= 1.07;
+    g[i] = grain(c, f + (r() - .5) * .05);
+  }
+  return g;
+}
+function levelPic(key) {
+  const a = ART[key], cls = new Uint8Array(GW * GH), li = new Float32Array(GW * GH);
+  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) [cls[y * GW + x], li[y * GW + x]] = a.paint((x + .5) * 120 / GW, (y + .5) * 90 / GH);
+  return finish3D(cls, li);
+}
+const pack = L => L.vehicles.map(v => [v.c, v.len - 1, v.gx, v.gy, v.dir].map(n => n.toString(36)).join('')).join('');
+// fase já calculada: lê cor, tamanho e posição dos veículos e reparte a areia entre eles
+function loadLevel(n) {
+  const d = LEVELS[n], pic = levelPic(d.key), cnt = countColors(pic), occ = Array.from({ length: CFG.rows }, () => new Array(CFG.cols).fill(null));
+  const vehicles = (d.cars || '').match(/.{5}/g).map((t, id) => { const [c, k, gx, gy, dir] = [...t].map(q => parseInt(q, 36)); return { id, c, k, len: k + 1, gx, gy, dir, got: 0, state: 'lot' }; });
+  for (let c = 1; c < 8; c++) if (cnt[c]) shareOut(cnt[c], vehicles.filter(v => v.c === c));
+  vehicles.forEach(v => cellsOf(v).forEach(([x, y]) => occ[y][x] = v));
+  return { pic, vehicles, occ, n, pal: ART[d.key].pal };
+}
+/*CORE-END*/
+
+let COL = ART.peixe.pal;
+const css = (c, f = 1) => `rgb(${COL[c].map(v => Math.min(255, Math.round(v * f))).join(',')})`;
+const $ = id => document.getElementById(id), cv = $('cv'), ctx = cv.getContext('2d');
+// progresso guardado só neste aparelho
+const KEY = 'areia-em-transito-1'; let save = { done: [], cur: 0 };
+try { const q = JSON.parse(localStorage.getItem(KEY)); if (q && Array.isArray(q.done)) save = { done: q.done.filter(n => LEVELS[n]), cur: LEVELS[q.cur] ? q.cur : 0, marks: !!q.marks }; } catch (e) { /* começa do zero */ }
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* segue sem salvar */ } };
+const isOpen = n => n === 0 || save.done.includes(n) || save.done.includes(n - 1);
+if (!isOpen(save.cur)) save.cur = 0;
+let marks = !!save.marks, LEVEL = loadLevel(save.cur), tip = 0;
+const TIPS = ['Toque no veículo que está piscando.', 'Só recolhe a sua cor, na fileira de baixo.', 'A seta é a saída. Com outro na frente, não sai.', '5 na pista sem cor embaixo: você perde!'];
+function goTo(n) { stopPhoto(); save.cur = n; store(); LEVEL = loadLevel(n); $('levels').hidden = true; reset(); }
+const thumbs = {};
+function showLevels() {
+  $('grid').replaceChildren(...LEVELS.map((d, n) => {
+    const b = document.createElement('button'), c = document.createElement('canvas'), t = document.createElement('span'), a = ART[d.key], ok = isOpen(n);
+    c.width = GW; c.height = GH; const x = c.getContext('2d'), im = x.createImageData(GW, GH), g = thumbs[d.key] = thumbs[d.key] || levelPic(d.key);
+    for (let i = 0; i < g.length; i++) { const q = a.pal[g[i] & 7], l = lightOf(g[i]); im.data.set(ok ? [q[0] * l, q[1] * l, q[2] * l, 255] : [150, 134, 112, 255], i * 4); }
+    x.putImageData(im, 0, 0); t.textContent = (n + 1) + '. ' + (ok ? a.name : 'Fechada'); 
+    if (save.done.includes(n)) { const e = document.createElement('small'); e.textContent = 'Concluída'; t.append(e); }
+    b.append(c, t); b.disabled = !ok; if (n === LEVEL.n) b.className = 'now'; b.onclick = () => goTo(n); return b;
+  }));
+  $('levels').hidden = false; ($('grid').querySelector('.now') || $('grid').querySelector('button')).focus();
+}
+let pct = 0, hints = 3, G, road, track, puffs = [], cars, occ, parts, total, left, over, stable, moves, scale = 1, hintId = -1, hintT = 0, sound = true, ac = null;
+
+const sandCv = document.createElement('canvas'); sandCv.width = GW * PX; sandCv.height = GH * PX;
+const sctx = sandCv.getContext('2d'), simg = sctx.createImageData(GW * PX, GH * PX), s32 = new Uint32Array(simg.data.buffer);
+const LUT = new Uint32Array(256 * PX * PX);
+function setPalette(pal) {
+  COL = pal;
+  for (let v = 1; v < 256; v++) if (COL[v & 7]) for (let p = 0; p < PX * PX; p++) {
+    const f = lightOf(v) * [1.03, 1, 1, .96][p], [r, g, b] = COL[v & 7].map(q => Math.min(255, q * f) | 0);
+    LUT[v * PX * PX + p] = (255 << 24 | b << 16 | g << 8 | r) >>> 0;
+  }
+}
+let painted = null;
+function paintSand() {
+  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
+    const v = G[y * GW + x], o = y * PX * GW * PX + x * PX;
+    const q = v * 4, w = o + GW * PX; // 2 x 2 pontos por grão
+    if (v) { s32[o] = LUT[q]; s32[o + 1] = LUT[q + 1]; s32[w] = LUT[q + 2]; s32[w + 1] = LUT[q + 3]; } else s32[o] = s32[o + 1] = s32[w] = s32[w + 1] = 0;
+  }
+  sctx.putImageData(simg, 0, 0);
+}
+function beep(f, d = .09, type = 'sine', vol = .08) {
+  if (!sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    const o = ac.createOscillator(), a = ac.createGain(); o.type = type; o.frequency.value = f;
+    a.gain.setValueAtTime(vol, ac.currentTime); a.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + d);
+    o.connect(a).connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
+  } catch (e) { /* sem som, o jogo segue */ }
+}
+const say = t => { $('msg').textContent = t; };
+function reset() {
+  setPalette(LEVEL.pal);
+  G = LEVEL.pic.slice(); road = []; track = []; puffs = []; parts = []; moves = 0; over = false; stable = true; hintId = -1;
+  total = left = G.length;
+  occ = Array.from({ length: CFG.rows }, () => new Array(CFG.cols).fill(null));
+  cars = LEVEL.vehicles.map(v => {
+    const c = { ...v }; cellsOf(c).forEach(([x, y]) => occ[y][x] = c);
+    const h = c.dir & 1; c.x = LX + (c.gx + (h ? c.len / 2 : .5)) * C; c.y = LY + (c.gy + (h ? .5 : c.len / 2)) * C;
+    c.a = [-Math.PI / 2, 0, Math.PI / 2, Math.PI][c.dir]; c.z = 1; c.bump = 0; c.flash = 0; return c;
+  });
+  $('over').hidden = true; $('pct').textContent = '0% coletado'; pct = 0; hints = 3; hintLabel(); tip = LEVEL.n === 0 ? 0 : TIPS.length; $('name').textContent = LEVEL.n === undefined ? 'Sua foto' : `Fase ${LEVEL.n + 1}: ${ART[LEVELS[LEVEL.n].key].name}`; say('Toque em um veículo com a frente livre.');
+}
+// só manda esperar se algum veículo da pista ainda tem o que recolher
+function fullMsg() { const e = exposed(G); return road.some(v => e[v.c]) ? 'Pista cheia: espere um veículo encher.' : 'Pista cheia. Olhe a fileira de baixo!'; }
+function tap(v) {
+  if (over || !v || v.state !== 'lot') return false;
+  const b = blocker(v, occ);
+  if (b) { v.bump = 1; b.flash = 1; beep(140, .12, 'square', .04); say('Caminho bloqueado por outro veículo.'); return false; }
+  if (road.length >= CFG.max) { v.bump = 1; beep(140, .12, 'square', .04); say(fullMsg()); return false; }
+  cellsOf(v).forEach(([x, y]) => occ[y][x] = null);
+  road.push(v); v.state = 'drive'; v.s0 = joinAt(v); moves++; stable = false; hintId = -1; beep(420); say(road.length >= CFG.max ? fullMsg() : '');
+  const side = v.x < W / 2 ? 15 : W - 15, up = LY + 4;
+  v.path = v.dir === 0 ? [[v.x, LY + v.len * C / 2 - 4]] : v.dir === 1 ? [[W - 15, v.y], [W - 15, up]] : v.dir === 3 ? [[15, v.y], [15, up]] : [[v.x, LANE_B], [side, LANE_B], [side, up]];
+  v.onFull = () => { if (road.length >= CFG.max) say(''); road.splice(road.indexOf(v), 1); v.state = 'full'; beep(660, .12); setTimeout(() => beep(880, .16), 90); };
+  return true;
+}
+const turn = (v, ta, k) => { v.a += Math.atan2(Math.sin(ta - v.a), Math.cos(ta - v.a)) * Math.min(1, k); };
+function drive(v, dt) {
+  let d = 640 * dt;
+  while (d > 0 && v.path.length) {
+    const [tx, ty] = v.path[0], dx = tx - v.x, dy = ty - v.y, L = Math.hypot(dx, dy);
+    if (L <= d) { v.x = tx; v.y = ty; d -= L; v.path.shift(); } else { v.x += dx / L * d; v.y += dy / L * d; d = 0; }
+  }
+  if (v.path.length) turn(v, Math.atan2(v.path[0][1] - v.y, v.path[0][0] - v.x), dt * 16);
+}
+function follow(v, dt) { // acompanha a pista, suavizando a entrada
+  const p = trackPos(v.s), k = Math.exp(-dt * 11); v.ox *= k; v.oy *= k;
+  v.x = p.x + v.ox; v.y = p.y + v.oy; turn(v, p.a, dt * 14); v.z += (SC - v.z) * Math.min(1, dt * 9);
+}
+function update(dt) {
+  for (const v of cars) {
+    v.bump = Math.max(0, v.bump - dt * 4); v.flash = Math.max(0, v.flash - dt * 2.5);
+    if (v.state === 'drive') {
+      drive(v, dt);
+      if (!v.path.length && canJoin(v, v.s0, track)) { const p = trackPos(v.s0); v.s = v.s0; v.ox = v.x - p.x; v.oy = v.y - p.y; v.state = 'load'; track.push(v); stable = false; }
+    } else if (v.state === 'load') follow(v, dt);
+    else if (v.state === 'full') {
+      v.s = (v.s + CFG.speed * dt) % LAP; if (v.s >= ST && v.s < ST + ARC) { v.state = 'leave'; v.path = [[W + 70, YT]]; } else follow(v, dt);
+    } else if (v.state === 'leave') { drive(v, dt * .6); if (!CALM && Math.random() < .5) puffs.push({ x: v.x - carLen(v) / 2, y: v.y + (Math.random() - .5) * 8, t: 0 }); if (!v.path.length) v.state = 'gone'; }
+  }
+  for (const p of puffs) p.t += dt / .5;
+  puffs = puffs.filter(p => p.t < 1);
+  for (const p of parts) p.t += dt / .16;
+  parts = parts.filter(p => p.t < 1); hintT += dt;
+  if (over) return;
+  stable = tick(G, track, (x, val, v) => {
+    left--;
+    if (parts.length < 500) parts.push({ x: SX + x * PX, y: SY + GH * PX, car: v, dx: (Math.random() - .6) * carLen(v) * .6, dy: (Math.random() - .5) * 8, v: val, t: 0 });
+  });
+  const pc = Math.floor((total - left) / total * 100); if (pc !== pct) $('pct').textContent = (pct = pc) + '% coletado';
+  if (tip < TIPS.length && moves >= tip && stable && left && road.every(v => v.state === 'load')) { hint(true); say(TIPS[tip++]); }
+  if (!left) { if (cars.every(v => v.state === 'gone')) finish(true); }
+  else if (stable && track.length >= CFG.max) finish(false);
+}
+function finish(win) {
+  over = true;
+  $('oT').textContent = win ? 'Fase concluída' : 'Pista lotada';
+  $('oP').textContent = win ? `Toda a areia foi coletada com ${moves} veículos.` : 'Nenhum veículo na pista encontra areia da sua cor na fileira de baixo.';
+  const more = win && LEVEL.n < LEVELS.length - 1;
+  if (win && LEVEL.n !== undefined) { if (!save.done.includes(LEVEL.n)) save.done.push(LEVEL.n); if (more) save.cur = LEVEL.n + 1; store(); if (!more) $('oP').textContent = 'Era a última fase. Agora experimente uma foto sua.'; }
+  $('oB').textContent = more ? 'Próxima fase' : win ? 'Jogar de novo' : 'Tentar de novo'; $('oB').onclick = more ? () => goTo(LEVEL.n + 1) : reset; $('over').hidden = false; $('oB').focus();
+  (win ? [523, 659, 784, 1047] : [330, 262, 196]).forEach((f, i) => setTimeout(() => beep(f, .22), i * 130));
+}
+const hintLabel = () => { $('bHint').textContent = 'Dica: ' + hints; };
+function hint(auto) {
+  if (over) return;
+  if (road.length >= CFG.max) return say(fullMsg());
+  if (!auto && cars.some(v => v.id === hintId && v.state === 'lot')) return; // a dica atual ainda está na tela
+  if (!auto && !hints) return say('As 3 dicas desta fase acabaram.');
+  const e = exposed(G), busy = new Set(road.map(v => v.c));
+  const free = cars.filter(v => v.state === 'lot' && !blocker(v, occ));
+  const v = free.find(v => e[v.c] && !busy.has(v.c)) || free.find(v => e[v.c]) || free[0];
+  if (v) { hintId = v.id; hintT = 0; if (!auto) { hints--; hintLabel(); } say('Sugestão: o veículo destacado.'); }
+}
+function rr(x, y, w, h, r) {
+  ctx.beginPath(); if (ctx.roundRect) return ctx.roundRect(x, y, w, h, r);
+  r = Math.min(r, w / 2, h / 2); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+// um símbolo por cor, para quem confunde cores: círculo, quadrado, triângulo, losango, cruz, xis e anel
+function sym(c, x, y, r) {
+  const bar = r * .36, plus = [[-bar, -r], [bar, -r], [bar, -bar], [r, -bar], [r, bar], [bar, bar], [bar, r], [-bar, r], [-bar, bar], [-r, bar], [-r, -bar], [-bar, -bar]], q = Math.SQRT1_2;
+  const pts = { 2: [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(p => p.map(v => v * r * .85)), 3: [[0, -r], [r, r * .85], [-r, r * .85]], 4: [[0, -r * 1.15], [r * 1.15, 0], [0, r * 1.15], [-r * 1.15, 0]], 5: plus, 6: plus.map(([a, b]) => [(a - b) * q, (a + b) * q]) }[c];
+  ctx.beginPath();
+  if (pts) { pts.forEach(([a, b], i) => i ? ctx.lineTo(x + a, y + b) : ctx.moveTo(x + a, y + b)); ctx.closePath(); } else ctx.arc(x, y, r, 0, 7);
+  if (c === 7) { ctx.lineWidth = r * .9 + 2; ctx.strokeStyle = '#1d1a26'; ctx.stroke(); ctx.lineWidth = r * .55; ctx.strokeStyle = '#fff'; ctx.stroke(); return; }
+  ctx.lineWidth = 2.4; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1d1a26'; ctx.stroke(); ctx.lineJoin = 'miter'; ctx.fillStyle = '#fff'; ctx.fill();
+}
+function sandSymbols() { // marca cada trecho de cor da fileira de baixo
+  const b = (GH - 1) * GW;
+  for (let x = 0, a = 0; x < GW; x = a) { const c = G[b + x] & 7; while (a < GW && (G[b + a] & 7) === c) a++; if (c && a - x >= 7) sym(c, SX + (x + a) / 2 * PX, SY + GH * PX - 10, 5); }
+}
+function drawCar(v) {
+  const L = v.len * C - 5, B = C - 6, load = v.got / v.cap;
+  const push = Math.sin(v.bump * Math.PI) * 5;
+  ctx.save(); ctx.translate(v.x + (v.state === 'lot' ? DX[v.dir] * push : 0), v.y + (v.state === 'lot' ? DY[v.dir] * push : 0));
+  ctx.save(); ctx.translate(2, 3); ctx.rotate(v.a); ctx.scale(v.z, v.z); ctx.fillStyle = 'rgba(20,22,35,.35)'; rr(-L / 2, -B / 2, L, B, 7); ctx.fill(); ctx.restore();
+  ctx.rotate(v.a); ctx.scale(v.z, v.z);
+  ctx.fillStyle = '#20222c';
+  for (const wx of [-L / 2 + 8, L / 2 - 17]) { rr(wx, -B / 2 - 2, 10, B + 4, 2); ctx.fill(); }
+  ctx.fillStyle = css(v.c); rr(-L / 2, -B / 2, L, B, 7); ctx.fill();
+  ctx.lineWidth = 1.5; ctx.strokeStyle = css(v.c, .6); ctx.stroke();
+  // cabine
+  ctx.fillStyle = '#26364f'; rr(L / 2 - 14, -B / 2 + 4, 7, B - 8, 2.5); ctx.fill();
+  ctx.fillStyle = '#fff3b0'; ctx.fillRect(L / 2 - 3, -B / 2 + 3, 2.5, 4); ctx.fillRect(L / 2 - 3, B / 2 - 7, 2.5, 4);
+  if (v.len === 4) { ctx.fillStyle = '#26364f'; for (let k = 0; k < 6; k++) { ctx.fillRect(-L / 2 + 8 + k * 14, -B / 2 + 1, 9, 2.4); ctx.fillRect(-L / 2 + 8 + k * 14, B / 2 - 3.4, 9, 2.4); } }
+  // caçamba
+  const bx = -L / 2 + 4, bw = L - 21, by = -B / 2 + 4.5, bh = B - 9;
+  ctx.fillStyle = css(v.c, .5); rr(bx, by, bw, bh, 3); ctx.fill();
+  if (load > 0) { ctx.fillStyle = css(v.c, 1.12); rr(bx, by, Math.max(2, bw * load), bh, 3); ctx.fill(); }
+  if (v.state === 'lot') {
+    const mx = marks ? bx + bw - 11.5 : bx + bw / 2;
+    if (marks) { ctx.save(); ctx.translate(bx + 7, 0); ctx.rotate(-v.a); sym(v.c, 0, 0, 4.4); ctx.restore(); }
+    ctx.fillStyle = '#fff'; ctx.beginPath();
+    ctx.moveTo(mx + 10, 0); ctx.lineTo(mx + 2, -6.5); ctx.lineTo(mx + 2, -2.2); ctx.lineTo(mx - 9, -2.2); ctx.lineTo(mx - 9, 2.2); ctx.lineTo(mx + 2, 2.2); ctx.lineTo(mx + 2, 6.5); ctx.fill();
+  }
+  if (v.flash > 0 || v.id === hintId) {
+    ctx.globalAlpha = v.id === hintId ? .55 + .45 * Math.sin(hintT * 8) : v.flash; ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; rr(-L / 2 - 1, -B / 2 - 1, L + 2, B + 2, 8); ctx.stroke();
+  }
+  ctx.restore();
+}
+const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function drawTrack() {
+  const lane = (w, c, dash) => { ctx.lineWidth = w; ctx.strokeStyle = c; ctx.setLineDash(dash || []); rr(XL - TR, YT, ST + 2 * TR, 2 * TR, TR); ctx.stroke(); ctx.setLineDash([]); };
+  const full = road.length >= CFG.max, pulse = CALM ? 1 : .5 + .5 * Math.sin(hintT * 7), e = exposed(G);
+  // saída dos veículos cheios
+  ctx.fillStyle = '#fff'; ctx.fillRect(XR, YT - 16, W - XR, 32);
+  ctx.fillStyle = '#3b4050'; ctx.fillRect(XR, YT - 13.5, W - XR, 27);
+  // zebra, asfalto e sentido da pista
+  lane(34, '#fff'); lane(34, '#d8323f', [10, 10]); lane(28, '#3b4050');
+  if (full) { ctx.globalAlpha = pulse; lane(34, '#ffb300'); ctx.globalAlpha = 1; lane(28, '#3b4050'); }
+  ctx.strokeStyle = 'rgba(255,255,255,.42)'; ctx.lineWidth = 2.2; ctx.lineCap = ctx.lineJoin = 'round';
+  for (let k = 0; k < 20; k++) {
+    const p = trackPos(k * LAP / 20 + (CALM ? 0 : hintT * 26)); ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+    ctx.beginPath(); ctx.moveTo(-3, -5); ctx.lineTo(2, 0); ctx.lineTo(-3, 5); ctx.stroke(); ctx.restore();
+  }
+  ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+  // canteiro central: um mostrador por vaga da pista, com cor e quanto já encheu
+  ctx.fillStyle = '#4f9a4d'; rr(XL - 8, YT + 14, ST + 16, 2 * TR - 28, 9); ctx.fill();
+  const w = 58, gap = 6, x0 = W / 2 - (CFG.max * w + (CFG.max - 1) * gap) / 2, y = YT + TR - 6.5;
+  for (let k = 0; k < CFG.max; k++) {
+    const x = x0 + k * (w + gap), v = road[k];
+    ctx.fillStyle = v ? css(v.c, .4) : 'rgba(20,50,25,.35)'; rr(x, y, w, 13, 6.5); ctx.fill();
+    if (!v) continue;
+    ctx.save(); ctx.clip(); ctx.fillStyle = css(v.c, 1.08); ctx.fillRect(x, y, w * v.got / v.cap, 13); ctx.restore();
+    const idle = v.state === 'load' && !e[v.c]; // sem areia da sua cor na fileira de baixo
+    ctx.lineWidth = 1.6; ctx.strokeStyle = '#fff'; ctx.setLineDash(idle ? [3, 3] : []); rr(x, y, w, 13, 6.5); ctx.stroke(); ctx.setLineDash([]);
+    if (marks) sym(v.c, x + 9, y + 6.5, 3.8);
+    if (idle) { ctx.fillStyle = '#fff'; for (const q of [-1, 0, 1]) { ctx.beginPath(); ctx.arc(x + w / 2 + q * 7, y + 6.5, 1.9, 0, 7); ctx.fill(); } }
+  }
+}
+function draw() {
+  ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+  ctx.fillStyle = '#6b7183'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#e8cf9c'; ctx.fillRect(0, 0, W, 286);
+  ctx.fillStyle = '#7a4522'; rr(SX - 7, SY - 6, GW * PX + 14, GH * PX + 12, 9); ctx.fill();
+  ctx.fillStyle = '#2c2433'; ctx.fillRect(SX, SY, GW * PX, GH * PX);
+  if (!G.still || painted !== G) { paintSand(); painted = G.still ? G : null; } // só redesenha a areia quando ela muda
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(sandCv, SX, SY);
+  if (marks) sandSymbols();
+  drawTrack();
+  ctx.fillStyle = '#7d8498'; rr(LX - 2, LY - 2, CFG.cols * C + 4, CFG.rows * C + 4, 8); ctx.fill();
+  for (const v of cars) if (v.state === 'lot') drawCar(v);
+  for (const v of cars) if (v.state !== 'lot' && v.state !== 'gone') drawCar(v);
+  for (const p of puffs) { ctx.fillStyle = `rgba(255,255,255,${.6 * (1 - p.t)})`; ctx.beginPath(); ctx.arc(p.x - p.t * 10, p.y, 3 + p.t * 6, 0, 7); ctx.fill(); }
+  for (const p of parts) {
+    ctx.fillStyle = css(p.v & 7, lightOf(p.v)); ctx.fillRect(p.x + (p.car.x + p.dx - p.x) * p.t, p.y + (p.car.y + p.dy - p.y) * p.t, 2.4, 2.4);
+  }
+  ctx.font = '700 13px "Trebuchet MS", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const v of cars) if (v.state === 'load') {
+    ctx.lineWidth = 3.5; ctx.strokeStyle = '#1d1a26'; ctx.strokeText(v.cap - v.got, v.x, v.y + 1); ctx.fillStyle = '#fff'; ctx.fillText(v.cap - v.got, v.x, v.y + 1);
+  }
+}
+function resize() {
+  const st = $('stage'); scale = Math.min(st.clientWidth / W, (st.clientHeight - 6) / H);
+  const d = Math.min(3, window.devicePixelRatio || 1);
+  cv.style.width = W * scale + 'px'; cv.style.height = H * scale + 'px'; cv.width = Math.round(W * scale * d); cv.height = Math.round(H * scale * d); draw();
+}
+cv.addEventListener('pointerdown', e => {
+  const r = cv.getBoundingClientRect(), x = Math.floor(((e.clientX - r.left) / r.width * W - LX) / C), y = Math.floor(((e.clientY - r.top) / r.height * H - LY) / C);
+  if (occ[y] && occ[y][x]) tap(occ[y][x]);
+});
+$('bRestart').onclick = reset; $('bLevels').onclick = $('oL').onclick = showLevels; $('bClose').onclick = () => { $('levels').hidden = true; }; $('bHint').onclick = () => hint();
+$('bSound').onclick = () => { sound = !sound; $('bSound').textContent = 'Som: ' + (sound ? 'sim' : 'não'); $('bSound').setAttribute('aria-pressed', sound); };
+const marksLabel = () => { $('bMarks').textContent = 'Símbolos para daltônicos: ' + (marks ? 'sim' : 'não'); $('bMarks').setAttribute('aria-pressed', marks); };
+$('bMarks').onclick = () => { save.marks = marks = !marks; store(); marksLabel(); draw(); }; marksLabel();
+// a foto é lida só neste aparelho; nada é enviado
+function usePhoto(img, w, h) {
+  const c = document.createElement('canvas'); c.width = GW; c.height = GH;
+  const x = c.getContext('2d', { willReadFrequently: true }), k = Math.max(GW / w, GH / h);
+  x.fillStyle = '#fff'; x.fillRect(0, 0, GW, GH); x.imageSmoothingQuality = 'high';
+  x.drawImage(img, (GW - w * k) / 2, (GH - h * k) / 2, w * k, h * k);
+  const d = x.getImageData(0, 0, GW, GH).data;
+  return d;
+}
+let job = null;
+const photoBusy = on => { $('bPhoto').disabled = on; $('bPhoto').textContent = on ? 'Criando…' : 'Usar foto'; };
+function stopPhoto() { if (job) { job.terminate(); job = null; } photoBusy(false); }
+function photoDone(l) {
+  stopPhoto(); if (!l) return say('Essa foto tem cores parecidas demais. Escolha outra.');
+  LEVEL = l; $('levels').hidden = true; reset(); say('Sua foto virou areia. Boa partida!');
+}
+function makePhoto(d) { // calcula em segundo plano para não travar a tela; se o aparelho não permitir, calcula aqui mesmo
+  const here = () => { stopPhoto(); setTimeout(() => photoDone(photoToLevel(d)), 40); };
+  try {
+    const src = document.querySelector('script').textContent, a = src.indexOf('/*CORE-START'), b = src.indexOf('/*CORE-END');
+    const u = URL.createObjectURL(new Blob([src.slice(a, b) + ';onmessage = e => postMessage(photoToLevel(e.data));'], { type: 'text/javascript' }));
+    job = new Worker(u); job.onmessage = e => { URL.revokeObjectURL(u); photoDone(e.data); }; job.onerror = e => { e.preventDefault(); URL.revokeObjectURL(u); here(); }; job.postMessage(d);
+  } catch (e) { here(); }
+}
+function loadPhoto(u) {
+  stopPhoto(); photoBusy(true); say('Transformando a foto em areia…');
+  const im = new Image(), free = () => { if (u.startsWith('blob:')) URL.revokeObjectURL(u); };
+  im.onload = () => { const d = usePhoto(im, im.naturalWidth, im.naturalHeight); free(); makePhoto(d); };
+  im.onerror = () => { free(); stopPhoto(); say('Não consegui abrir esse arquivo. Use uma foto JPG ou PNG.'); };
+  im.src = u;
+}
+$('bPhoto').onclick = () => $('file').click();
+$('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) loadPhoto(URL.createObjectURL(f)); };
+addEventListener('resize', resize);
+reset(); resize();
+let last = performance.now(), acc = 0; const DT = 1 / 60;
+function frame(t) { // para enquanto a lista de fases ou o resultado cobre o jogo
+  if ($('levels').hidden && $('over').hidden) { acc += Math.min(.1, (t - last) / 1000); while (acc >= DT) { update(DT); acc -= DT; } draw(); }
+  last = t; requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
