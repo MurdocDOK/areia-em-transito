@@ -1,5 +1,5 @@
-AREIA1 8 4
-l+oozczfxPHkAzD2eKWNUiXdVVJwj5DTM6jPOoMbcujwJwlDUrwSHzlrQ/GafI53hbqVP1TxPDoZYkHsN85ds2NZ0yqmP+oRWpPKEAkeRaXfkkkKSgPKPtEOTXLBoT7G/O3ikn9rmBLKQem/BCmKlDj/rGKDQeQ3IgLa1L1LuNtNP+NpfwwKxJF59jHuA33/vG2rxTsz3FGbH7uay2StkLcqeSSGHDoboylp5TqIUKP5jkQJvuVQzbh8k9oRn29ZHaPMI402fP2PdFitMSg/M2xn4TrZBL+zt71GHkIOg3YXPZdU/B9lre8irsl4+fnwsmEkBtOX3zu3eNOu44qC6t0q5eILRlqX3DDJY7I+jnSb4penUhj0ROF3teFInOIA2zzxqcOfTiNuzwLSVLYo+9z1ZNAxgOFMITtksSiaSntKiGrFd66jWCS91Mp7yh+5LWoTNPcQcWgRERSJao7dw2oUnWPwTaiQuSDVZoEm9BASm9u1nb+lH5qKM2fPIO/q
+AREIA1 9 4
+V5f0gOV7+yoidSMqrmN7F9Wm+zjf4/asYzNDmZ2MFjo/Irk1uD0cK3qNFXQBI8efXA1GbwIKL8glHQh3QrNfqbkhlX5EOe2gxtrBV2zCMHnO63UqvdXelp+O/Y1aLVPzk8uXpNXvMJaiNTixrf2vWZG/lc1Y33mwnGDx/N6ObRiXmvNjH2Ewunk0nTnFDh3JM0TB5MbT0LG0wZhjjEfDIOT8mKkftJKC20diyqkRsPcipkfoA59Tv0k8xSE2Tl702CG9tdfYNlrH2cpof2YEvAQUnNyseWxixMBY3ooAqxwWGxJ8TFHOFIJmJRbgZlEvLsaqX1AXsyLsNpByVb6lTqOYm4nK+0dB294MuKSSVHuqf+N4wkPm2j/oze+7AY1s32RCIbUxTr4hMeVtf2cKSlrIMauo6BtCjBVnO5kvRgj+NumFgweQ82AUu5i3muaBbsUkiWLN38cpKn08KSAuTDYwbE4m+sGpyIN3Nz34cbWAg63YMPzpbaazW5O+VFCu
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -76,6 +76,8 @@ l+oozczfxPHkAzD2eKWNUiXdVVJwj5DTM6jPOoMbcujwJwlDUrwSHzlrQ/GafI53hbqVP1TxPDoZYkHs
   @media (max-height: 800px) { #mArt { width: 70%; align-self: center; } #pMenu h2 b { font-size: 40px; } #pMenu > button { min-height: 48px; margin-bottom: 10px; } }
   @media (max-height: 640px) { #mArt { width: 46%; } #pMenu h2, #pMenu h2 b { font-size: 28px; } }
   @media (prefers-reduced-motion: reduce) { .pane, #card, #stars i.on, #grid .now canvas { animation: none; } #confetti { display: none; } }
+  #upMsg { text-align: center; font-weight: 700; }
+  #upMsg:empty { display: none; }
   #bErase { margin-top: 18px; background: #9c2f22; box-shadow: 0 3px 0 #6b1d14; }
   #levels header { padding: 0 0 12px; align-items: center; }
   #pGrid header { width: auto; max-width: none; position: sticky; top: -12px; z-index: 1; margin: -12px -12px 0; padding: 12px; background: rgba(255,246,226,.94); }
@@ -122,6 +124,7 @@ l+oozczfxPHkAzD2eKWNUiXdVVJwj5DTM6jPOoMbcujwJwlDUrwSHzlrQ/GafI53hbqVP1TxPDoZYkHs
   <button id="bSound" aria-pressed="true"></button><label>Volume dos efeitos <input id="vSound" type="range" min="10" max="100" step="10"></label>
   <button id="bVib" aria-pressed="true"></button>
   <button id="bMarks" aria-pressed="false"></button>
+  <button id="bUpdate" hidden>Buscar atualização</button><p id="upMsg" aria-live="polite"></p>
   <button id="bErase"></button>
 </div>
 <div id="pHelp" class="pane" role="dialog" aria-labelledby="hT" hidden><header><h2 id="hT">Como jogar</h2><button class="back">Voltar</button></header>
@@ -1713,6 +1716,18 @@ function goBack() {
   if ($('pMenu').hidden) showMenu(); else $('bPlay').onclick();
   return true;
 }
+// atualização a pedido: só o aplicativo tem internet. Ele se apresenta chamando appVersion; o pedido é
+// uma navegação que ele intercepta, e a resposta chega em updateResult (1 baixou, 0 já é a mais nova, -1 falhou)
+let version = 0, asking = 0;
+function appVersion(n) { version = n; $('bUpdate').hidden = false; $('upMsg').textContent = 'Versão do jogo: ' + n; }
+function updateResult(r) {
+  clearTimeout(asking); $('bUpdate').disabled = r === 1;
+  $('upMsg').textContent = r === 1 ? 'Versão nova baixada. Reabrindo…' : r === 0 ? `O jogo já está na versão mais nova (${version}).` : 'Não consegui buscar. Confira a internet e tente de novo.';
+}
+$('bUpdate').onclick = () => {
+  $('bUpdate').disabled = true; $('upMsg').textContent = 'Procurando…';
+  clearTimeout(asking); asking = setTimeout(() => updateResult(-1), 30000); location.href = '/atualizar';
+};
 let erasing = 0;
 const eraseLabel = () => { clearTimeout(erasing); erasing = 0; $('bErase').textContent = 'Apagar progresso'; };
 $('bErase').onclick = () => {
