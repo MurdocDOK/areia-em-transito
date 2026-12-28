@@ -1,5 +1,5 @@
-AREIA1 5 4
-rE8G9v/X5LHuJGXSHQ1M3tNfo3EZmsFev1BPofrTqgGDIVikyL/12pSdN8biv+Y5rpabLWm4lfe3WAH0Taz8Zq02gUom4DxFYnKCmcIakFu/Cp5PiKYoB8StqeiXl+somFOJSni622kLOT/awEJLzYe3BYWZm3jjDLViN5R9Ed11IHdvUFvvZL8z5uZiJ/7Uj45eMM5A2en4YdW+o+Uoh000Xqldp5JSnWsRJ14qsU6zDD6OL48g0KNJJLuJ4eNDqvWG0mkVGkv6Kdy5sGyJJhgq0WXWllo3uPvOGicF5XnV7hCs3tv0SOekm7Ux79PG44XryKBsgts4AsrHE9bQ5JL16Z3T5+haMA65hMq8AGfgh9jGelPu8/WHc2dO5ARAXdRoWho/AYg7NfQi9MD0klLIsqoPHrzT1posMQUDXDHDoxQwEehgVjqcdlHCXFpwPZb43pWnkc8UHZAx3VguIO6AQbSjgOrjYi7mQodQUhUhSOVl4dNcSwKy9XF4T5F+
+AREIA1 6 4
+baFvq2orR/8IW6nPeY2DBmwDjj7he27A1+gGnvgJobIMttjicIN2N8OFhMD7nYQ0Qel77RfYazeobtfxTDFSV7gmyKSfRG1HhO/YD5IkET9asltoW4bdrAtrdAs/fJIhg+wkGxtNS6z9FQONInX3Yi5G5hPm49MsxNAeTePXTvSHl9H4eVFcJjTwpceoYjWHH4PtcnkRS2dWU2lzbKRhj819gGS1oqo+Q4d9bpiX3z0/nzo3IUpkK/mR7ytvVc7ikVOYgJASm8rHP/q/7bweJwb9KrDyxgzj0gBYY4fxfS8M44CCA6RhkoWU8KSMs2WJE/0s60+FY2PYLlHMMOUTT36ia6MYukSokD3hyh1BIOCqDyi3lfgVHFK1na0NdFgV8UmpcCG//1LPT29ut2NaslIRvqsdhKegBeMY+p8RYr6OYPECl+KBjODmyPU5ofirWPEJXJBZmHMhvXTQxED1l1OZN8gw/eVNp6OQHcKwAukCEmiUbFTpeBxIxDriWxgd
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -69,15 +69,23 @@ rE8G9v/X5LHuJGXSHQ1M3tNfo3EZmsFev1BPofrTqgGDIVikyL/12pSdN8biv+Y5rpabLWm4lfe3WAH0
   #grid em { display: block; font-style: normal; font-size: 16px; color: #d98e00; }
   @media (max-height: 800px) { #mArt { width: 70%; align-self: center; } #pMenu h2 b { font-size: 40px; } #pMenu > button { min-height: 48px; margin-bottom: 10px; } }
   @media (max-height: 640px) { #mArt { width: 46%; } #pMenu h2, #pMenu h2 b { font-size: 28px; } }
-  @media (prefers-reduced-motion: reduce) { .pane, #card, #stars i.on { animation: none; } #confetti { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .pane, #card, #stars i.on, #grid .now canvas { animation: none; } #confetti { display: none; } }
   #bErase { margin-top: 18px; background: #9c2f22; box-shadow: 0 3px 0 #6b1d14; }
   #levels header { padding: 0 0 12px; align-items: center; }
-  #grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  #grid button { display: flex; align-items: center; gap: 8px; padding: 6px; text-align: left; white-space: normal; background: #fff6e2; color: #3a2a1a; box-shadow: 0 3px 0 #d3b98a; }
-  #grid button:disabled { opacity: .6; cursor: default; }
-  #grid .now { outline: 3px solid #8a4b22; }
-  #grid canvas { width: 76px; height: 57px; border-radius: 6px; flex: none; }
-  #grid small { display: block; font-size: 13px; font-weight: 400; color: #2c6b35; }
+  #pGrid header { width: auto; max-width: none; position: sticky; top: -12px; z-index: 1; margin: -12px -12px 0; padding: 12px; background: rgba(255,246,226,.94); }
+  #grid { position: relative; }
+  #grid svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #grid polyline { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+  #grid button { position: absolute; width: 104px; margin-left: -52px; padding: 0; background: none; box-shadow: none; color: #3a2a1a; white-space: normal; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 13px; line-height: 1.15; }
+  #grid button:active { box-shadow: none; }
+  #grid button:disabled { cursor: default; }
+  #grid canvas { width: 88px; height: 66px; border-radius: 14px; border: 4px solid #fff6e2; box-shadow: 0 4px 0 #a8834a; flex: none; }
+  #grid button:disabled canvas { border-color: #d9c8a3; box-shadow: 0 3px 0 #b7a27c; }
+  #grid .now canvas { border-color: #2f8f3a; box-shadow: 0 4px 0 #1d5e25; animation: beat 1.1s ease-in-out infinite alternate; }
+  @keyframes beat { to { transform: scale(1.1); } }
+  #grid span { background: rgba(255,246,226,.92); border-radius: 8px; padding: 1px 6px; }
+  #grid small { display: block; font-size: 12px; font-weight: 400; color: #2c6b35; }
+  #grid em { display: block; font-style: normal; font-size: 15px; color: #c98600; }
   #over { position: fixed; inset: 0; background: rgba(40,25,12,.6); display: flex; align-items: center; justify-content: center; padding: 20px; }
   #over[hidden] { display: none; }
   #card { background: #fff6e2; border-radius: 18px; padding: 26px 24px; max-width: 330px; text-align: center; }
@@ -106,6 +114,7 @@ rE8G9v/X5LHuJGXSHQ1M3tNfo3EZmsFev1BPofrTqgGDIVikyL/12pSdN8biv+Y5rpabLWm4lfe3WAH0
 <div id="pSet" class="pane" role="dialog" aria-labelledby="sT" hidden><header><h2 id="sT">Configurações</h2><button class="back">Voltar</button></header>
   <button id="bMusic" aria-pressed="true"></button><label>Volume da música <input id="vMusic" type="range" min="10" max="100" step="10"></label>
   <button id="bSound" aria-pressed="true"></button><label>Volume dos efeitos <input id="vSound" type="range" min="10" max="100" step="10"></label>
+  <button id="bVib" aria-pressed="true"></button>
   <button id="bMarks" aria-pressed="false"></button>
   <button id="bErase"></button>
 </div>
@@ -1346,7 +1355,7 @@ const css = (c, f = 1) => `rgb(${COL[c].map(v => Math.min(255, Math.round(v * f)
 const $ = id => document.getElementById(id), cv = $('cv'), ctx = cv.getContext('2d');
 // progresso guardado só neste aparelho
 const KEY = 'areia-em-transito-1'; let save = { done: [], cur: 0, vm: 100, ve: 100, stars: {} };
-try { const q = JSON.parse(localStorage.getItem(KEY)); if (q && Array.isArray(q.done)) save = { done: q.done.filter(n => LEVELS[n]), cur: LEVELS[q.cur] ? q.cur : 0, marks: !!q.marks, quiet: !!q.quiet, nomusic: !!q.nomusic || (!!q.quiet && q.vm === undefined), vm: q.vm >= 10 && q.vm <= 100 ? +q.vm : 100, ve: q.ve >= 10 && q.ve <= 100 ? +q.ve : 100, stars: Object.fromEntries(Object.entries(q.stars || {}).filter(([n, v]) => LEVELS[n] && [1, 2, 3].includes(v))) }; } catch (e) { /* começa do zero */ }
+try { const q = JSON.parse(localStorage.getItem(KEY)); if (q && Array.isArray(q.done)) save = { done: q.done.filter(n => LEVELS[n]), cur: LEVELS[q.cur] ? q.cur : 0, marks: !!q.marks, quiet: !!q.quiet, novib: !!q.novib, nomusic: !!q.nomusic || (!!q.quiet && q.vm === undefined), vm: q.vm >= 10 && q.vm <= 100 ? +q.vm : 100, ve: q.ve >= 10 && q.ve <= 100 ? +q.ve : 100, stars: Object.fromEntries(Object.entries(q.stars || {}).filter(([n, v]) => LEVELS[n] && [1, 2, 3].includes(v))) }; } catch (e) { /* começa do zero */ }
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* segue sem salvar */ } };
 const isOpen = n => n === 0 || save.done.includes(n) || save.done.includes(n - 1);
 if (!isOpen(save.cur)) save.cur = 0;
@@ -1368,8 +1377,8 @@ function showMenu() {
 }
 let drawing = 0;
 function showLevels() {
-  const wait = [], turn = ++drawing;
-  $('grid').replaceChildren(...LEVELS.map((d, n) => {
+  const wait = [], turn = ++drawing, STEP = 122, high = LEVELS.length * STEP + 12, place = n => [50 + 30 * Math.sin(n * .85), (LEVELS.length - 1 - n) * STEP + 12];
+  const nodes = LEVELS.map((d, n) => {
     const b = document.createElement('button'), c = document.createElement('canvas'), t = document.createElement('span'), a = ART[d.key], ok = isOpen(n);
     c.width = GW; c.height = GH; const x = c.getContext('2d');
     x.fillStyle = 'rgb(150,134,112)'; x.fillRect(0, 0, GW, GH);
@@ -1378,13 +1387,22 @@ function showLevels() {
       for (let i = 0; i < g.length; i++) { const q = a.pal[g[i] & 7], l = lightOf(g[i]); im.data.set([q[0] * l, q[1] * l, q[2] * l, 255], i * 4); } x.putImageData(im, 0, 0); } });
     t.textContent = (n + 1) + '. ' + (ok ? a.name : 'Fechada');
     if (save.done.includes(n)) { const q = save.stars[n], e = document.createElement(q ? 'em' : 'small'); e.textContent = q ? '★'.repeat(q) + '☆'.repeat(3 - q) : 'Concluída'; if (q) e.setAttribute('aria-label', `${q} de 3 estrelas`); t.append(e); }
-    b.append(c, t); b.disabled = !ok; if (n === LEVEL.n) b.className = 'now'; b.onclick = () => goTo(n); return b;
-  }));
+    b.append(c, t); const [px, py] = place(n); b.style.left = px + '%'; b.style.top = py + 'px'; b.disabled = !ok; if (n === LEVEL.n) b.className = 'now'; b.onclick = () => goTo(n); return b;
+  });
+  // a trilha: areia até onde o jogador chegou, apagada dali em diante
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), far = LEVELS.reduce((m, d, n) => isOpen(n) ? n : m, 0);
+  svg.setAttribute('viewBox', `0 0 100 ${high}`); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
+  for (const [from, to, color, width] of [[0, LEVELS.length - 1, '#c9a86a', 18], [0, far, '#8a4b22', 8]]) {
+    const l = document.createElementNS(NS, 'polyline');
+    l.setAttribute('points', Array.from({ length: to - from + 1 }, (_, i) => { const [px, py] = place(from + i); return `${px},${py + 37}`; }).join(' '));
+    l.setAttribute('stroke', color); l.setAttribute('stroke-width', width); svg.append(l);
+  }
+  $('grid').style.height = high + 'px'; $('grid').replaceChildren(svg, ...nodes);
   // primeiro as fases perto da atual, que é onde a lista abre
   wait.sort((p, q) => Math.abs(p.n - (LEVEL.n || 0)) - Math.abs(q.n - (LEVEL.n || 0)));
   const next = () => { if (turn !== drawing || $('levels').hidden || $('pGrid').hidden || !wait.length) return; wait.shift().draw(); setTimeout(next); };
   setTimeout(next);
-  screen('pGrid'); ($('grid').querySelector('.now') || $('grid').querySelector('button')).focus();
+  screen('pGrid'); const here = $('grid').querySelector('.now') || $('grid').querySelector('button'); here.scrollIntoView({ block: 'center' }); here.focus({ preventScroll: true });
 }
 let pct = 0, hints = 3, G, road, track, puffs = [], cars, occ, parts, total, left, over, stable, moves, scale = 1, hintId = -1, hintT = 0, sound = true, ac = null;
 
@@ -1415,6 +1433,8 @@ function note(c, out, f, t, d, vol, type = 'sine', att = .005) {
   o.connect(a).connect(out); o.start(t); o.stop(t + d);
 }
 /*SOM-END*/
+// o aparelho só vibra no aplicativo com permissão para isso; nos anteriores, não acontece nada
+function buzz(p) { if (!save.novib && navigator.vibrate) try { navigator.vibrate(p); } catch (e) { /* sem vibração, o jogo segue */ } }
 let music = !save.nomusic, band = null, bandGain = null, song = null, loading = false;
 function audio() { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended' && !document.hidden) ac.resume(); return ac; }
 function beep(f, d = .09, type = 'sine', vol = .25) {
@@ -1479,13 +1499,13 @@ function fullMsg() { const e = exposed(G); return road.some(v => e[v.c]) ? 'Pist
 function tap(v) {
   if (over || !v || v.state !== 'lot') return false;
   const b = blocker(v, occ);
-  if (b) { v.bump = 1; b.flash = 1; beep(140, .12, 'square', .1); say('Caminho bloqueado por outro veículo.'); return false; }
-  if (road.length >= CFG.max) { v.bump = 1; beep(140, .12, 'square', .1); say(fullMsg()); return false; }
+  if (b) { v.bump = 1; b.flash = 1; buzz(40); beep(140, .12, 'square', .1); say('Caminho bloqueado por outro veículo.'); return false; }
+  if (road.length >= CFG.max) { v.bump = 1; buzz(40); beep(140, .12, 'square', .1); say(fullMsg()); return false; }
   cellsOf(v).forEach(([x, y]) => occ[y][x] = null);
-  road.push(v); v.state = 'drive'; v.s0 = joinAt(v); moves++; stable = false; hintId = -1; beep(420); say(road.length >= CFG.max ? fullMsg() : '');
+  road.push(v); v.state = 'drive'; v.s0 = joinAt(v); moves++; stable = false; hintId = -1; buzz(15); beep(420); say(road.length >= CFG.max ? fullMsg() : '');
   const side = v.x < W / 2 ? 15 : W - 15, up = LY + 4;
   v.path = v.dir === 0 ? [[v.x, LY + v.len * C / 2 - 4]] : v.dir === 1 ? [[W - 15, v.y], [W - 15, up]] : v.dir === 3 ? [[15, v.y], [15, up]] : [[v.x, LANE_B], [side, LANE_B], [side, up]];
-  v.onFull = () => { if (road.length >= CFG.max) say(''); road.splice(road.indexOf(v), 1); v.state = 'full'; beep(660, .12); setTimeout(() => beep(880, .16), 90); };
+  v.onFull = () => { if (road.length >= CFG.max) say(''); road.splice(road.indexOf(v), 1); v.state = 'full'; buzz(25); beep(660, .12); setTimeout(() => beep(880, .16), 90); };
   return true;
 }
 const turn = (v, ta, k) => { v.a += Math.atan2(Math.sin(ta - v.a), Math.cos(ta - v.a)) * Math.min(1, k); };
@@ -1527,7 +1547,7 @@ function update(dt) {
   else if (stable && track.length >= CFG.max) finish(false);
 }
 function finish(win) {
-  over = true;
+  over = true; buzz(win ? [40, 60, 40, 60, 140] : 220);
   $('oT').textContent = win ? 'Fase concluída' : 'Pista lotada';
   $('oP').textContent = win ? `Toda a areia foi coletada com ${moves} veículos.` : 'Nenhum veículo na pista encontra areia da sua cor na fileira de baixo.';
   const more = win && LEVEL.n < LEVELS.length - 1;
@@ -1684,6 +1704,8 @@ sound = !save.quiet; soundLabel();
 // o aparelho só libera o som depois do primeiro toque; fora da tela, tudo para
 addEventListener('click', playMusic); addEventListener('pointerdown', playMusic);
 document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else if (sound || music) ac.resume(); });
+const vibLabel = () => { $('bVib').textContent = 'Vibração: ' + (save.novib ? 'não' : 'sim'); $('bVib').setAttribute('aria-pressed', !save.novib); };
+$('bVib').onclick = () => { save.novib = !save.novib; store(); vibLabel(); buzz(40); }; vibLabel();
 const marksLabel = () => { $('bMarks').textContent = 'Símbolos para daltônicos: ' + (marks ? 'sim' : 'não'); $('bMarks').setAttribute('aria-pressed', marks); };
 $('bMarks').onclick = () => { save.marks = marks = !marks; store(); marksLabel(); draw(); }; marksLabel();
 // a foto é lida só neste aparelho; nada é enviado
