@@ -1,12 +1,12 @@
-AREIA1 4 4
-qmyIpu2ClHjeNmCAfKGd3nZ+dULFFCQXI5/4Yy7JxEr+fXgI3d5uG7TStZCyhdaHp78TLAJMzsCCxa8V4w0bP1mysjhB6sIsDPl6XQwoUoMDSyQ2vkb+AFedo8Uc+4gFX3aetrEoFNmcFEAsyZNQgnJxNbG+hwjuJra3N4CVZfGwgSjQJr/WSY6Nu6ottBoeZwxDRwTkAzavhngWR8AmXYS2c41r7paA+U2DjL4voDv93telV5uli+IRt5OtQyTyWivPzw04UsGK0exOxevK4iU7F2dWFwvXj64fENGDuQn5hC7zUGLijFix1QXf1VTIEQKNW5Xquh5ZfaVLXQLx9OuRCqH5CA5ya+5FQQuSeIaLc5jOGsRWoGKTXNg3VtRFnxqE3M/cAp51htqtmGX48PMDhXbckJePvbe/uyNTqmISlzRM/pv2Fyx07hFWwN4MBDAXpbtZ6JH2XqdJ3/VnbDxKGK3v5en7hufNBkPbdH/CYSRxCcRVV1I9WOX2sWrT
+AREIA1 5 4
+rE8G9v/X5LHuJGXSHQ1M3tNfo3EZmsFev1BPofrTqgGDIVikyL/12pSdN8biv+Y5rpabLWm4lfe3WAH0Taz8Zq02gUom4DxFYnKCmcIakFu/Cp5PiKYoB8StqeiXl+somFOJSni622kLOT/awEJLzYe3BYWZm3jjDLViN5R9Ed11IHdvUFvvZL8z5uZiJ/7Uj45eMM5A2en4YdW+o+Uoh000Xqldp5JSnWsRJ14qsU6zDD6OL48g0KNJJLuJ4eNDqvWG0mkVGkv6Kdy5sGyJJhgq0WXWllo3uPvOGicF5XnV7hCs3tv0SOekm7Ux79PG44XryKBsgts4AsrHE9bQ5JL16Z3T5+haMA65hMq8AGfgh9jGelPu8/WHc2dO5ARAXdRoWho/AYg7NfQi9MD0klLIsqoPHrzT1posMQUDXDHDoxQwEehgVjqcdlHCXFpwPZb43pWnkc8UHZAx3VguIO6AQbSjgOrjYi7mQodQUhUhSOVl4dNcSwKy9XF4T5F+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Areia em Trânsito</title>
-<meta name="claude:search" content="Jogo de quebra-cabeça em português: um desenho feito de grãos de areia desaba enquanto carros, caminhões e ônibus de cada cor saem de um estacionamento congestionado para recolher a areia. São 10 fases com progresso salvo no aparelho, e o jogador pode usar uma foto própria como fase. Parecido com car jam, bus jam e sand puzzle.">
+<meta name="claude:search" content="Jogo de quebra-cabeça em português: um desenho feito de grãos de areia desaba enquanto carros, caminhões e ônibus de cada cor saem de um estacionamento congestionado para recolher a areia. São 50 fases com progresso salvo no aparelho, e o jogador pode usar uma foto própria como fase. Parecido com car jam, bus jam e sand puzzle.">
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; margin: 0; }
@@ -36,9 +36,42 @@ qmyIpu2ClHjeNmCAfKGd3nZ+dULFFCQXI5/4Yy7JxEr+fXgI3d5uG7TStZCyhdaHp78TLAJMzsCCxa8V
   #stage { flex: 1; min-height: 0; width: 100%; display: flex; justify-content: center; align-items: flex-start; }
   canvas { display: block; touch-action: manipulation; border-radius: 12px; }
   #levels { position: fixed; inset: 0; background: #f2dfb8; overflow-y: auto; padding: 12px; z-index: 2; }
-  #levels > div { max-width: 480px; margin: 0 auto; }
+  .pane { max-width: 480px; margin: 0 auto; }
+  .pane > button, .pane label { display: flex; width: 100%; margin-bottom: 12px; align-items: center; justify-content: center; }
+  .pane h2 { font-size: 22px; }
+  .pane p { font-size: 16px; line-height: 1.45; margin-bottom: 14px; }
+  .pane label { flex-direction: column; font-size: 15px; font-weight: 700; }
+  .pane input[type=range] { width: 100%; height: 44px; accent-color: #8a4b22; }
+  #pMenu { max-width: 330px; min-height: 100%; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  #pMenu h2 { font-size: 32px; margin-bottom: 10px; }
+  #pMenu > button { min-height: 54px; font-size: 17px; flex: none; }
+  #mNote:empty { display: none; }
+  #levels { background: linear-gradient(#8ed1f2, #f2dfb8 45%, #e8c98a); }
+  #pMenu h2 { font-size: 34px; line-height: 1; color: #fff; text-shadow: 0 3px 0 #5e3115, 0 6px 10px rgba(0,0,0,.25); }
+  #pMenu h2 b { display: block; font-size: 46px; color: #ffd23f; }
+  #mArt { width: 100%; height: auto; border: 5px solid #fff6e2; box-shadow: 0 6px 0 #c9a86a; margin-bottom: 10px; }
+  #mStats { font-weight: 700; }
+  #bPlay { background: #2f8f3a; box-shadow: 0 5px 0 #1d5e25; font-size: 24px !important; min-height: 66px !important; }
+  #bPlay:active { box-shadow: 0 2px 0 #1d5e25; }
+  .pane { animation: enter .22s ease-out; }
+  @keyframes enter { from { opacity: 0; transform: translateY(14px); } }
+  #bar { width: 100%; max-width: 456px; height: 8px; margin-top: 6px; border-radius: 4px; background: #d9bd83; flex: none; overflow: hidden; }
+  #bar i { display: block; height: 100%; width: 0; background: #2f8f3a; }
+  #stars { font-size: 46px; line-height: 1; margin-bottom: 8px; color: #d8c8a4; }
+  #stars i { font-style: normal; display: inline-block; margin: 0 3px; }
+  #stars i.on { color: #ffb81f; text-shadow: 0 3px 0 #b9770a; animation: pop .45s cubic-bezier(.3,1.8,.5,1) backwards; }
+  #stars i:nth-child(2) { animation-delay: .25s; } #stars i:nth-child(3) { animation-delay: .5s; }
+  @keyframes pop { from { transform: scale(0) rotate(-90deg); } }
+  #card { position: relative; animation: enter .25s ease-out; }
+  #confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+  #confetti i { position: absolute; top: -20px; width: 9px; height: 14px; animation: fall 2.6s linear forwards; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+  #grid em { display: block; font-style: normal; font-size: 16px; color: #d98e00; }
+  @media (max-height: 800px) { #mArt { width: 70%; align-self: center; } #pMenu h2 b { font-size: 40px; } #pMenu > button { min-height: 48px; margin-bottom: 10px; } }
+  @media (max-height: 640px) { #mArt { width: 46%; } #pMenu h2, #pMenu h2 b { font-size: 28px; } }
+  @media (prefers-reduced-motion: reduce) { .pane, #card, #stars i.on { animation: none; } #confetti { display: none; } }
+  #bErase { margin-top: 18px; background: #9c2f22; box-shadow: 0 3px 0 #6b1d14; }
   #levels header { padding: 0 0 12px; align-items: center; }
-  #bMusic, #bMarks { width: 100%; margin-bottom: 12px; }
   #grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   #grid button { display: flex; align-items: center; gap: 8px; padding: 6px; text-align: left; white-space: normal; background: #fff6e2; color: #3a2a1a; box-shadow: 0 3px 0 #d3b98a; }
   #grid button:disabled { opacity: .6; cursor: default; }
@@ -55,17 +88,34 @@ qmyIpu2ClHjeNmCAfKGd3nZ+dULFFCQXI5/4Yy7JxEr+fXgI3d5uG7TStZCyhdaHp78TLAJMzsCCxa8V
 <body>
 <header><h1 id="name">Areia em Trânsito</h1><span id="pct">0%</span></header>
 <nav>
-  <button id="bLevels">Fases</button>
-  <button id="bPhoto">Usar foto</button>
+  <button id="bMenu">Menu</button>
   <button id="bHint">Dica: 3</button>
-  <button id="bSound" aria-pressed="true">Som: sim</button>
   <button id="bRestart">Reiniciar</button>
   <input id="file" type="file" accept="image/*" hidden>
 </nav>
+<div id="bar" aria-hidden="true"><i></i></div>
 <p id="msg" aria-live="polite"></p>
 <div id="stage"><canvas id="cv" aria-label="Tabuleiro do jogo"></canvas></div>
-<div id="over" hidden><div id="card" role="dialog" aria-labelledby="oT"><h2 id="oT"></h2><p id="oP"></p><button id="oB">Jogar de novo</button> <button id="oL">Ver fases</button></div></div>
-<div id="levels" hidden><div role="dialog" aria-labelledby="lT"><header><h2 id="lT">Areia em Trânsito</h2><button id="bClose">Fechar</button></header><button id="bMusic" aria-pressed="true"></button><button id="bMarks" aria-pressed="false"></button><div id="grid"></div></div></div>
+<div id="over" hidden><div id="confetti" aria-hidden="true"></div><div id="card" role="dialog" aria-labelledby="oT"><div id="stars" role="img"><i>★</i><i>★</i><i>★</i></div><h2 id="oT"></h2><p id="oP"></p><button id="oB">Jogar de novo</button> <button id="oL">Ver fases</button></div></div>
+<div id="levels" hidden>
+<div id="pMenu" class="pane" role="dialog" aria-labelledby="mT">
+  <h2 id="mT">Areia em<b>Trânsito</b></h2><canvas id="mArt" width="180" height="135" aria-hidden="true"></canvas><p id="mStats"></p><p id="mNote" aria-live="polite"></p>
+  <button id="bPlay">Jogar</button><button id="bLevels">Fases</button><button id="bPhoto">Usar foto</button><button id="bSettings">Configurações</button><button id="bHelp">Como jogar</button>
+</div>
+<div id="pGrid" class="pane" role="dialog" aria-labelledby="lT" hidden><header><h2 id="lT">Fases</h2><button class="back">Voltar</button></header><div id="grid"></div></div>
+<div id="pSet" class="pane" role="dialog" aria-labelledby="sT" hidden><header><h2 id="sT">Configurações</h2><button class="back">Voltar</button></header>
+  <button id="bMusic" aria-pressed="true"></button><label>Volume da música <input id="vMusic" type="range" min="10" max="100" step="10"></label>
+  <button id="bSound" aria-pressed="true"></button><label>Volume dos efeitos <input id="vSound" type="range" min="10" max="100" step="10"></label>
+  <button id="bMarks" aria-pressed="false"></button>
+  <button id="bErase"></button>
+</div>
+<div id="pHelp" class="pane" role="dialog" aria-labelledby="hT" hidden><header><h2 id="hT">Como jogar</h2><button class="back">Voltar</button></header>
+  <p>Toque em um veículo com a frente livre. Ele entra na pista e recolhe a areia da sua cor que está na fileira de baixo do desenho.</p>
+  <p>Cabem 5 veículos na pista. Um veículo sai quando fica cheio.</p>
+  <p>Se a pista lotar e nenhum veículo tiver o que recolher, a fase recomeça.</p>
+  <p>Para vencer, recolha toda a areia.</p>
+</div>
+</div>
 
 <script>
 /*CORE-START  regras puras do jogo, sem tela (também usadas nos testes) */
@@ -371,6 +421,843 @@ const ART = {
     if (el(x, y, 61, 40, 13, 13)) { c = 3; f = ball(x, y, 61, 40, 15, 15) - (Math.sin(x * 1.4) * Math.sin(y * 1.1) > .7 ? .07 : 0); } if (el(x, y, 58, 53, 10, 2.6)) { c = 4; f = 1; }
     const k = 24 + ((x - 72) / 38) ** 2 * 6; if (x > 70 && x < 112 && Math.abs(y - k) < 11 * Math.sqrt(Math.max(0, 1 - ((x - 74) / 38) ** 2.6))) { c = x > 102 ? 2 : y < k - 4 ? 7 : 4; f = 1.15 - Math.abs(y - k + 5) * .025; if (Math.abs(y - k - 2) < .6) f = .7; if (x < 72.5) { c = 2; f = .8; } }
     if (el(x, y, 60, 21, 6.6)) { c = 5; f = 1.1; } if (el(x, y, 60.6, 21, 4)) { c = 2; f = .7; } if (el(x, y, 59.3, 19.6, 1.2)) { c = 3; f = 1.1; } for (const a of [45, 54]) if (seg(x, y, a, 73, a, 80) < 1.7 || seg(x, y, a - 2.6, 80.5, a + 2.6, 80.5) < 1.5) { c = 4; f = .92; } return [c, f]; } },
+  coruja: { name: 'Coruja', pal: [null, [46, 66, 148], [254, 214, 76], [196, 112, 48], [250, 238, 208], [58, 162, 86], [160, 92, 190], [56, 38, 46]], paint(x, y) {
+  const m = Math.abs(x - 52); let c = 1, f = .84 + y / 240 + .05 * Math.sin(x / 15 + Math.sin(y / 9) * 2);
+  if (Math.hypot(x - 97, y - 22) < 25) f += .1; if (el(x, y, 97, 22, 17)) { c = 2; f = ball(x, y, 97, 22, 17) + .08; for (const [a, b, r] of [[103, 16, 3.6], [91, 28, 2.8], [105, 29, 2], [93, 13, 1.6]]) if (el(x, y, a, b, r)) f -= .15; }
+  for (const [a, b, r] of [[10, 10, 3.6], [22, 36, 2.6], [78, 8, 3], [115, 50, 3], [8, 54, 2.4], [86, 50, 2.2]]) if (Math.sqrt(Math.abs(x - a)) + Math.sqrt(Math.abs(y - b)) < Math.sqrt(r) || el(x, y, a, b, r * .3)) { c = 4; f = 1.15; }
+  if (cloud(x, y, 112, 40, .85) || cloud(x, y, 80, 37, .6)) { c = 6; f = 1.16 - Math.max(0, y - 36) * .03; }
+  const H = 66 + 7 * Math.sin(x / 17 + 2); if (y > H) { c = 6; f = .98 - (y - H) * .008 + (Math.sin(x * 1.3 + y * .4) > .8 ? -.1 : 0); }
+  const G = 83 + 3 * Math.sin(x / 8); if (y > G) { c = 5; f = .9 - (y - G) * .012 + .13 * Math.sin(x * 1.9 + Math.sin(y) * 2); }
+  const b = y - 72 + (x - 60) * .05 - 1.5 * Math.sin(x / 13); if (Math.abs(b) < 5.5 - x / 60 || seg(x, y, 90, 71, 111, 58) < 2.6) { c = 8 - 1; f = 1.15 - (b + 5) * .03 + (Math.sin(b * 2.2 + Math.sin(x / 6) * 2) > .7 ? .15 : 0); }
+  for (const [a, k, t] of [[112, 55, -.7], [103, 79, .6], [9, 79, .8], [17, 65, -.5], [116, 70, .1], [93, 58, .3]]) { const u = (x - a) * Math.cos(t) + (y - k) * Math.sin(t), v = (y - k) * Math.cos(t) - (x - a) * Math.sin(t); if (Math.abs(v) < 5.6 * (1 - (u / 11) ** 2)) { c = 5; f = v < 0 ? 1.18 : .94; if (Math.abs(v) < .55) f = .72; } }
+  if (poly(m, y, 25, 30, 27, 3, 8, 15) || el(m, y, 0, 49, 27, 24) || el(m, y, 0, 29, 27, 20)) { c = 3; f = ball(x, y, 52, 40, 34, 40); if (m > 18 && y > 42) { c = 3; f = .86 - (m - 18) * .012 - (Math.abs((y + m * .6) % 6 - 3) < .7 ? .17 : 0); } }
+  if (el(m, y, 0, 55, 17, 17)) { c = 4; f = ball(x, y, 52, 55, 20, 21); const r = Math.floor((y - 40) / 5); if (y > 43 && Math.abs(Math.hypot((x + (r % 2) * 3.5) % 7 - 3.5, (y - 40) % 5 - .5) - 3) < .6) { c = 3; f = 1.1; } }
+  if (el(m, y, 11.5, 29, 13.5, 13.5)) { c = 4; f = 1.14 - Math.hypot(m - 11.5, y - 29) * .012; if (Math.sin(Math.atan2(y - 29, m - 11.5) * 18) > .6 && Math.hypot(m - 11.5, y - 29) > 10) f -= .12; }
+  if (el(m, y, 11, 29, 8.6)) { c = 2; f = 1.18 - Math.max(0, 30 - y) * .02; } if (el(m, y, 10.5, 29.5, 5.2)) { c = 7; f = .8; } if (el(x, y, 39.5, 27, 1.9) || el(x, y, 60.5, 27, 1.9)) { c = 4; f = 1.25; }
+  if (poly(x, y, 47, 35, 57, 35, 52, 45)) { c = 2; f = x < 52 ? 1.05 : .8; }
+  for (const a of [43, 61]) for (const d of [-3.4, 0, 3.4]) if (seg(x, y, a + d * .5, 70, a + d, 76) < 1.55) { c = 2; f = d < 0 ? 1.05 : .85; }
+  return [c, f]; } },
+  tartaruga: { name: 'Tartaruga', pal: [null, [70, 186, 232], [88, 172, 62], [138, 80, 42], [250, 222, 132], [230, 52, 80], [255, 142, 30], [132, 72, 182]], paint(x, y) {
+  let c = 1, f = 1.16 - y * .0048 + (Math.sin((x + y * .6) / 8 + Math.sin(y / 17)) > .6 ? .09 : 0);
+  for (const [a, b, r] of [[108, 12, 3.6], [113, 4, 2.2], [101, 3, 1.8], [8, 40, 2.6], [12, 31, 1.8]]) { const q = Math.hypot(x - a, y - b); if (q < r) { c = q > r - 1.2 ? 4 : 1; f = 1.24; } }
+  const fish = (a, b, k) => { if (el(x, y, a, b, 6.5, 3.8) || poly(x, y, a - 5 * k, b, a - 11 * k, b - 4.5, a - 11 * k, b + 4.5)) { c = 6; f = 1.12 - (y - b) * .04; if (Math.abs(x - a) < .9) { c = 4; f = 1.15; } if (el(x, y, a + 3.6 * k, b - 1, 1)) { c = 3; f = .65; } } }; fish(17, 14, 1); fish(31, 6, 1);
+  const G = 79 + 3 * Math.sin(x / 13 + 1); if (y > G) { c = 4; f = 1.08 - (y - G) * .014 + .09 * Math.sin(y * 1.6 + Math.sin(x / 7) * 2.4); if (Math.sin(x * 2.9) * Math.sin(y * 3.1) > .82) f = .76; }
+  for (const [a, b, r, k] of [[13, 88, 15, 7], [78, 93, 13, 6], [96, 92, 12, 5]]) if (el(x, y, a, b, r, r * .8)) { c = k; f = ball(x, y, a, b, r, r * .8); if (Math.abs(Math.sin(x * .75 + 2.2 * Math.sin(y * .55))) < .3) f -= .22; }
+  for (const [a, k, s] of [[33, 5, 1.08], [103, 6, 1.15], [58, 7, .7]]) { const X = (x - a) / s, Y = (y - 92) / s, d = Math.min(seg(X, Y, 0, 4, 0, -24) - 3.4, seg(X, Y, 0, -9, -10, -17) - 2.8, seg(X, Y, -10, -17, -10, -27) - 2.6, seg(X, Y, 0, -14, 9, -21) - 2.8, seg(X, Y, 9, -21, 10, -32) - 2.6); if (d < 0) { c = k; f = 1.18 + d * .03 - (d > -1 ? .26 : 0); if (Math.sin(X * 2) * Math.sin(Y * 1.7) > .7) f = 1.3; } }
+  for (const [a, b, r] of [[118, 82, 13], [47, 92, 9]]) if (flower(x, y, a, b, r, 11)) { c = 7; f = .98 + .24 * Math.cos(11 * Math.atan2(y - b, x - a)); if (el(x, y, a, b, r * .28)) { c = 4; f = 1.05; } }
+  const skin = (cx, cy, t, rx, ry, dim) => { const u = (x - cx) * Math.cos(t) + (y - cy) * Math.sin(t), v = (y - cy) * Math.cos(t) - (x - cx) * Math.sin(t), q = (u / rx) ** 2 + (v / (ry * (1 - .35 * u / rx))) ** 2; if (q > 1) return; c = 2; f = (1.16 - q * .22 - v / ry * .12) * dim; if (Math.sin(u * 1.05) * Math.sin(v * 1.25 + u * .4) > .42) { c = 4; f = .9 * dim; } if (q > .82) { c = 4; f = 1.08 * dim; } };
+  skin(79, 52, 1.02, 14, 5.5, .76); skin(36, 49, 2.6, 11, 5, .76);
+  if (poly(x, y, 33, 44, 22, 46, 34, 50)) { c = 2; f = .9; }
+  skin(88, 39, -.3, 11, 7.5, 1); skin(98, 33, -.1, 11.5, 9.5, 1.04); if (el(x, y, 101.5, 30.5, 3.6)) { c = 4; f = 1.15; } if (el(x, y, 102.2, 30.8, 2.3)) { c = 3; f = .62; } if (el(x, y, 101.4, 29.8, .8)) { c = 4; f = 1.3; } if (seg(x, y, 101, 38.5, 109, 36) < .7) { c = 3; f = .8; }
+  if (el(x, y, 59, 43, 29, 11) && y > 42) { c = 4; f = 1.14 - (y - 43) * .03 - (Math.abs(x % 9 - 4.5) < .6 ? .2 : 0); }
+  const q = ((x - 58) / 30) ** 2 + ((y - 43) / (y < 43 ? 27 : 7)) ** 2; if (q <= 1) { c = 3; f = ball(x, y, 58, 37, 32, 24) + .06; const X = (x - 58) / Math.sqrt(Math.max(.3, 1 - ((y - 43) / 30) ** 2)), r = Math.floor((y - 16) / 9.5), u = ((X + (r & 1) * 7 + 70) % 14) - 7, v = (y - 16) % 9.5 - 4.75, h = Math.max(Math.abs(v), Math.abs(u) * .6 + Math.abs(v) * .5); if (h > 4.15) { c = 4; f = .92 - q * .15; } else if (h < 1.9) { c = 6; f = 1.08 - q * .25; } if (q > .8 || y > 43) { c = 3; f = y > 43 ? .82 : 1.02; if (Math.abs((Math.atan2(y - 43, x - 58) * 8 + 40) % 1 - .5) < .12 && y <= 43) { c = 4; f = .95; } if (Math.abs(y - 43.5) < .8) { c = 4; f = 1.02; } } }
+  skin(61, 58, 2.05, 21, 7.5, 1.02);
+  return [c, f]; } },
+  castelo: { name: 'Castelo', pal: [null, [250, 128, 62], [254, 214, 78], [118, 66, 158], [78, 166, 66], [250, 236, 214], [218, 42, 70], [72, 190, 222]], paint(x, y) {
+  let c = 1, f = 1.12 - Math.max(0, 40 - y) * .009 + (Math.sin(y * .55 + Math.sin(x / 13) * 2) > .7 ? .08 : 0); const s = Math.hypot(x - 17, y - 40); if (s < 23) { f = 1.2; } if (s < 13.5) { c = 2; f = ball(x, y, 17, 40, 14) + .06; }
+  if (y < 19 + 4 * Math.sin(x / 11)) { c = 3; f = 1.16 - (19 - y) * .012; } if (cloud(x, y, 20, 17, .9) || cloud(x, y, 104, 27, 1)) { c = 5; f = (y > 18 && x < 60) || y > 28 ? .86 : 1.08; }
+  if (poly(x, y, -2, 62, 14, 47, 30, 59, 44, 52, 60, 68, 98, 50, 122, 60, 122, 91, -2, 91)) { c = 3; f = .86 + (y - 50) * .003; }
+  const H = 62 + ((x - 62) / 27) ** 2 * 7; if (y > H) { c = 4; f = 1.18 - (y - H) * .011 + (Math.sin(x * 1.9 + Math.sin(y * 1.3) * 2) > .75 ? -.14 : 0) - (x > 75 ? .1 : 0); }
+  if (y > 77 + 2 * Math.sin(x / 9)) { c = 7; f = 1.08 - (y - 77) * .012 + (Math.sin(y * 2 + Math.sin(x / 5) * 1.5) > .7 ? .16 : 0); if (Math.abs(x - 17) < 9 - (y - 77) * .3 && y % 3 < 1.2) { c = 2; f = 1.05; } }
+  const wall = (a, t, b, d) => { if (box(x, y, a, t, b, d)) { c = 5; const u = (x - a) / (b - a), r = Math.floor((y - t) / 4); f = 1.14 - u * .38 - ((y - t) % 4 < .6 || (x + r % 2 * 3) % 6 < .5 ? .1 : 0); } };
+  const roof = (m, t, b, w) => { if (poly(x, y, m - w, b, m, t, m + w, b)) { c = 6; f = (x < m ? 1.18 : .84) - ((y - t) % 4 < .7 ? .14 : 0); } if (seg(x, y, m, t, m, t - 6) < .6) { c = 3; f = .7; } if (poly(x, y, m, t - 6.5, m + 9, t - 4.5, m, t - 1.5)) { c = 2; f = 1.05; } };
+  const win = (a, b, r) => { if (el(x, y, a, b, r + 1) || box(x, y, a - r - 1, b, a + r + 1, b + r * 2.4 + 1)) { c = 3; f = .75; } if (el(x, y, a, b, r) || box(x, y, a - r, b, a + r, b + r * 2.4)) { c = 2; f = 1.16 - (y - b) * .03; } };
+  wall(49, 27, 75, 52); roof(62, 8, 29, 16); win(62, 35, 2.8); wall(32, 36, 44, 66); roof(38, 19, 37, 9.5); win(38, 43, 2.2); wall(80, 32, 92, 66); roof(86, 14, 33, 9.5); win(86, 39, 2.2);
+  wall(42, 49, 82, 68); for (let a = 42; a < 82; a += 7) wall(a, 45, a + 4, 49); wall(28, 52, 38, 68); roof(33, 40, 53, 8); wall(86, 51, 96, 68); roof(91, 39, 52, 8); win(33, 57, 1.6); win(91, 56, 1.6); win(49, 55, 1.8); win(75, 55, 1.8);
+  if (el(x, y, 62, 58, 7) && y < 58 || box(x, y, 55, 58, 69, 68)) { c = 3; f = .72; if (el(x, y, 62, 59, 5.2) && y < 59 || box(x, y, 56.8, 59, 67.2, 68)) { c = 6; f = Math.abs(x % 3 - 1.5) < .35 ? .66 : .88; } if (Math.abs(x - 62) < .5) f = .62; }
+  const p = 62 + 9 * Math.sin((y - 68) / 7) * Math.min(1, (y - 68) / 8), w = 5 + (y - 68) * .35; if (y > 68 && Math.abs(x - p) < w) { c = 2; f = 1.04 - Math.abs(x - p) / w * .14 - ((y - 68) % 5 < .8 ? .16 : 0); }
+  for (const [a, b, r] of [[5, 70, 10], [17, 75, 8], [115, 68, 11], [103, 75, 8]]) if (el(x, y, a, b, r)) { c = 4; f = ball(x, y, a, b, r) - (Math.sin(x * 1.3) * Math.sin(y * 1.5) > .55 ? .15 : 0) - .08; }
+  for (const [a, b] of [[10, 86], [25, 82], [34, 89], [88, 86], [101, 84], [113, 88]]) { if (flower(x, y, a, b, 4.6, 5)) { c = a % 2 ? 5 : 6; f = 1.1; } if (el(x, y, a, b, 1.5)) { c = 2; f = 1.1; } }
+  return [c, f]; } },
+  sorvete: { name: 'Sorvete', pal: [null, [110, 200, 244], [250, 214, 130], [240, 100, 148], [118, 208, 150], [132, 78, 52], [222, 40, 52], [36, 108, 198]], paint(x, y) {
+  let c = 1, f = .88 + y / 260; if (Math.hypot(x - 104, y - 15) < 16) f = 1.14; if (el(x, y, 104, 15, 10)) { c = 2; f = ball(x, y, 104, 15, 10) + .08; }
+  if (cloud(x, y, 17, 17, .9) || cloud(x, y, 101, 42, .75)) { c = 1; f = 1.3; }
+  const S = 55 + 1.4 * Math.sin(x / 6); if (y > S) { c = 7; f = 1.12 - (y - S) * .016 + .12 * Math.sin(y * 1.3 + Math.sin(x / 5) * 1.8); } const B = 68 + 2 * Math.sin(x / 9); if (y > B - 2.2 && y <= B) { c = 1; f = 1.3; } if (y > B) { c = 2; f = 1.08 - (y - B) * .005; if (y < B + 3) f = .84; if (Math.sin(x * 2.7) * Math.sin(y * 2.9) > .78) f = .76; }
+  if (poly(x, y, -1, 57, 6, 44, 17, 39, 29, 44, 36, 56)) { c = 6; const a = Math.atan2(y - 34, x - 17); f = 1.08 - (x - 17) * .008; if (Math.floor(a * 5) % 2) { c = 2; f = 1.22; } }
+  if (seg(x, y, 17, 52, 22, 80) < 1.1) { c = 5; f = 1; }
+  if (el(x, y, 60, 85, 27, 4.5)) { c = 2; f = .7; }
+  if (poly(x, y, 41, 47, 79, 47, 60, 88)) { c = 2; const t = (x - 60) / Math.max(2, 19 * (88 - y) / 41); f = 1.02 - t * .2; const u = (x + y) % 7, v = (x - y + 140) % 7; if (u < 1.2 || v < 1.2) { c = 5; f = 1.25 - t * .15; } else if (u < 2.4 || v < 2.4) f += .18; }
+  const sc = (cx, cy, rx, ry, k) => { const drip = y > cy && el(x, cy, cx, cy, rx * .99, ry) && y < cy + ry * (.72 - .42 * ((x - cx) / rx) ** 2) + 2.2 * Math.sin((x - cx) * .7) + 1; if ((el(x, y, cx, cy, rx, ry) && y <= cy) || drip) { c = k; f = ball(x, y, cx, cy, rx * 1.15, ry * 1.15) + .03; if (Math.sin(x * 1.1 + Math.sin(y * .8) * 2) * Math.sin(y * 1.3) > .7) f -= .1; if (el(x, y, cx - rx * .45, cy - ry * .4, rx * .17, ry * .2)) f = 1.3; if (drip && y > cy + ry * .4) f *= .88; } else if ((c === 4 || c === 3) && el(x, y - 3, cx, cy, rx, ry * .85)) f *= .76; };
+  sc(60, 43, 24, 15, 4); if (c === 4 && Math.sin(x * 1.25 + y * .45) * Math.sin(y * 1.15 - x * .35) > .84) { c = 5; f = .95; } sc(60, 29, 21, 14, 3); sc(60, 17, 16, 12, 5);
+  if (poly(x, y, 67, 13, 82, 1, 87, 5, 71, 17)) { c = 2; f = (x + y) % 4 < 1 ? .72 : 1.05; }
+  if (seg(x, y, 56, 6, 50, 1) < .8) { c = 5; f = .8; } if (el(x, y, 57, 8, 5)) { c = 6; f = ball(x, y, 57, 8, 5) + .04; if (el(x, y, 55.3, 6.4, 1.1)) f = 1.3; }
+  for (const [a, b] of [[51, 17], [59, 20], [68, 22], [54, 13], [65, 14], [63, 19]]) if (seg(x, y, a, b, a + 2, b + ((a % 2) ? 1.2 : -1.2)) < .8) { c = [2, 3, 4, 1][(a + b) % 4]; f = 1.18; }
+  const bx = 98, by = 79; if (el(x, y, bx, by, 11)) { const a = Math.atan2(y - by + 3, x - bx + 3); c = [6, 2, 1, 6, 2, 7][Math.floor((a + 3.15) * .95) % 6]; f = ball(x, y, bx, by, 11) + .04; if (el(x, y, bx - 3, by - 3, 2)) { c = 2; f = 1.3; } }
+  if (flower(x, y, 40, 84, 6.5, 5)) { c = 6; f = 1.12 - Math.hypot(x - 40, y - 84) * .06; if (el(x, y, 40, 84, 1.5)) { c = 2; f = 1.2; } } return [c, f]; } },
+  trem: { name: 'Trem', pal: [null, [100, 200, 244], [138, 92, 190], [250, 249, 244], [64, 164, 70], [222, 48, 52], [254, 200, 48], [50, 46, 70]], paint(x, y) {
+    let c = 1, f = .86 + y / 260; if (Math.hypot(x - 108, y - 12) < 14) f = 1.13; if (el(x, y, 108, 12, 8.5)) { c = 6; f = ball(x, y, 108, 12, 8.5) + .08; }
+    for (const [a, t, w] of [[20, 14, 40], [66, 24, 36], [106, 22, 38]]) if (poly(x, y, a - w, 66, a, t, a + w, 66)) { const r = x < a + 3 * Math.sin(y / 3.5); c = 2; f = (r ? 1.14 : .82) - (y - t) * .003 - (Math.abs(Math.sin((x - a) * (r ? -.2 : .2) + y * .28)) < .12 ? .12 : 0); if (y < t + 12 + 3 * Math.sin(x * .9)) { c = 3; f = r ? 1.08 : .84; } }
+    const G = 56 + 4 * Math.sin(x / 11 + 1); if (y > G) { c = 4; f = 1.1 - (y - G) * .008 + (Math.sin(x * 2.1 + Math.sin(y * 1.7) * 2) > .7 ? -.12 : 0); }
+    for (const [a, b, s] of [[5, 58, 1], [14, 62, .8], [114, 56, 1.1], [104, 61, .75]]) if (poly(x, y, a - 7 * s, b + 8 * s, a, b - 13 * s, a + 7 * s, b + 8 * s)) { c = 4; f = (x < a ? .92 : .66) + ((y - b + 20) % (6 * s) < 1.5 ? .18 : 0); }
+    for (const [a, b, r] of [[79, 22, 6], [68, 15, 8], [53, 12, 9.5], [37, 11, 8], [23, 14, 5.5], [12, 17, 3.5]]) if (el(x, y, a, b, r)) { c = 3; f = ball(x, y, a, b, r) * .5 + .52; }
+    if (y > 81) { c = 7; f = 1.25 + (Math.sin(x * 2.3) * Math.sin(y * 2.9) > .4 ? .3 : -.1); if ((x + (y - 81) * .5) % 10 < 4 && y > 83) { c = 6; f = .66; } if (Math.abs(y - 82.5) < 1.1) { c = 3; f = .78; } } if (y > 87.5) { c = 4; f = .95 + .2 * Math.sin(x * 1.9); }
+    if (box(x, y, 17, 68, 103, 73)) { c = 7; f = 1.05; }
+    if (box(x, y, 18, 39, 47, 69)) { c = 5; f = 1.14 - (x - 18) * .008; if (y > 63) f *= .8; if (Math.abs(y - 60) < 1) { c = 6; f = 1.05; } } if (box(x, y, 14, 33, 51, 39.5)) { c = 7; f = y < 35.5 ? 1.3 : .95; } if (box(x, y, 23, 43, 42, 56)) { c = 6; f = .9; if (box(x, y, 25, 45, 40, 54)) { c = 1; f = Math.abs(x - y + 17) % 10 < 3 ? 1.28 : 1.02; if (Math.abs(x - 32.5) < .8) { c = 6; f = .9; } } }
+    if (box(x, y, 47, 47, 92, 68)) { c = 5; const q = (y - 47) / 21; f = 1.28 - Math.abs(q - .25) * .65; for (const a of [52, 67, 82]) if (Math.abs(x - a) < 1.3) { c = 6; f = 1.25 - Math.abs(q - .25) * .6; } }
+    if (box(x, y, 91, 46, 101, 68)) { c = 7; f = 1.3 - Math.abs(y - 52) * .025; } if (el(x, y, 101, 57, 3, 10.5)) { c = 7; f = .85; } if (el(x, y, 99.5, 43, 4)) { c = 6; f = ball(x, y, 99.5, 43, 4) + .08; }
+    if (poly(x, y, 80, 47, 82, 36, 78, 28, 93, 28, 89, 36, 91, 47)) { c = 7; f = 1.28 - Math.abs(x - 83) * .045; if (y < 31.5) { c = 6; f = x < 85 ? 1.15 : .85; } } for (const [a, r] of [[60, 5.5], [72, 4]]) if (el(x, y, a, 47, r, r * 1.2) && y < 47.5) { c = 6; f = ball(x, y, a, 47, r, r * 1.2); }
+    if (poly(x, y, 101, 67, 118, 82, 98, 82)) { c = 6; f = (x * .9 - y * .5 + 100) % 6 < 2 ? .7 : 1.08; }
+    for (const [a, b, r] of [[28, 72, 11], [53, 75, 8.5], [72, 75, 8.5], [91, 76, 7]]) { const d = Math.hypot(x - a, y - b); if (d < r + 1) { c = 7; f = .72; if (d < r - 1) { c = 5; f = 1.02; const s = Math.abs(Math.sin(Math.atan2(y - b, x - a) * 4)); if (d < r - 2.8 && s > .4) { c = 7; f = 1.1; } if (d < 2.6) { c = 6; f = 1.2; } } } }
+    if (seg(x, y, 53, 76, 91, 77) < 1.3) { c = 3; f = .9; } for (const [a, k] of [[7, 6], [24, 3], [41, 5], [62, 6], [79, 3], [96, 5], [113, 6]]) if (flower(x, y, a, 88.5, 3.6, 5)) { c = el(x, y, a, 88.5, 1.2) ? (k === 6 ? 5 : 6) : k; f = 1.1; } return [c, f]; } },
+  farol: { name: 'Farol', pal: [null, [250, 140, 96], [28, 98, 190], [250, 246, 236], [218, 40, 52], [255, 212, 70], [96, 66, 98], [52, 170, 128]], paint(x, y) {
+  const sx = 24, sy = 46; let c = 1, f = .8 + y / 170; const d = Math.hypot(x - sx, y - sy); if (d < 30) f += .09; if (d < 21) f += .08; if (el(x, y, sx, sy, 13)) { c = 5; f = ball(x, y, sx, sy, 13) + .08; }
+  for (const [a, b, k] of [[18, 18, 1.15], [48, 35, .75], [112, 40, .9]]) if (cloud(x, y, a, b, k)) { c = 3; f = 1.1 - Math.max(0, y - b + 2) * .055; }
+  const u = x - 88, v = y - 17; if (Math.abs(v - u * .2) < -u * .1 && u < -6 || Math.abs(v + u * .12) < u * .14 && u > 6) { c = 5; f = 1.22 - Math.abs(u) / 320; }
+  const S = 55; if (y > S) { c = 2; f = 1.14 - (y - S) * .011 + .14 * Math.sin(y * 1.25 + Math.sin(x / 6) * 2); if (Math.abs(x - sx) < 14 - (y - S) * .2 && Math.sin(y * 1.9 + x * .15) > .35) { c = 5; f = 1.04; } if (Math.sin(x / 4.5 + y * 1.7) * Math.sin(x / 11 - y * .6) > .5) { c = 7; f = 1.14; } }
+  const rock = poly(x, y, 56, 81, 61, 70, 69, 68, 73, 60, 82, 58, 97, 59, 104, 66, 111, 67, 115, 74, 122, 76, 122, 84, 58, 86);
+  if (rock) { c = 6; const q = Math.sin(x * .23 + y * .11) + Math.sin(x * .09 - y * .31); f = (q > .4 ? 1.22 : q > -.5 ? .98 : .76) - (y - 58) * .004; if (Math.abs(Math.sin(x * .33 - y * .21 + Math.sin(y / 5))) < .1) f = .66; }
+  if (el(x, y, 87, 61, 23, 5.2 + 1.3 * Math.sin(x * 1.1))) { c = 7; f = 1.2 - (y - 56) * .045 + .1 * Math.sin(x * 2.3 + y); }
+  const w = 6.5 + (y - 23) * .15; if (y > 23 && y < 60 && Math.abs(x - 88) < w) { const t = (x - 88) / w; c = Math.floor((y - 23 + 2.5 * t * t) / 7.6) % 2 ? 4 : 3; f = 1.16 - .24 * (t + 1) - (t > .55 ? .08 : 0); }
+  if (box(x, y, 84.5, 51, 91.5, 60) || el(x, y, 88, 51, 3.5)) { c = 6; f = .7; } for (const b of [31, 42]) if (box(x, y, 86, b, 90, b + 4.5)) { c = 6; f = .68; }
+  if (box(x, y, 78, 21.5, 98, 24.5)) { c = 6; f = y < 23 ? 1.1 : .75; } if (box(x, y, 82, 12, 94, 21.5)) { c = 5; f = 1.28 - Math.abs(x - 87) * .025; if (Math.abs(x - 85.5) < .6 || Math.abs(x - 90.5) < .6) { c = 6; f = .8; } }
+  if (poly(x, y, 79, 12.5, 88, 3, 97, 12.5) || box(x, y, 87, 0, 89, 4)) { c = 4; f = x < 88 ? 1.1 : .76; }
+  for (const [a, b, k, s] of [[26, 74, 1, 4], [52, 61, .5, 3]]) { const X = (x - a) / k, Y = (y - b) / k;
+    if (Math.abs(X + .5) < 1 && Y > -28 && Y < 1) { c = 6; f = .72; } if (poly(X, Y, -2, -27, -2, -3, -18, -3)) { c = 3; f = 1.1 + X * .008; } if (poly(X, Y, 1, -22, 1, -3, 15, -3)) { c = s; f = 1.14 - X * .014; }
+    if (poly(X, Y, -20, 0, 19, 0, 12, 9, -13, 9)) { c = 4; f = 1.1 - Y * .03; if (Y < 2.6) { c = 3; f = 1; } } if (Math.abs(Y - 11 - Math.sin(X / 2)) < 1.3 && Math.abs(X) < 21) { c = 3; f = 1.1; } }
+  for (let a = 58; a < 122; a += 6) if (el(x, y, a, 82 + 2.4 * Math.sin(a), 4 + Math.sin(a), 2.4 + Math.sin(a * 2))) { c = 3; f = 1.12 - (y - 79) * .03; }
+  for (const [a, b, k] of [[47, 13, 1.3], [64, 27, 1], [108, 27, .85], [66, 8, .7]]) { const X = Math.abs(x - a) / k, Y = (y - b) / k; if (X < 10 && Math.abs(Y + 3.6 * Math.sin(X / 10 * 2.6) - X * .12) < 2 - X * .11) { c = X > 7 ? 6 : 3; f = 1.18; } if (el(X, Y, 0, .8, 2, 2.4)) { c = 3; f = 1.05; } if (el(X, Y, 0, 3.6, 1, 1.2)) { c = 5; f = 1; } }
+  return [c, f]; } },
+  girafa: { name: 'Girafa', pal: [null, [96, 196, 240], [254, 196, 44], [144, 72, 36], [52, 148, 64], [234, 100, 40], [252, 242, 212], [138, 90, 176]], paint(x, y) {
+    let c = 1, f = .84 + y / 220; const s = Math.hypot(x - 51, y - 29); if (s < 19) f += .08; if (s < 11.5) { c = 2; f = ball(x, y, 51, 29, 10) + .08; }
+    for (const [a, b, k] of [[46, 10, .8], [105, 41, .95]]) if (cloud(x, y, a, b, k)) { c = 6; f = 1.08 - Math.max(0, y - b + 2) * .03; }
+    if (poly(x, y, -5, 68, 20, 47, 34, 55, 46, 68) || poly(x, y, 62, 68, 92, 52, 104, 58, 112, 54, 126, 68)) { c = 7; f = 1.16 - (y - 47) * .014 - (Math.sin(x * .5 + y * .35) > .7 ? .12 : 0); }
+    const G = 66 + 1.8 * Math.sin(x / 11); if (y > G) { c = 5; f = 1.14 - (y - G) * .01 + .08 * Math.sin(y * 1.1 + Math.sin(x / 8) * 2); }
+    if (seg(x, y, 17, 76, 19, 34) < 2.8 || seg(x, y, 18, 50, 7, 30) < 1.6 || seg(x, y, 18.5, 46, 32, 29) < 1.6) { c = 3; f = x < 18 ? .95 : .72; }
+    for (const [a, b, rx, ry] of [[5, 29, 15, 6.5], [33, 27, 16, 7], [18, 19, 20, 8]]) if (el(x, y, a, b, rx, ry)) { c = 4; f = ball(x, y, a, b, rx, ry) - (Math.sin(x * 1.5) * Math.sin(y * 1.9) > .4 ? .16 : 0); }
+    for (const [a, b, d, e] of [[46, 67, 43, 85], [69, 66, 72, 85]]) if (seg(x, y, a, b, d, e) < 2.6) { c = 2; f = .68; if (y > 82) { c = 3; f = .66; } }
+    const tail = seg(x, y, 37, 58, 28, 74); if (tail < 1.2) { c = 2; f = .8; } if (el(x, y, 27.5, 76.5, 2.8, 5)) { c = 3; f = .8; }
+    const body = el(x, y, 55, 62, 21, 13), neck = poly(x, y, 57, 57, 73, 18, 85, 21, 76, 65), legs = seg(x, y, 39, 66, 36, 87) < 3.3 || seg(x, y, 66, 68, 64, 87) < 3.3;
+    if (seg(x, y, 57, 53, 73, 17) < 2.6) { c = 3; f = .8 + (Math.sin(y * 2) > 0 ? .2 : 0); }
+    if (body || neck || legs) { c = 2; f = neck && !body ? 1.2 - (x - 60 + (y - 55) * .4) * .022 : ball(x, y, 55, 62, 28, 22); if (legs && !body) f = .98;
+      let d1 = 99, d2 = 99; const gx = Math.floor(x / 8), gy = Math.floor(y / 8); for (let i = gx - 1; i <= gx + 1; i++) for (let j = gy - 1; j <= gy + 1; j++) { const d = Math.hypot(x - (i + .5 + .32 * Math.sin(i * 12.9 + j * 4.1)) * 8, y - (j + .5 + .32 * Math.sin(i * 5.3 + j * 9.7)) * 8); if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d; }
+      if (d2 - d1 > 1.7 && y < 77) { c = 3; f = f * (1.14 - d1 * .045); } if (y > 84) { c = 3; f = .7; } }
+    for (const [a, b, d, e] of [[77, 16, 74, 5.5], [83, 16, 84, 5.5]]) { if (seg(x, y, a, b, d, e) < 1.4) { c = 2; f = .95; } if (el(x, y, d, e, 2.7)) { c = 3; f = ball(x, y, d, e, 2.7); } }
+    if (poly(x, y, 75, 19, 62, 14, 66, 21, 74, 25)) { c = 2; f = 1.05; if (poly(x, y, 73, 20, 65, 16.5, 69, 21)) { c = 5; f = 1.15; } }
+    if (el(x, y, 81, 21, 10, 8) || poly(x, y, 80, 14, 99, 23, 97, 32, 78, 28)) { c = 2; f = ball(x, y, 84, 21, 18, 12) + .04; }
+    if (el(x, y, 96, 27.5, 7, 6)) { c = 6; f = ball(x, y, 96, 27.5, 7, 6); if (el(x, y, 99, 26, 1.3)) { c = 3; f = .66; } if (Math.abs(y - 30 + (x - 96) * .12) < .6 && x > 91) { c = 3; f = .8; } }
+    if (el(x, y, 83.5, 19.5, 3.4, 3.8)) { c = 6; f = 1.2; } if (el(x, y, 84.2, 20, 2.3, 2.7)) { c = 3; f = .62; } if (el(x, y, 83.5, 18.8, .9)) { c = 6; f = 1.3; }
+    for (const [a, b, h] of [[5, 89, 11], [24, 91, 9], [54, 91, 8], [82, 89, 13], [97, 91, 10], [113, 89, 14]]) for (const k of [-1, 0, 1]) if (seg(x, y, a, b, a + k * 6, b - h + Math.abs(k) * 3) < 1.7) { c = 4; f = 1.05 + k * -.18; } return [c, f]; } },
+  bolo: ((a) => ({ ...a, paint(x, y) { const [c, f] = a.paint(x, y); return [c === 5 ? 3 : c, f]; } }))(((a) => ({ ...a, paint(x, y) { const [c, f] = a.paint(x, y); return [c === 4 ? 7 : c, f]; } }))({ name: 'Bolo', pal: [null, [118, 80, 186], [244, 108, 162], [252, 244, 228], [126, 70, 42], [255, 200, 40], [32, 180, 172], [222, 38, 50]], paint(x, y) {
+  let c = 1, f = 1.16 - Math.hypot(x - 60, y - 22) / 190; if (el((x + (Math.floor(y / 11) % 2) * 6) % 12, y % 11, 6, 5.5, 1.5)) f += .14;
+  const s = 3 + 7 * Math.sin(Math.PI * x / 120); if (Math.abs(y - s) < .7) { c = 3; f = .9; } const k = Math.floor(x / 10), u = x - k * 10 - 5, t = y - (3 + 7 * Math.sin(Math.PI * (k * 10 + 5) / 120)); if (t > 0 && t < 9 && Math.abs(u) < 4.5 * (1 - t / 9)) { c = [7, 5, 6, 2][k % 4]; f = u < 0 ? 1.15 : .92; }
+  for (const [a, b, col] of [[14, 30, 7], [27, 43, 5], [106, 30, 6], [93, 43, 2]]) { if (seg(x, y, a, b + 12, a + (a < 60 ? 6 : -6), 76) < .55) { c = 3; f = .82; } if (el(x, y, a, b, 9.5, 12) || poly(x, y, a, b + 11, a - 2.5, b + 15, a + 2.5, b + 15)) { c = col; f = ball(x, y, a, b, 11, 14) + .02; if (el(x, y, a - 3.5, b - 5, 2, 3.2)) { c = 3; f = 1.2; } } }
+  if (y > 74) { c = 6; f = 1.1 - (y - 74) * .012 + .12 * Math.sin((x - 60) / (y - 60) * 9); if (y < 76.5) f = 1.25; if (el((x + (Math.floor(y / 7) % 2) * 5) % 10, y % 7, 5, 3.5, 1.7)) { c = 3; f = .98; } }
+  if (el(x, y, 60, 80, 40, 6)) { c = 3; f = y > 81 ? .8 : 1.02; if (el(x, y, 60, 78.5, 33, 3.5)) f = .72; }
+  const tier = (l, r, top, bot, body, ice) => { const h = (r - l) / 2, m = (l + r) / 2, q = (x - m) / h; if (Math.abs(q) > 1) return; const e = Math.sqrt(1 - q * q); if (y >= top && y <= bot + 4 * e) { c = body; f = 1.18 - .42 * Math.abs(q + .35); const d = top + 8 + 3.2 * Math.max(0, Math.sin(x * .72)) ** .5 * 2 - 2 + 3.5 * e; if (y < d) { c = ice; f = 1.2 - .34 * Math.abs(q + .35); } else if (y < d + 1.6) f *= .72; } if (el(x, y, m, top, h, 4.5)) { c = ice; f = 1.22 - .12 * (q + 1); } };
+  tier(29, 91, 54, 73, 2, 4); for (let a = 33; a <= 88; a += 6) { const b = 73.5 + 4 * Math.sqrt(1 - ((a - 60) / 31) ** 2); if (el(x, y, a, b, 3.2, 2.6)) { c = 3; f = ball(x, y, a, b, 3.2, 2.6) + .08; } }
+  for (let a = 35; a <= 85; a += 10) { const b = 68.5 + 3 * Math.sqrt(1 - ((a - 60) / 31) ** 2); if (el(x, y, a, b, 2.3)) { c = 5; f = ball(x, y, a, b, 2.3) + .05; } }
+  tier(40, 80, 36, 53, 3, 2); for (let i = 0; i < 9; i++) { const a = 43 + i * 4.1, b = 49.5 + (i % 2) * 2; if (seg(x, y, a, b, a + 1.5, b + (i % 3 - 1)) < .85) { c = [7, 6, 5, 4][i % 4]; f = 1.1; } }
+  for (const [a, b] of [[35, 54], [46, 57.5], [60, 58.5], [74, 57.5], [85, 54]]) { if (el(x, y, a, b, 3.6, 3.4) || poly(x, y, a - 3.4, b, a + 3.4, b, a, b + 5)) { c = 7; f = ball(x, y, a, b, 4.5) + .03; if (el(x, y, a - 1.2, b - 1, .9)) { c = 3; f = 1.25; } } if (el(x, y, a, b - 3.4, 3, 1.1)) { c = 6; f = .85; } }
+  for (const [a, b, col] of [[47, 36, 6], [60, 38, 7], [73, 36, 5]]) { const top = b - 18; if (el(x, y, a, top - 5, 8.5)) f += .16; if (box(x, y, a - 2.4, top, a + 2.4, b)) { c = col; f = x < a ? 1.14 : .86; if ((y + (x - a) * 1.2) % 6 < 2) { c = 3; f = x < a ? 1.1 : .9; } } if (seg(x, y, a, top, a, top - 2) < .7) { c = 4; f = .7; } if (el(x, y, a, top - 5.5, 3.4, 4) || poly(x, y, a - 3, top - 7, a + .8, top - 14, a + 3, top - 7)) { c = 5; f = 1.14; if (el(x, y, a, top - 4.5, 1.5, 2.3)) { c = 3; f = 1.25; } } }
+  if (box(x, y, 3, 76, 21, 90)) { c = 7; f = x < 12 ? 1.08 : .9; if (Math.abs(x - 12) < 2) { c = 5; f = 1.1; } } if (box(x, y, 2, 73, 22, 77)) { c = 7; f = 1.22; if (Math.abs(x - 12) < 2) c = 5; } if (el(x, y, 8.5, 71, 4, 2.4) || el(x, y, 15.5, 71, 4, 2.4)) { c = 5; f = 1.15; }
+  if (box(x, y, 101, 78, 117, 90)) { c = 2; f = x < 109 ? 1.06 : .88; if (Math.abs(x - 109) < 2 || Math.abs(y - 82) < 1.6) { c = 3; f = 1.05; } }
+  return [c, f]; } })),
+  astronauta: { name: 'Astronauta', pal: [null, [34, 36, 92], [244, 243, 238], [34, 126, 222], [70, 176, 76], [255, 196, 44], [224, 52, 62], [156, 88, 200]], paint(x, y) {
+  let c = 1, f = .9 + y / 500; const neb = Math.sin(x / 17 + Math.sin(y / 11) * 1.8) + Math.sin(y / 13 - x / 29); if (neb > 1.05) { c = 7; f = .66 + (neb - 1.05) * .35; }
+  for (const [a, b, r] of [[9, 9, 4.5], [34, 6, 3], [86, 8, 3.5], [96, 4, 2.6], [8, 46, 3.5], [27, 52, 2.6], [108, 13, 4]]) if (Math.sqrt(Math.abs(x - a)) + Math.sqrt(Math.abs(y - b)) < Math.sqrt(r) * 1.15 || el(x, y, a, b, r * .28)) { c = 2; f = 1.1; }
+  const ru = (x - 105) * .94 + (y - 48) * .34, rv = (y - 48) * .94 - (x - 105) * .34, ring = Math.hypot(ru / 18, rv / 5);
+  if (el(x, y, 105, 48, 11)) { c = 6; f = ball(x, y, 105, 48, 11) + (Math.sin(rv * .9) > .5 ? -.14 : 0); } if (ring < 1 && ring > .68 && (rv > 0 || !el(x, y, 105, 48, 11))) { c = 5; f = ring > .85 ? .92 : 1.15; }
+  if (el(x, y, 17, 25, 8)) { c = 5; f = ball(x, y, 17, 25, 8); if (el(x, y, 15, 23, 2.2) || el(x, y, 20, 28, 1.7)) f *= .76; }
+  const P = Math.hypot(x - 52, y - 172); if (P < 104) { if (P > 100.5) { c = 2; f = .9; } else { c = 3; f = 1.2 - (100.5 - P) * .009 - Math.max(0, x - 60) * .003;
+    if (Math.sin(x / 9 + Math.sin(y / 5) * 1.7) + Math.sin(y / 6 - x / 17) + .4 * Math.sin(x / 3.3 + y / 2.7) > .3) { c = 4; f += -.02 + .08 * Math.sin(x * .8) * Math.sin(y * .9); }
+    if (Math.sin(x / 11 - y / 4 + Math.sin(x / 7)) > .91 && P < 97) { c = 2; f = 1; } } }
+  const t = Math.min(seg(x, y, 47, 43, 34, 54), seg(x, y, 34, 54, 20, 55), seg(x, y, 20, 55, 6, 68), seg(x, y, 6, 68, -2, 70)); if (t < 1.3) { c = 5; f = 1.05; }
+  const X = (x - 61) * .97 + (y - 33) * .23, Y = (y - 33) * .97 - (x - 61) * .23;
+  if (box(X, Y, -18, -11, 18, 14)) { c = 2; f = X < 0 ? .84 : .68; if (Math.abs(Y - 9) < 1) { c = 6; f = .95; } }
+  const limb = (a, b, d, e, g, h, r) => { const q = Math.min(seg(X, Y, a, b, d, e), seg(X, Y, d, e, g, h)); if (q < r) { c = 2; f = 1.14 - .3 * q / r - Math.max(0, X) * .004; if (seg(X, Y, d, e, d, e) < r && seg(X, Y, d, e, d, e) > r - 1.3) f = .76; } };
+  limb(-7, 14, -13, 23, -11, 34, 6); limb(7, 14, 17, 20, 23, 30, 6); limb(-11, 2, -23, 3, -28, -10, 5.2); limb(11, 2, 23, -2, 27, -14, 5.2);
+  for (const [a, b] of [[-11, 35], [24, 31]]) if (el(X, Y, a, b, 7, 4.8)) { c = 6; f = ball(X, Y, a, b, 7, 4.8); }
+  for (const [a, b] of [[-28.5, -13], [28, -17]]) if (el(X, Y, a, b, 4.8)) { c = 6; f = ball(X, Y, a, b, 5.5); }
+  if (el(X, Y, 0, 6, 13, 13)) { c = 2; f = ball(X, Y, 0, 4, 15, 15) + .04; if (Math.abs(Y - 15) < 1.3) { c = 6; f = .9; } if (box(X, Y, -7, 5, 7, 12)) { c = 3; f = .72; if (el(X, Y, -3.5, 8.5, 1.8)) { c = 6; f = 1.15; } if (el(X, Y, 1, 8.5, 1.8)) { c = 5; f = 1.15; } if (el(X, Y, 5, 8.5, 1.5)) { c = 4; f = 1.2; } } }
+  if (el(X, Y, 0, -16, 15.5, 14.5)) { c = 2; f = ball(X, Y, 0, -16, 16, 15) + .05; }
+  if (el(X, Y, 1, -15, 11.5, 9.8)) { c = 5; f = 1.22 - (Y + 25) * .026; if (el(X, Y, 1, -6, 13, 6)) { c = 3; f = .9 + (Y + 10) * .02; } if (el(X, Y, -4.5, -19.5, 3, 2.2) || el(X, Y, -6.5, -15, 1.2)) { c = 2; f = 1.25; } }
+  return [c, f]; } },
+  joaninha: { name: 'Joaninha', pal: [null, [110, 190, 244], [122, 204, 62], [28, 116, 70], [226, 40, 44], [44, 30, 52], [255, 212, 48], [250, 150, 204]], paint(x, y) {
+  let c = 1, f = 1.14 - y / 260; if (cloud(x, y, 40, 14, .75)) f = 1.3 - Math.max(0, y - 12) * .012; const S = Math.hypot(x - 80, y - 11); if (S < 11) { c = 6; f = 1.2 - S * .016; } else if (S < 16 && Math.cos(Math.atan2(y - 11, x - 80) * 10) > .45) { c = 6; f = 1.08; }
+  const H = 40 + 6 * Math.sin(x / 11 + 1) + 3 * Math.sin(x / 4.3); if (y > H) { c = 3; f = 1.08 - (y - H) * .007 + .09 * Math.sin(x / 3 + Math.sin(y / 4) * 2) * Math.sin(y / 3.5); }
+  for (const [a, b, r] of [[13, 16, 11], [108, 20, 10], [112, 74, 7.5], [8, 66, 6]]) { if (y > b && y < b + 40 && Math.abs(x - a - Math.sin((y - b) / 9) * 2) < 1.4) { c = 3; f = .85; }
+    const d = Math.hypot(x - a, y - b), p = .76 + .24 * Math.abs(Math.cos(Math.atan2(y - b, x - a) * 3)); if (d < r * p) { c = 7; f = 1.2 - d / r * .3 + (d < r * p - 1.3 ? 0 : -.1); } if (d < r * .46) { c = 6; f = ball(x, y, a, b, r * .46) + .1; } }
+  const u = (x - 60) * .97 - (y - 57) * .24, v = (y - 57) * .97 + (x - 60) * .24, W = 30 * Math.pow(Math.max(0, 1 - (u / 58) ** 2), .75) * (1 + .045 * Math.abs(Math.sin(u / 3.6)));
+  if (seg(x, y, 0, 87, 12, 71) < 2.4) { c = 2; f = .72; }
+  if (Math.abs(v) < W) { c = 2; f = (v < 0 ? 1.13 : .9) - Math.abs(v) / 170 - (W - Math.abs(v) < 1.6 ? .14 : 0); const s = (u - Math.abs(v) * .8 + 200) % 14; if (s < 1.5 && W - Math.abs(v) > 3) f += .17; if (Math.abs(v - Math.sin(u / 20)) < 1.3) f = 1.28; }
+  const p = (x - 61) * .82 + (y - 48) * .57, q = (y - 48) * .82 - (x - 61) * .57;
+  if (el(x, y, 57, 57, 28, 20) && c === 2) f -= .26;
+  for (const s of [-1, 1]) { for (const [a, b, e, g] of [[13, 18, 21, 30], [-1, 21, -2, 33], [-14, 17, -24, 29]]) if (seg(p, q, a, s * b, e, s * g) < 1.8 || seg(p, q, e, s * g, e + 5, s * (g + 1)) < 1.6) { c = 5; f = .9; }
+    if (seg(p, q, 32, s * 5, 40, s * 13) < 1.2 || el(p, q, 40.5, s * 13.5, 2.7)) { c = 5; f = 1.05; } }
+  if (el(p, q, 23, 0, 13, 15)) { c = 5; f = ball(p, q, 23, 0, 14, 16); for (const s of [-1, 1]) { if (el(p, q, 28.5, s * 8, 3.7)) { c = 1; f = 1.3; } if (el(p, q, 29.5, s * 8, 1.8)) { c = 5; f = .7; } } }
+  if (el(p, q, -2, 0, 27, 23) && p < 24 - q * q / 60) { c = 4; f = ball(p, q, -2, 0, 29, 25) + .04; if (Math.abs(q) < 1.3) { c = 5; f = .85; }
+    for (const [a, b, r] of [[13, 0, 5], [6, 14, 5.2], [-10, 11, 6], [-21, 4, 3.6]]) if (el(p, Math.abs(q), a, b, r)) { c = 5; f = .95 + (q < 0 ? .12 : 0); }
+    if (el(p, q, 6, -9, 5, 2.8)) { c = 4; f = 1.3; } }
+  for (const [a, b, r] of [[31, 70, 3.6]]) if (el(x, y, a, b, r)) { c = 1; f = 1.18; if (el(x, y, a - 1.2, b - 1.2, 1.2)) f = 1.3; }
+  return [c, f]; } },
+  sapo: ((a) => ({ ...a, paint(x, y) { const [c, f] = a.paint(x, y); return [c === 7 ? 3 : c, f]; } }))(((a) => ({ ...a, paint(x, y) { const [c, f] = a.paint(x, y); return [c === 5 ? 4 : c, f]; } }))(({ name: 'Sapo', pal: [null, [40, 140, 225], [96, 190, 45], [22, 98, 62], [255, 224, 60], [240, 80, 165], [245, 244, 232], [120, 55, 40]], paint(x, y) {
+  let c = 1, f = 1.18 - y * .005 + (Math.sin(Math.hypot((x - 60) * .55, y - 70) * .8) > .8 ? .12 : 0);
+  const pad = (a, b, rx, ry, cut) => { const u = (x - a) / rx, v = (y - b) / ry, q = u * u + v * v; if (q > 1 || Math.abs(Math.atan2(v, u) - cut) < .2) return; c = 3; f = 1.2 - q * .2 - v * .12; const t = Math.atan2(v, u) * 7; if (Math.abs(Math.sin(t)) < .16 && q > .05) f += .12; if (q > .86) { c = 2; f = v > 0 ? .7 : .95; } };
+  for (const [a, b, r] of [[8, 0, 4], [16, -1, 3.5], [24, 3, 3]]) { const d = seg(x, y, a, 62, a - 2, 18 + r * 4); if (d < 1.1) { c = 3; f = 1; } if (el(x, y, a - 2, 18 + r * 4, r + .3, 11)) { c = 7; f = ball(x, y, a - 2, 18 + r * 4, r + .3, 11) + .08; } }
+  if (seg(x, y, 4, 64, 1, 30) < 1.2 || seg(x, y, 16, 62, 22, 36) < 1.2) { c = 2; f = .85; }
+  pad(106, 26, 17, 7, 2.6); pad(16, 62, 19, 8, -.5); pad(60, 72, 50, 16, 1.0);
+  const lily = (a, b, s, k5 = 5) => { for (const [dx, h, w, k] of [[-9, 8, 4, .9], [9, 8, 4, .9], [-5, 12, 4, 1.02], [5, 12, 4, 1.02], [0, 14, 4, 1.16]]) { const X = a + dx * s, Y = b - h * s; if (poly(x, y, a - w * s, b, a + dx * s * .9 - w * s * .8, b - h * s * .55, X, Y, a + dx * s * .9 + w * s * .8, b - h * s * .55, a + w * s, b)) { c = k5; f = k + (b - y) / s * .012 - .05; if (seg(x, y, a, b, X, Y) < .6) f += .12; } } if (el(x, y, a, b - 2 * s, 5 * s, 2.6 * s)) { c = 4; f = 1.05; } };
+  lily(104, 28, 1.3); lily(105, 82, 1.2); lily(15, 83, 1.25, 6);
+  for (const [a, b, rx, ry] of [[90, 5, 6, 5], [101, 5, 6, 5], [92, 11, 4, 3.5], [99, 11, 4, 3.5]]) if (el(x, y, a, b, rx, ry)) { c = 4; f = ball(x, y, a, b, rx, ry) + .08; if (el(x, y, a, b, 1.6)) { c = 5; f = 1.1; } } if (seg(x, y, 95.5, 3, 95.5, 13) < 1.2) { c = 7; f = .8; }
+  const blob = (a, b, rx, ry, k, dim) => { if (el(x, y, a, b, rx + 1, ry + 1)) { c = 3; f = .72; } if (el(x, y, a, b, rx, ry)) { c = k || 2; f = ball(x, y, a, b, rx, ry) * (dim || 1) + .08; } };
+  blob(35, 63, 14, 11); blob(85, 63, 14, 11);
+  blob(60, 53, 24, 19); blob(60, 60, 17, 15, 4);
+  blob(46, 18, 11, 11); blob(74, 18, 11, 11); blob(60, 33, 28, 18);
+  for (const a of [46, 74]) { if (el(x, y, a, 17, 9.4)) { c = 6; f = ball(x, y, a, 17, 10.4, 10.4) + .12; } if (el(x, y, a + (a < 60 ? 1 : -1), 18, 4.6, 5.2)) { c = 7; f = .68; } if (el(x, y, a + (a < 60 ? -.5 : -2.5), 15.5, 1.8)) { c = 6; f = 1.3; } }
+  for (const a of [40, 80]) if (el(x, y, a, 39, 5.5, 3.5)) { c = 5; f = 1.08; }
+  if (el(x, y, 55, 30, 1.3) || el(x, y, 65, 30, 1.3)) { c = 3; f = .75; }
+  const m = 46 - ((x - 60) / 17) ** 2 * 7; if (Math.abs(x - 60) < 17 && Math.abs(y - m) < 1.1) { c = 7; f = .8; }
+  for (const a of [48, 72]) { let d = seg(x, y, a, 54, a, 72) - 4; for (const t of [-7, 0, 7]) d = Math.min(d, seg(x, y, a, 72, a + t, 77) - 1.8, Math.hypot(x - a - t, y - 77.5) - 3); if (d < 0) { c = 2; f = 1.12 + d * .02 + (a - x) * .02; } else if (d < 1) { c = 3; f = .72; } }
+  for (const [a, b] of [[30, 75], [90, 75]]) for (const t of [-8, 0, 8]) if (seg(x, y, a, b - 4, a + t, b + 1) < 1.8 || el(x, y, a + t, b + 1, 3)) { c = 2; f = 1.05; }
+  for (const [a, b, r] of [[36, 57, 3], [31, 65, 2.2], [84, 57, 3], [90, 65, 2.2], [39, 29, 2.5], [82, 30, 2]]) if (el(x, y, a, b, r, r * .8)) { c = 3; f = 1.12; }
+  return [c, f]; } }))),
+  pinguim: { name: 'Pinguim', pal: [null, [38, 52, 128], [62, 218, 134], [184, 78, 196], [240, 246, 250], [82, 182, 232], [34, 26, 38], [255, 158, 30]], paint(x, y) {
+  let c = 1, f = .8 + y / 200;
+  for (const [a, b] of [[8, 7], [23, 30], [52, 6], [70, 27], [113, 40], [96, 4], [5, 45], [61, 43]]) if (Math.abs(x - a) + Math.abs(y - b) < 2.3) { c = 4; f = 1.2; }
+  const w = 17 + 9 * Math.sin(x / 19 + .6) + 2 * Math.sin(x / 6), d = y - w, ray = .11 * Math.sin(x * 1.15 + Math.sin(x / 7) * 3);
+  if (d > -12 && d < 9) { c = 2; f = 1.12 + d * .03 + ray; if (d < -4) { c = 3; f = 1.05 + (d + 8) * .03 + ray; } }
+  const e = y - (40 - 7 * Math.sin(x / 23 + 2.4)); if (e > -4 && e < 4 && x > 34) { c = e < 0 ? 3 : 2; f = .92 + ray - Math.abs(e) * .03; }
+  for (const [a, t, s] of [[6, 48, 1.1], [34, 57, 1.3], [88, 46, 1], [112, 53, 1.2]]) if (y > t + Math.abs(x - a) / s && y < 70) { c = x < a ? 4 : 5; f = x < a ? 1.06 - (y - t) * .008 : .98 - (y - t) * .006; if (y > t + 9 + 2.5 * Math.sin(x * .8)) { c = 5; f = x < a ? 1.14 : .8; } }
+  if (y > 66) { c = 5; f = .72 + .2 * Math.sin(y * 1.3 + Math.sin(x / 7) * 2); if (Math.sin(x / 5 + y) > .86) { c = 2; f = .85; } if (y > 82 && Math.sin(x / 9 - y / 2) > .5) { c = 1; f = 1.05; } }
+  const top = 68 + 1.6 * Math.sin(x / 9), bot = 81 + 3 * Math.sin(x / 13 + 1) - Math.max(0, x - 94) * .5;
+  if (x < 112 && y > top && y < bot + 6) { c = 4; f = 1.08 - (y - top) * .012 + (Math.sin(x / 4 + y / 2) > .8 ? -.09 : 0); if (y > bot) { c = 5; f = 1.2 - (y - bot) * .06 - (Math.sin(x * .9) > .6 ? .2 : 0); } }
+  const peng = (px, by, s, dir, baby) => { const u = (x - px) / s, v = (y - by) / s, m = Math.abs(u);
+    if (el(u, v, 2, 0, 17, 3) && c === 4) f = .84;
+    if (seg(u, v, -11, -30, -19, -15 - dir * 5) < 3.2 || seg(u, v, 11, -30, 19, -15 + dir * 5) < 3.2) { c = 6; f = u < 0 ? 1.45 : 1; }
+    if (el(u, v, 0, -20, 14, 20) || el(u, v, 0, -39, 11.5, 11.5)) { c = 6; f = 1.55 - (u + 14) * .025; if (baby && v > -33) { c = 5; f = ball(u, v, 0, -18, 15, 21) + .1 + .08 * Math.sin(u * 1.3) * Math.sin(v * 1.3); } }
+    if (el(u, v, 0, -18, 10, 16.5) && !baby) { c = 4; f = ball(u, v, 0, -18, 12, 19) + .12; if (v < -28 && el(u, v, 0, -32, 9, 5)) { c = 7; f = 1.18 - (v + 35) * .02; } }
+    if (el(m, v, 4.4, -39, 5.6, 6.4) || (el(u, v, 0, -36, 7, 4.5))) { c = 4; f = 1.16 - m * .012; }
+    if (el(m, v, 4.2, -40, 2.5, 2.9)) { c = 6; f = .8; } if (el(m, v, 3.5, -41, .9)) { c = 4; f = 1.3; }
+    if (poly(u, v, -4, -37, 4, -37, dir * 2, -30.5)) { c = 7; f = v < -35 ? 1.2 : .9; }
+    if (el(m, v, 7, 0, 6, 3)) { c = 7; f = v < 0 ? 1.12 : .84; } };
+  peng(96, 71, .82, -1); peng(34, 77, 1.22, 1); peng(68, 80, .77, -1, true);
+  return [c, f]; } },
+  dino: { name: 'Dinossauro', pal: [null, [104,196,244], [96,190,60], [142,82,48], [232,64,36], [255,206,52], [250,244,234], [38,98,86]], paint(x, y) {
+    let c = 1, f = .86 + y / 240; if (el(x, y, 9, 10, 7)) { c = 5; f = 1.2; }
+    for (const [a, b, r] of [[94, 19, 6], [101, 12, 8], [112, 7, 9], [91, 26, 4]]) if (el(x, y, a, b, r)) { c = 6; f = ball(x, y, a, b, r) * .45 + .68; }
+    if (poly(x, y, 58, 74, 85, 30, 100, 30, 125, 74)) { c = 3; f = 1.12 - (x - 75) * .008 - (Math.sin((x - 92) * 60 / (y - 12)) > .6 ? .16 : 0); }
+    const lava = seg(x, y, 89, 31, 84, 47) < 2.4 || seg(x, y, 84, 47, 86, 55) < 1.8 || seg(x, y, 97, 31, 104, 51) < 2.8 || seg(x, y, 104, 51, 102, 63) < 2 || el(x, y, 92.5, 31, 8.5, 3.6);
+    if (lava) { c = 4; f = 1.1 - (y - 30) * .006; if (el(x, y, 92.5, 30.5, 5.5, 2) || seg(x, y, 97, 33, 103, 50) < 1) { c = 5; f = 1.15; } }
+    for (const [a, b, r] of [[84, 10, 1.8], [101, 24, 2.3], [88, 16, 1.6]]) if (el(x, y, a, b, r)) { c = 4; f = 1.15; }
+    const G = 72 + 2 * Math.sin(x / 13); if (y > G) { c = 5; f = 1.02 - (y - G) * .012 + (Math.sin(x * .9 + y * 1.7) > .7 ? -.13 : 0); }
+    const tail = poly(x, y, 30, 52, 12, 60, 1, 49, 9, 71, 34, 69), neck = poly(x, y, 47, 56, 57, 17, 69, 19, 67, 64), body = el(x, y, 45, 60, 23, 15);
+    const far = seg(x, y, 37, 66, 36, 79) < 4 || seg(x, y, 60, 66, 61, 79) < 4; if (far) { c = 2; f = .64; }
+    const legs = seg(x, y, 30, 65, 28, 82) < 4.8 || seg(x, y, 53, 67, 53, 82) < 4.8, head = el(x, y, 67, 16, 11, 9) || el(x, y, 75, 19, 8, 6.5);
+    for (const [a, b] of [[54.5, 24], [52, 33], [49.5, 42], [43, 46], [33, 47], [23, 54], [14, 60]]) if (poly(x, y, a - 6, b + 2, a - 1, b - 5, a + 5, b + 2)) { c = 4; f = 1.02; }
+    if (tail || neck || body || legs || head) { c = 2; f = head ? ball(x, y, 69, 16, 15, 12) + .06 : body ? ball(x, y, 45, 60, 27, 20) + .04 : neck ? 1.18 - (x - 54 + (y - 40) * .2) * .02 : .94;
+      if (el(x, y, 49, 69, 16, 7) || (neck && !body && x > 63 - (y - 20) * .08 && y > 24)) { c = 5; f = (y % 5 < 1.3 ? .86 : 1.06); }
+      if (!head) for (const [a, b, r] of [[34, 56, 3.6], [44, 52, 2.6], [26, 63, 2.4], [55, 39, 2], [58, 30, 1.6], [50, 59, 2], [15, 65, 1.8]]) if (el(x, y, a, b, r)) { c = 7; f = 1.2; }
+      if (legs && y > 79) { f = .85; if (Math.abs(x % 4 - 1) < 1 && y > 81) { c = 6; f = 1.1; } } }
+    if (el(x, y, 69, 13, 4, 4.5)) { c = 6; f = 1.2; } if (el(x, y, 70, 13.5, 2.5, 3)) { c = 7; f = .62; } if (el(x, y, 69.3, 12, 1.1)) { c = 6; f = 1.3; }
+    if (el(x, y, 79.5, 17, 1)) { c = 7; f = .7; } if (Math.abs(y - 22.4 + (x - 74) * (x - 74) * .07) < .8 && x > 68 && x < 80) { c = 7; f = .66; }
+    if (el(x, y, 66, 20, 2.6, 1.7)) { c = 4; f = 1.2; }
+    for (const [a, b, h] of [[6, 90, 17], [115, 89, 19], [78, 91, 12], [17, 92, 10]]) for (const k of [-2, -1, 0, 1, 2]) if (seg(x, y, a, b, a + k * 5, b - h + Math.abs(k) * 4) < 1.8) { c = 7; f = 1.2 - Math.abs(k) * .12; }
+    for (const [a, b] of [[42, 87], [66, 85], [96, 82]]) if (el(x, y, a, b, 4, 2.6)) { c = 3; f = ball(x, y, a, b, 4, 2.6); }
+    return [c, f]; } },
+  cogumelo: { name: 'Cogumelo', pal: [null, [104, 188, 240], [222, 44, 48], [250, 232, 196], [24, 100, 72], [132, 200, 52], [146, 84, 40], [255, 196, 24]], paint(x, y) {
+  let c = 1, f = 1.14 - y / 260 + .03 * Math.sin(x / 11 + y / 5); if (cloud(x, y, 38, 7, .5) || cloud(x, y, 99, 8, .55)) { c = 3; f = 1.2 - y * .006; }
+  const d = Math.hypot(x - 22, y - 13); if (d < 9.5 || (d < 14.5 && Math.cos(8 * Math.atan2(y - 13, x - 22)) > .35)) { c = 7; f = d < 9.5 ? 1.24 - d * .018 : 1.02; }
+  const H = 44 + 5 * Math.sin(x / 9) + 3 * Math.sin(x / 4); if (y > H) { c = 4; f = 1.12 - (y - H) * .008 + .09 * Math.sin(x * 1.1 + Math.sin(y * .7) * 2); }
+  for (const [a, t, w, h] of [[6, 8, 15, 62], [20, 28, 11, 44], [115, 6, 15, 64], [101, 27, 11, 46]]) { const q = (y - t) / h; if (q > 0 && q < 1 && Math.abs(x - a) < w * (.25 + .75 * q) * (.55 + .45 * ((q * 4) % 1))) { c = 4; f = (x < a ? 1.08 : .78) - ((q * 4) % 1) * .14; } if (Math.abs(x - a) < 2.2 && y >= t + h && y < t + h + 8) { c = 6; f = .8; } }
+  const G = 66 + 3 * Math.sin(x / 14 + 1); if (y > G) { c = 5; f = 1.12 - (y - G) * .012 + .11 * Math.sin(x * 1.8 + Math.sin(y * 1.3) * 2); }
+  const p = (y - 73) / 17; if (p > 0 && Math.abs(x - 58 + 9 * Math.sin(p * 3.6)) < 4 + p * 9) { c = 6; f = 1.22 - p * .2; if (Math.sin(x * .9 + y * .3) * Math.sin(y * 1.2) > .45) { c = 3; f = .86; } }
+  if (poly(x, y, 40, 40, 78, 40, 82, 74, 70, 78, 48, 78, 36, 74)) { c = 3; f = ball(x, y, 56, 56, 34, 46); if (y < 46) f -= .18; }
+  if (el(x, y, 59, 65, 9, 10) || box(x, y, 50, 65, 68, 78)) { c = 6; f = .98 - (x - 50) * .008 + ((x - 50) % 6 < 1.1 ? -.2 : 0); if (el(x, y, 65, 69, 1.8)) { c = 7; f = 1.2; } }
+  for (const a of [44, 74]) if (el(x, y, a, 56, 7.4)) { c = 6; f = .85; if (el(x, y, a, 56, 5.8)) { c = 7; f = 1.2 - Math.hypot(x - a, y - 56) * .04; if (Math.abs(x - a) < .65 || Math.abs(y - 56) < .6) { c = 6; f = .9; } } }
+  if (box(x, y, 76, 12, 85, 30)) { c = 6; f = x < 80 ? 1.05 : .8; } if (box(x, y, 74, 10, 87, 13)) { c = 6; f = .7; } if (el(x, y, 84, 6, 3) || el(x, y, 89, 3, 2.3)) { c = 3; f = 1.08; }
+  const u = (x - 59) / 38; if (Math.abs(u) < 1 && y < 42 + 4 * (1 - u * u) && y > 42 - 34 * Math.pow(1 - u * u, .6)) { c = 2; f = ball(x, y, 59, 32, 44, 34); if (y > 39 + 4 * (1 - u * u)) { c = 3; f = .78 + (x % 4 < 1.6 ? -.14 : 0); } for (const [a, b, r, s] of [[44, 23, 6.5, 5.5], [64, 15, 6, 4.2], [81, 30, 5.5, 5], [59, 32, 4.5, 3.8], [28, 36, 4, 3.2], [92, 40, 3, 2.6]]) if (el(x, y, a, b, r, s)) { c = 3; f = 1.18 - (y - b + s) * .025; } }
+  for (const [a, b, r] of [[22, 77, 9], [97, 79, 7], [110, 85, 5]]) { if (box(x, y, a - r * .35, b, a + r * .35, b + r * .9)) { c = 3; f = x < a ? 1.05 : .82; } if (y <= b + 1 && el(x, y, a, b, r, r * .8)) { c = 2; f = ball(x, y, a, b, r); if (el(x, y, a - r * .35, b - r * .35, r * .22) || el(x, y, a + r * .4, b - r * .15, r * .18)) { c = 3; f = 1.15; } } }
+  for (const [a, b] of [[8, 85], [38, 84], [85, 71], [79, 86], [33, 70], [6, 72], [16, 68], [89, 85], [106, 70], [117, 76], [29, 87]]) { if (flower(x, y, a, b, 4.2, 6)) { c = 7; f = 1.1; } if (el(x, y, a, b, 1.2)) { c = 6; f = 1; } }
+  for (const [a, b] of [[9, 50], [33, 49], [91, 52], [110, 43], [28, 60], [100, 61]]) if (el(x, y, a, b, 1.7)) { c = 7; f = 1.25; }
+  return [c, f]; } },
+  leao: { name: 'Leão', pal: [null, [102, 46, 128], [236, 84, 74], [255, 196, 52], [142, 58, 30], [255, 240, 206], [52, 30, 44], [74, 140, 70]], paint(x, y) {
+  const q = y + 2.2 * Math.sin(x / 9); let c = q < 30 ? 1 : 2, f = q < 30 ? .92 + y / 130 : .86 + (y - 30) / 150 + .05 * Math.sin(x / 11 + y / 4);
+  const s = Math.hypot(x - 101, y - 56); if (s < 24) f += .14; if (s < 15) { c = 3; f = 1.2 - s / 60; if (y > 57 && y % 5 < 1.5) { c = 2; f = 1.1; } }
+  if (cloud(x, y, 14, 18, .75) || cloud(x, y, 108, 14, .6)) { c = 2; f = 1.12; }
+  if (y > 71 + 3 * Math.sin(x / 19)) { c = 7; f = .95 - (y - 70) * .008 + .16 * Math.sin(x * 1.7 + Math.sin(y * .9) * 2); }
+  for (const [a, b, r] of [[7, 46, 13], [3, 56, 9]]) if (el(x, y, a, b, r, r * .45) || seg(x, y, 7, 76, a, b) < 1.7) { c = 6; f = .9; }
+  const X = x - 58, m = Math.abs(X), Y = y - 45, d = Math.hypot(X / 1.06, Y), a = Math.atan2(Y, X);
+  const tuft = (n, o) => Math.abs(((a + o) * n / 6.2832 % 1 + 1) % 1 - .5) * 2;
+  if (d < 46 - 8 * tuft(18, 0)) { c = 5 - 1; f = 1.04 - d / 260 + .22 * Math.sin(a * 54 + d * .25) - (tuft(18, 0) > .8 ? .12 : 0); }
+  if (d < 36 - 8 * tuft(15, .2)) { c = 2; f = .82 + .2 * Math.sin(a * 47 - d * .35) - (X > 0 ? .06 : -.04); if (tuft(15, .2) < .35) { c = 3; f = .8 + .14 * Math.sin(a * 60); } }
+  if (el(m, y, 19, 24, 9.5)) { c = 3; f = ball(m, y, 19, 24, 11); } if (el(m, y, 19, 25, 5.2)) { c = 4; f = 1.05; }
+  if (el(X, y, 0, 43, 23, 24) || el(X, y, 0, 57, 17, 17)) { c = 3; f = ball(X, y, -3, 40, 30, 34) + .04; }
+  if (el(m, y, 8.5, 58, 10.5, 8.5) || el(X, y, 0, 67, 9, 7)) { c = 5; f = ball(m, y, 7, 56, 14, 13) + .02; }
+  if (poly(X, y, -4.5, 36, 4.5, 36, 7, 52, -7, 52)) { c = 3; f = 1.18 - m * .025; }
+  if (el(m, y, 11.5, 39, 7, 5.2)) { c = 6; f = .85; } if (el(m, y, 11.5, 39.5, 5.6, 4)) { c = 3; f = 1.28; } if (el(m, y, 11, 39.8, 2.4, 3.8)) { c = 6; f = .72; } if (el(X, y, -12, 38, 1.5) || el(X, y, 10, 38, 1.5)) { c = 5; f = 1.3; }
+  if (seg(m, y, 6, 31.5, 12, 30.3) < 1.3 || seg(m, y, 12, 30.3, 17.5, 32.5) < 1.3) { c = 4; f = .9; }
+  if (poly(X, y, -8, 50, 8, 50, 2, 58, -2, 58)) { c = 4; f = y < 52.5 ? 1.25 : .82; }
+  if (seg(X, y, 0, 57, 0, 63) < 1 || seg(m, y, 0, 63, 5, 65.5) < 1 || seg(m, y, 5, 65.5, 10, 62) < 1) { c = 6; f = .9; }
+  for (const [a, b] of [[6, 57], [10, 56], [8, 60], [12.5, 59.5]]) if (el(m, y, a, b, 1.1)) { c = 4; f = .8; }
+  for (const b of [56, 61]) if (seg(m, y, 15, b, 31, b - 4 + (b - 56) * 1.2) < .65) { c = 5; f = 1.25; }
+  return [c, f]; } },
+  polvo: { name: 'Polvo', pal: [null, [28, 112, 196], [232, 66, 120], [255, 206, 48], [150, 86, 40], [48, 184, 110], [250, 236, 196], [62, 34, 92]], paint(x, y) {
+  let c = 1, f = 1.24 - y * .0058 + (Math.sin((x - y * .7) / 7 + Math.sin(y / 15)) > .55 ? .1 : 0);
+  for (const [a, b, r] of [[10, 10, 4.2], [18, 22, 2.6], [8, 32, 1.9], [104, 30, 2.4], [94, 8, 1.8]]) { const q = Math.hypot(x - a, y - b); if (q < r) { c = q > r - 1.2 || el(x, y, a - r * .35, b - r * .35, r * .3) ? 6 : 1; f = 1.15; } }
+  for (const [a, b, k] of [[104, 13, -1], [116, 45, -1]]) if (el(x, y, a, b, 7, 4.2) || poly(x, y, a - 5 * k, b, a - 11 * k, b - 4.5, a - 11 * k, b + 4.5)) { c = 3; f = 1.12 - (y - b) * .05; if (Math.abs(x - a) < 1) { c = 6; f = 1.1; } if (el(x, y, a + 3.8 * k, b - 1, 1.1)) { c = 7; f = .75; } }
+  const G = 76 + 3 * Math.sin(x / 11); if (y > G) { c = 6; f = 1.06 - (y - G) * .014 + .09 * Math.sin(y * 1.5 + Math.sin(x / 7) * 2.4); if (Math.sin(x * 2.9) * Math.sin(y * 3.1) > .8) f = .74; }
+  for (const [a, b, rx, ry] of [[1, 86, 17, 15], [121, 76, 16, 16], [17, 92, 11, 8]]) if (el(x, y, a, b, rx, ry)) { c = 7; f = ball(x, y, a, b, rx, ry) + .12; if (Math.sin(x * .9) * Math.sin(y * 1.1) > .6) f += .14; }
+  for (const [a, b, d, e] of [[116, 66, 114, 48], [115, 57, 108, 50], [115, 61, 120, 53], [5, 74, 4, 58], [4, 67, 10, 61]]) if (seg(x, y, a, b, d, e) < 2.3) { c = 7; f = 1.2 - (y - e) * .006; }
+  for (const [a, h, p] of [[6, 40, 0], [15, 54, 2], [110, 56, 1]]) { const d = Math.abs(x - a - 3.5 * Math.sin(y / 5 + p)); if (y > h && d < Math.min(3.8, (y - h) * .4)) { c = 5; f = 1.14 - d * .1 - (y % 7 < 1 ? .2 : 0); } }
+  const arm = (p, r0, r1) => { let best = 99, bt = 0, sx = 0, al = 0; for (let i = 0; i < p.length - 3; i += 2) { const d = seg(x, y, p[i], p[i + 1], p[i + 2], p[i + 3]), t = i / (p.length - 2), r = r0 + (r1 - r0) * t; if (d - r < best) { best = d - r; bt = t; sx = d / r; const u = p[i + 2] - p[i], v = p[i + 3] - p[i + 1]; al = i * 8 + Math.max(0, Math.min(1, ((x - p[i]) * u + (y - p[i + 1]) * v) / (u * u + v * v))) * Math.hypot(u, v); } } if (best < 0) { c = 2; f = 1.18 - sx * .3 - bt * .08; if (best > -1.1) f = .76; if (sx > .12 && sx < .62 && al % 6 < 2.2 && bt > .15) { c = 6; f = 1.02; } } };
+  arm([40, 40, 27, 41, 19, 33, 20, 24, 27, 22, 30, 27], 5.5, 1.7); arm([72, 40, 86, 42, 96, 35, 96, 25, 89, 22, 86, 27], 5.5, 1.7);
+  arm([42, 48, 30, 56, 24, 68, 15, 74, 7, 71, 7, 65], 6, 1.7); arm([70, 48, 84, 53, 94, 50, 105, 55, 108, 64, 102, 68], 6, 1.7);
+  if (el(x, y, 56, 26, 22, 22) || el(x, y, 56, 42, 18, 12)) { c = 2; f = ball(x, y, 56, 29, 25, 27) + .04; if (el(x, y, 45, 13, 4.5, 6)) f = 1.3; for (const [a, b, r] of [[64, 9, 2.6], [71, 17, 2], [57, 6, 1.6]]) if (el(x, y, a, b, r)) f -= .24; }
+  for (const a of [47, 65]) { if (el(x, y, a, 30, 7, 8)) { c = 6; f = 1.16 - (y - 24) * .012; } if (el(x, y, a + (a < 56 ? 1.2 : -1.2), 31.5, 4, 5)) { c = 7; f = .7; } if (el(x, y, a + (a < 56 ? 0 : -2.4), 29, 1.6)) { c = 6; f = 1.3; } }
+  if (Math.abs(y - 43 + (x - 56) ** 2 / 16) < 1.1 && Math.abs(x - 56) < 7) { c = 7; f = .85; }
+  const lid = el(x, y, 61, 64, 22, 12) && y <= 63; if (lid) { c = 4; f = 1.2 - (y - 52) * .02 - (x % 7 < .8 ? .2 : 0); }
+  if (box(x, y, 39, 63, 83, 86)) { c = 4; f = 1.05 - (y - 63) * .012 - ((y - 63) % 7 < .8 ? .24 : 0); }
+  if (lid && !el(x, y, 61, 64, 19, 9.5) || box(x, y, 39, 61.5, 83, 65.5) || box(x, y, 39, 83.5, 83, 86) || ((lid || box(x, y, 39, 63, 83, 86)) && (Math.abs(x - 46) < 2.2 || Math.abs(x - 76) < 2.2 || x < 41.5 || x > 80.5))) { c = 3; f = 1.12 - (y - 52) * .008 + (Math.sin(x * .5 + y * .4) > .8 ? .18 : 0); }
+  if (el(x, y, 61, 69, 5.5, 6)) { c = 3; f = ball(x, y, 61, 69, 5.5, 6) + .1; if (el(x, y, 61, 68, 1.7) || box(x, y, 60.2, 68, 61.8, 73)) { c = 7; f = .75; } }
+  arm([49, 47, 36, 55, 33, 68, 36, 79, 30, 86, 23, 82], 5.4, 1.6); arm([67, 47, 80, 55, 89, 66, 88, 76, 93, 83, 101, 80], 5.4, 1.6);
+  for (const [a, b] of [[22, 85], [29, 89], [89, 88], [97, 87], [104, 89], [15, 88]]) if (el(x, y, a, b, 3.8, 2.6)) { c = 3; f = ball(x, y, a, b, 3.8, 2.6) + .08; if (el(x, y, a, b, 2.2, 1.3)) f -= .14; }
+  if (flower(x, y, 111, 84, 7, 5)) { c = 2; f = 1.1 - Math.hypot(x - 111, y - 84) * .04; }
+  return [c, f]; } },
+  panda: ((a) => ({ ...a, paint(x, y) { const [c, f] = a.paint(x, y); return [c === 5 ? 4 : c, f]; } }))(({ name: 'Panda', pal: [null, [104, 194, 236], [248, 244, 232], [46, 36, 58], [176, 212, 50], [34, 124, 72], [178, 102, 48], [242, 106, 142]], paint(x, y) {
+  let c = 1, f = .86 + y / 260; if (cloud(x, y, 23, 12, .75) || cloud(x, y, 96, 10, .65)) { c = 2; f = 1.08; }
+  if (Math.hypot(x - 60, y - 33) < 40) { c = 7; f = 1.22 - Math.hypot(x - 60, y - 33) / 200; }
+  if (y > 55 + 6 * Math.sin(x / 8)) { c = 5; f = .82 + .16 * Math.sin(x * .8 + Math.sin(y / 3) * 2); }
+  const stalk = (cx, w, lean) => { const X = x - cx - (y - 45) * lean; if (Math.abs(X) < w) { c = 4; f = 1.16 - (X / w + .5) ** 2 * .28; const k = (y + cx) % 19; if (k < 1.6) f = .68; else if (k < 3) f = 1.3; } };
+  const leaf = (a, b, t, l, col) => { const u = (x - a) * Math.cos(t) + (y - b) * Math.sin(t), v = (y - b) * Math.cos(t) - (x - a) * Math.sin(t); if (u > 0 && u < l && Math.abs(v) < l * .18 * Math.sin(Math.PI * u / l) + .2) { c = col; f = v < 0 ? 1.18 : .9; if (Math.abs(v) < .55) f = .72; } };
+  stalk(9, 4.2, .03); stalk(111, 4.6, -.02); stalk(21, 2.4, -.03);
+  for (const [a, b, t, l] of [[11, 18, -.35, 20], [11, 20, .6, 18], [9, 45, 2.7, 13], [20, 40, .2, 16], [110, 24, 3.5, 22], [110, 26, 2.5, 19], [112, 50, -.5, 12]]) leaf(a, b, t, l, a > 60 || b < 30 ? 5 : 4);
+  if (y > 79 + 2.5 * Math.sin(x / 13)) { c = 6; f = 1.04 - (y - 79) * .015 + .1 * Math.sin(x * .55 + Math.sin(y) * 3); }
+  const X = x - 60, m = Math.abs(X);
+  if (el(x, y, 60, 66, 29, 22)) { c = 2; f = ball(x, y, 60, 64, 34, 28); }
+  if (el(m, y, 22, 58, 12, 17)) { c = 3; f = ball(m, y, 22, 54, 14, 19); }
+  if (el(m, y, 22, 79, 15, 9.5)) { c = 3; f = ball(m, y, 22, 77, 16, 11); } if (el(m, y, 23, 80, 6.5, 5)) { c = 7; f = 1.02; } for (const [a, b] of [[16, 75], [22, 73], [29, 75]]) if (el(m, y, a, b, 2.1)) { c = 7; f = 1.1; }
+  if (el(m, y, 21, 11, 10)) { c = 3; f = ball(m, y, 21, 11, 10); } if (el(m, y, 21, 12, 4.8)) { c = 7; f = .86; }
+  if (el(X, y, 0, 31, 29, 25)) { c = 2; f = ball(X, y, 0, 31, 33, 29) + .05 + .025 * Math.sin(x * 2.3) * Math.sin(y * 2.1); }
+  const u = m - 13, v = y - 30; if (((u * .75 + v * .66) / 7) ** 2 + ((v * .75 - u * .66) / 10) ** 2 < 1) { c = 3; f = 1.05 - v / 60; }
+  if (el(m, y, 11.5, 29, 4)) { c = 2; f = 1.18; } if (el(m, y, 11, 29.5, 2.7)) { c = 3; f = .66; } if (el(X, y, -12.3, 28, 1.2) || el(X, y, 9.7, 28, 1.2)) { c = 2; f = 1.3; }
+  if (el(m, y, 19, 41, 5, 3.2)) { c = 7; f = 1.08; }
+  if (el(X, y, 0, 42, 12, 9)) { c = 2; f = 1.22 - Math.max(0, y - 42) * .02; } if (el(X, y, 0, 37.5, 5, 3.3)) { c = 3; f = X < -1 && y < 37 ? 1.3 : .8; }
+  if (el(X, y, 0, 47.5, 5.5, 3.8)) { c = 3; f = .7; } if (el(X, y, 1, 49, 3, 2)) { c = 7; f = 1; }
+  const A = seg(x, y, 33, 59, 42, 71), B = seg(x, y, 87, 59, 66, 67); if (A < 7 || B < 7) { c = 3; f = A > 5.8 || B > 5.8 ? 1.3 : 1.02 - (y - 59) / 90; }
+  const s = (x - 47) * .83 + (y - 63) * .56, w = (x - 47) * .56 - (y - 63) * .83; if (Math.abs(s) < 4.2 && w > -22 && w < 21) { c = 4; f = 1.22 - (s + 1.3) ** 2 * .018; if ((w + 41) % 10 < 1.4) f = .66; }
+  leaf(58, 49, .1, 21, 4); leaf(58, 50, .55, 15, 5); leaf(54, 48, 3.3, 13, 5); leaf(38, 76, 3.6, 14, 4);
+  for (const [a, b] of [[42, 71], [55, 63]]) if (el(x, y, a, b, 6.8, 5.6)) { c = 3; f = el(x, y, a, b, 5.6, 4.5) ? ball(x, y, a, b - 1, 8, 7) : 1.3; if (y > b && Math.abs((x - a + 30) % 3.6 - 1.8) < .5) f = 1.3; }
+  return [c, f]; } })),
+  moinho: { name: 'Moinho', pal: [null, [104, 190, 242], [250, 248, 240], [218, 36, 52], [255, 208, 48], [54, 150, 62], [134, 78, 54], [240, 112, 190]], paint(x, y) {
+  let c = 1, f = .84 + y / 220; if (Math.hypot(x - 17, y - 15) < 13) f += .12; if (el(x, y, 17, 15, 7.5)) { c = 4; f = ball(x, y, 17, 15, 7.5) + .1; }
+  for (const [a, b, k] of [[14, 34, .9], [103, 17, 1.05], [110, 40, .6]]) if (cloud(x, y, a, b, k)) { c = 2; f = 1.1 - Math.max(0, y - b + 2) * .04; }
+  if (y > 49 + 1.5 * Math.sin(x / 9) && y < 57) { c = 5; f = .8 + .12 * Math.sin(x * 1.3) * Math.sin(y); }
+  if (y >= 55) { const d = y - 49, u = (x - 60) / (d * .62 + 2), k = Math.floor(u + 100), t = u + 100 - k; c = [3, 4, 7][k % 3]; f = .96 + .2 * Math.sin(x * 2.2 + y) * Math.sin(y * 1.9 - x * .4) + d * .003; if (t < .2 || t > .86) { c = 5; f = .82 + .15 * Math.sin(y * 2 + x); } }
+  if (poly(x, y, 44, 68, 51, 30, 69, 30, 76, 68)) { c = 6; const t = (x - 60) / (9 + (y - 30) * .18); f = 1.14 - .24 * (t + 1) - (y % 4 < .7 || (x + (Math.floor(y / 4) % 2) * 3) % 6 < .6 ? .14 : 0); }
+  if (poly(x, y, 48, 31, 52, 21, 60, 16, 68, 21, 72, 31)) { c = 3; f = 1.16 - (x - 48) * .017 - (y % 3.4 < .7 ? .16 : 0); } if (box(x, y, 46.5, 30, 73.5, 33)) { c = 2; f = y < 31.5 ? 1.08 : .8; }
+  if (box(x, y, 54.5, 55, 65.5, 68) || el(x, y, 60, 55, 5.5)) { c = 2; f = .9; } if (box(x, y, 56, 56, 64, 68) || el(x, y, 60, 56, 4)) { c = 3; f = Math.abs(x - 60) < .5 ? .65 : .9; }
+  if (el(x, y, 60, 43, 4.6)) { c = 2; f = 1; } if (el(x, y, 60, 43, 3.2)) { c = 4; f = Math.abs(x - 60) < .6 || Math.abs(y - 43) < .6 ? .7 : 1.15; }
+  const X = x - 60, Y = y - 27; for (const [a, b] of [[.83, -.56], [.56, .83], [-.83, .56], [-.56, -.83]]) { const u = X * a + Y * b, v = Y * a - X * b;
+    if (u > 8 && u < 32.5 && v > 0 && v < 9.5) { c = 2; f = 1.1 - v * .012; if ((u - 8) % 5.8 < .9 || Math.abs(v - 5) < .5 || v > 8.6 || u > 31.5) { c = 6; f = 1.05; } } if (u > 0 && u < 33 && Math.abs(v) < 1.4) { c = 6; f = v < 0 ? .9 : .66; } }
+  if (el(x, y, 60, 27, 4)) { c = 4; f = ball(x, y, 60, 27, 4); } if (el(x, y, 60, 27, 1.3)) { c = 6; f = .7; }
+  for (const [a, b, k, s] of [[8, 70, 1, 3], [21, 79, 1.15, 4], [36, 75, .8, 7], [86, 76, .85, 4], [100, 71, 1, 7], [112, 80, 1.15, 3], [50, 84, .9, 3], [72, 83, .95, 7]]) { const P = (x - a) / k, Q = (y - b) / k;
+    if (Math.abs(P) < 1.1 && Q > 4 && y < 91 || el(P, Q, -3.5, 12, 2.2, 7) || el(P, Q, 3.8, 11, 2.2, 7)) { c = 5; f = P < 0 ? 1.15 : .8; }
+    if (el(P, Q, 0, 0, 5.8, 6) && Q > -1 || poly(P, Q, -5.8, 0, -5.4, -7, -2.6, -3.5, 0, -8, 2.6, -3.5, 5.4, -7, 5.8, 0)) { c = s; f = 1.18 - (P + 5) * .035 - (Math.abs(Math.abs(P) - 2.4) < .5 ? .16 : 0); } }
+  return [c, f]; } },
+  raposa: { name: 'Raposa', pal: [null, [88, 180, 214], [240, 116, 28], [252, 243, 220], [194, 38, 52], [254, 204, 48], [74, 44, 50], [96, 142, 58]], paint(x, y) {
+  const m = Math.abs(x - 55), leaf = (a, b, r, t) => { const u = (x - a) * Math.cos(t) + (y - b) * Math.sin(t), v = (y - b) * Math.cos(t) - (x - a) * Math.sin(t); return Math.abs(u) < r && Math.abs(v) < r * .6 * (1 - (u / r) ** 2) * (1 + .25 * Math.cos(u * 2.4)) ? (v < 0 ? 1.18 : .9) - (Math.abs(v) < .45 ? .22 : 0) : 0; };
+  let c = 1, f = 1.14 - y * .004 + .03 * Math.sin(x / 9 + y / 7);
+  if (y > 52 + 6 * Math.sin(x / 7) + 3 * Math.sin(x / 2.9)) { c = 4; f = .76 + .1 * Math.sin(x * .9) * Math.sin(y * .8); }
+  for (const [a, w, k] of [[7, 4.5, .9], [24, 2.4, 1.15], [92, 2.8, 1.1], [113, 5, .85]]) if (Math.abs(x - a - 1.5 * Math.sin(y / 14)) < w * (.7 + y / 180) || seg(x, y, a, 42, a + (a < 60 ? 12 : -12), 28) < w * .4) { c = 6; f = k + (x < a ? .15 : -.08) + (Math.sin(x * 2.4 + Math.sin(y / 5) * 2) > .7 ? -.14 : 0); }
+  for (const [a, b, r, k] of [[2, 5, 17, 4], [20, 0, 14, 5], [31, 3, 8, 5], [118, 4, 18, 5], [99, -1, 14, 4], [89, 4, 7, 5], [0, 24, 9, 2], [120, 25, 10, 4]]) if (el(x, y, a + 1.6 * Math.sin(y * .9), b + 1.6 * Math.sin(x * .9), r)) { c = k; f = ball(x, y, a, b, r) + (Math.sin(x * 1.5) * Math.sin(y * 1.6) > .4 ? -.13 : .02); }
+  if (y > 73 + 2.5 * Math.sin(x / 13)) { c = 7; f = 1.12 - (y - 73) * .014 + (Math.sin(x * 2.2 + Math.sin(y * 1.5) * 2) > .7 ? -.14 : 0); }
+  if (el(x, y, 83, 70, 21, 14) || el(x, y, 96, 58, 13, 18) || poly(x, y, 85, 46, 103, 28, 108, 52)) { c = 2; f = ball(x, y, 90, 62, 24, 26) + (Math.sin(Math.atan2(y - 40, x - 68) * 34 + Math.hypot(x - 68, y - 40) * .5) > .8 ? -.08 : 0); if (y < 47 + 3 * Math.abs(Math.sin(x * .8))) { c = 3; f = 1.12 - (x - 92) * .012; } }
+  if (poly(x, y, 41, 45, 69, 45, 77, 70, 72, 84, 38, 84, 33, 70)) { c = 2; f = 1.14 - m * .012 - (y - 45) * .002; }
+  for (const s of [-1, 1]) if (el(x, y, 55 + s * 19, 72, 10, 13)) { c = 2; f = ball(x, y, 55 + s * 19, 72, 11, 14); }
+  if (poly(x, y, 55, 44, 68, 49, 63, 56, 65, 60, 59, 65, 55, 75, 51, 65, 45, 60, 47, 56, 42, 49)) { c = 3; f = 1.1 - m * .01 - Math.max(0, y - 58) * .006; }
+  if (box(m, y, 2.5, 62, 9.5, 82) || el(m, y, 6.5, 82, 5.4, 4.4)) { c = 6; f = 1.3 - Math.abs(m - 5) * .06 - (y > 82 && Math.abs(m - 6.5) % 2.6 < .6 ? .3 : 0); if (y < 65) f = 1.05; }
+  if (poly(m, y, 8, 18, 24, 1, 26, 28)) { c = 2; f = m > 22 ? .8 : 1.12; if (poly(m, y, 22, 3.5, 24, 1, 24.6, 8)) { c = 6; f = 1; } if (poly(m, y, 13, 17, 22.5, 7, 23, 22)) { c = 6; f = 1.05; } }
+  if (el(m, y, 0, 30, 24, 18) || poly(m, y, 0, 24, 22, 23, 31, 40, 17, 42, 0, 52)) { c = 2; f = ball(x, y, 55, 30, 32, 27) + .03; if (y > 36 + 5 * Math.sin(Math.min(m, 22) / 22 * 3.14) - (m > 22 ? 4 : 0) && m > 3 + (50 - y) * .12 || y > 41) { c = 3; f = 1.13 - m * .006 - Math.max(0, y - 40) * .012; } }
+  if (el(m, y, 11, 30, 4.8, 5)) { c = 6; f = .72; } if (el(x, y, 42.5, 28, 1.6) || el(x, y, 64.5, 28, 1.6)) { c = 3; f = 1.25; }
+  if (el(x, y, 55, 43, 4.6, 3.4)) { c = 6; f = el(x, y, 53.6, 41.8, 1.3) ? 1.3 : .75; } if (m < .7 && y > 45 && y < 49 || Math.abs(Math.hypot(m - 3.5, y - 47) - 3.6) < .65 && y > 48.5) { c = 6; f = .9; }
+  for (const [a, b, r, t, k] of [[14, 83, 8, .4, 4], [29, 88, 7, -.5, 5], [86, 86, 8, -.3, 5], [104, 80, 7, .7, 4], [116, 88, 7, -.8, 2], [3, 72, 6, -.6, 5], [99, 89, 6, .2, 4], [20, 70, 5, 1, 2], [13, 14, 5.5, .8, 2], [83, 22, 5, -.7, 5], [15, 40, 4.5, -.3, 5], [106, 16, 4, .5, 2]]) { const v = leaf(a, b, r, t); if (v) { c = k; f = v; } }
+  return [c, f]; } },
+  abacaxi: { name: 'Abacaxi', pal: [null, [70, 190, 232], [255, 208, 40], [240, 122, 24], [40, 146, 62], [226, 42, 68], [120, 56, 160], [252, 246, 228]], paint(x, y) {
+  let c = 1, f = 1.14 - Math.hypot(x - 60, y - 40) / 230; if (Math.sin(Math.atan2(y - 52, x - 60) * 18) > .35) f += .09;
+  if (cloud(x, y, 17, 16, .95) || cloud(x, y, 102, 14, .85)) { c = 7; f = 1.1 - Math.max(0, y - 13) * .025; }
+  if (y > 72) { const k = (Math.floor((x - 60) / (1 + (y - 72) / 40) / 10 + 20) + Math.floor((y - 72) / 6)) % 2; c = k ? 5 : 7; f = 1.08 - (y - 72) * .01; if (y < 74) f = .78; }
+  if (el(x, y, 60, 83, 31, 5)) f *= .76;
+  for (const [a, b, d, e, w] of [[52, 33, 30, 19, 5.5], [68, 33, 90, 19, 5.5], [54, 32, 39, 6, 6], [66, 32, 81, 6, 6], [56, 33, 40, 28, 4.5], [64, 33, 80, 28, 4.5], [60, 33, 60, 1, 7]]) {
+    const u = d - a, v = e - b, t = Math.max(0, Math.min(1, ((x - a) * u + (y - b) * v) / (u * u + v * v))), q = ((x - a) * v - (y - b) * u) / Math.hypot(u, v);
+    if (seg(x, y, a, b, d, e) < w * (1 - t * .93)) { c = 4; f = (q < 0 ? 1.22 : .86) + t * .08; if (Math.abs(q) < .6) f = .68; } }
+  if (el(x, y, 60, 57, 24.5, 27.5)) { c = 2; f = ball(x, y, 60, 57, 27, 31) + .04; const p = (x - 60 + (y - 57) * .8 + 200) % 11, r = (x - 60 - (y - 57) * .8 + 200) % 11;
+    if (p < 1.7 || r < 1.7) { c = 3; f = ball(x, y, 60, 57, 27, 31); } else if (Math.hypot(p - 6.3, r - 6.3) < 1.3) { c = 3; f = 1.18; }
+    if (el(x, y, 60, 60, 18, 14)) { c = 2; f = ball(x, y, 60, 57, 27, 31) + .08; } }
+  for (const a of [51, 69]) { if (el(x, y, a, 54, 4.6, 6)) { c = 6; f = .62; } if (el(x, y, a - 1.5, 51.5, 1.8, 2.2) || el(x, y, a + 1.7, 57, .9)) { c = 7; f = 1.2; } if (el(x, y, a + (a < 60 ? -5 : 5), 63.5, 4.2, 2.8)) { c = 5; f = 1.22; } }
+  if (el(x, y, 60, 62, 9, 10) && y > 63) { c = 6; f = .62; if (el(x, y, 60, 72, 6, 4.5)) { c = 5; f = 1.15; } if (y < 65) { c = 7; f = 1.15; } }
+  if (poly(x, y, 1, 45, 41, 45, 37, 56, 29, 64, 21, 66, 13, 64, 5, 56)) { const q = Math.hypot(x - 21, (y - 45) * .96); c = 5; f = 1.18 - q / 60; if (q > 16) { c = 7; f = 1.02; } if (q > 18) { c = 4; f = x < 21 ? 1.05 : .82; } if (y < 47) f = 1.28;
+    for (const [a, b] of [[11, 50], [19, 53], [28, 50], [15, 57], [26, 57]]) if (el(x, y, a, b, 1.1, 1.8)) { c = 6; f = .62; } }
+  for (const [a, b] of [[10, 71], [19, 71], [28, 71], [14.5, 78], [23.5, 78], [19, 85]]) if (el(x, y, a, b, 5.3)) { c = 6; f = ball(x, y, a, b, 5.3) + .03; if (el(x, y, a - 1.8, b - 2, 1.2)) f = 1.3; }
+  if (el(x, y, 24, 65.5, 6, 2.6)) { c = 4; f = 1.05; }
+  if (el(x, y, 100, 52, 16.5)) { c = 3; f = ball(x, y, 100, 52, 17.5) + .04; if (Math.sin(x * 2.3) * Math.sin(y * 2.1) > .7) f -= .1; if (el(x, y, 100, 37.5, 3, 1.6)) { c = 4; f = .7; } }
+  if (el(x, y, 108, 35, 8, 3.6)) { c = 4; f = y < 35 ? 1.18 : .9; }
+  if (el(x, y, 99, 62, 19, 19) && !el(x, y, 99, 52, 22, 20)) { c = 2; f = 1.22 - (y - 70) * .025; if (!el(x, y, 99, 57, 20, 20.5) && y > 74) f *= .8; }
+  if (el(x, y, 117.5, 64, 1.8)) { c = 6; f = .65; }
+  if (el(x, y, 100, 80, 9.5, 7) || poly(x, y, 90.8, 81, 109.2, 81, 100, 90)) { c = 5; f = ball(x, y, 100, 82, 12, 11) + .03; if ((x + Math.floor(y / 4) * 2.5) % 5 < 1.1 && y % 4 < 1.2) { c = 2; f = 1.2; } }
+  for (const [a, b] of [[93, 73], [100, 71], [107, 73]]) if (poly(x, y, 100, 76, a - 2.5, b + 1, a, b - 2)) { c = 4; f = 1.05; }
+  return [c, f]; } },
+  dragao: { name: 'Dragão', pal: [null, [120,200,248], [72,186,72], [126,112,142], [255,208,56], [228,60,52], [58,42,76], [250,244,232]], paint(x, y) {
+    let c = 1, f = .84 + y / 220; for (const [a, b, r] of [[12, 14, 6], [21, 11, 8], [30, 15, 5], [58, 8, 5], [65, 10, 4]]) if (el(x, y, a, b, r)) { c = 7; f = ball(x, y, a, b, r) * .3 + .84; }
+    if (poly(x, y, 60, 78, 66, 38, 78, 18, 90, 12, 101, 3, 121, 8, 121, 78)) { c = 3; const s = Math.sin(x * .21 + Math.sin(y * .17) * 2) + Math.sin(y * .33 - x * .09); f = 1 + s * .11 - (y - 20) * .003; if (Math.abs(s) < .09) f = .7; }
+    const hole = el(x, y, 100, 57, 19, 28) && y < 76; if (el(x, y, 100, 57, 23, 32) && y < 76 && !hole) { c = 3; f = Math.sin(Math.atan2(y - 57, x - 100) * 11) > .85 ? .7 : 1.24; }
+    if (hole) { c = 6; f = .66 + Math.max(0, y - 50) * .008; for (const [a, b] of [[90, 52], [111, 45]]) if (el(x, y, a, b, 2.4, 1.6)) { c = 4; f = 1.2; } }
+    for (const [a, h] of [[86, 12], [94, 7], [103, 14], [112, 8]]) if (poly(x, y, a - 4, 28, a + 4, 28, a, 30 + h)) { c = 3; f = 1.1 - (x - a) * .06; }
+    const G = 72 + 2.5 * Math.sin(x / 11); if (y > G) { c = 2; f = .92 - (y - G) * .008 + (Math.sin(x * 1.3 + y * 2.1) > .65 ? -.15 : .02); if (y > 82 + 2 * Math.sin(x / 7 + 1)) { c = 3; f = .84 + Math.sin(x * .5) * Math.sin(y * .9) * .14; } }
+    if (poly(x, y, 46, 52, 34, 20, 4, 10, 10, 26, 8, 40, 18, 36, 21, 50, 30, 45, 36, 56)) { c = 4; f = 1.14 - (y - 10) * .007; if (seg(x, y, 4, 10, 34, 20) < 1.8 || seg(x, y, 34, 20, 46, 52) < 2.2 || seg(x, y, 34, 20, 8, 40) < 1 || seg(x, y, 34, 20, 21, 50) < 1) { c = 5; f = .95; } }
+    for (const [a, b] of [[54, 34], [48, 42], [38, 47], [28, 53], [21, 62]]) if (poly(x, y, a - 6, b + 4, a - 2, b - 6, a + 5, b + 1)) { c = 4; f = 1.05; }
+    const tail = seg(x, y, 34, 66, 18, 72) < 7 || seg(x, y, 18, 72, 8, 68) < 4.5 || seg(x, y, 8, 68, 7, 59) < 2.8;
+    if (poly(x, y, 0, 61, 7, 49, 14, 61, 7, 58)) { c = 5; f = 1.05; }
+    const body = el(x, y, 43, 63, 21, 16), neck = seg(x, y, 52, 58, 59, 32) < 8.5, head = el(x, y, 62, 27, 13, 11) || el(x, y, 74, 31, 10, 7);
+    for (const [a, b, d, e] of [[55, 18, 45, 7], [63, 17, 58, 4]]) if (poly(x, y, a - 4, b + 2, d, e, a + 4, b)) { c = 4; f = 1.1 - (x - d) * .015; }
+    if (tail || body || neck || head) { c = 5; f = head ? ball(x, y, 65, 27, 19, 15) + .06 : body ? ball(x, y, 43, 63, 26, 21) + .06 : .98;
+      if (el(x, y, 51, 66, 11, 13) || (neck && !head && !body && x > 61 - (y - 34) * .28)) { c = 4; f = (y % 5 < 1.3 ? .82 : 1.04); }
+      else if (!head && Math.sin(x * 1.25) * Math.sin(y * 1.25) > .6) f -= .16; }
+    for (const [a, b] of [[32, 74], [55, 76]]) { if (el(x, y, a, b, 9, 6.5)) { c = 5; f = ball(x, y, a, b, 9, 6.5); } for (const k of [-4, 0, 4]) if (el(x, y, a + k + 2, b + 4, 1.5, 1.8)) { c = 7; f = 1.1; } }
+    if (seg(x, y, 55, 55, 65, 62) < 3.2) { c = 5; f = 1.12; }
+    if (el(x, y, 62, 24, 5, 5.5)) { c = 7; f = 1.2; } if (el(x, y, 63.5, 25, 3, 3.6)) { c = 6; f = .62; } if (el(x, y, 62.5, 23, 1.2)) { c = 7; f = 1.3; }
+    if (el(x, y, 80, 29, 1.3)) { c = 6; f = .7; } if (Math.abs(y - 36 + (x - 72) * (x - 72) * .05) < .9 && x > 63 && x < 81) { c = 6; f = .7; }
+    if (poly(x, y, 74, 35, 78, 34, 76, 39)) { c = 7; f = 1.15; } if (el(x, y, 68, 31, 2.8, 1.8)) { c = 4; f = 1.15; }
+    for (const [a, b, k] of [[72, 80, 7], [89, 81, 5], [113, 79, 1], [10, 85, 4]]) { for (const [u, v] of [[0, -3], [3, 0], [-3, 0], [0, 3]]) if (el(x, y, a + u, b + v, 2.3)) { c = k; f = 1.12; } if (el(x, y, a, b, 1.7)) { c = k == 4 ? 5 : 4; f = 1.2; } }
+    return [c, f]; } },
+  vulcao: { name: 'Vulcão', pal: [null, [128, 204, 244], [24, 96, 184], [116, 70, 66], [240, 72, 28], [252, 206, 76], [44, 158, 64], [250, 244, 236]], paint(x, y) {
+  let c = 1, f = .86 + y / 250; if (Math.hypot(x - 61, y - 17) < 26) f += .07;
+  for (const [a, b, r] of [[61, 17, 6], [68, 12, 8], [79, 9, 9.5], [91, 8, 8.5], [101, 11, 7], [56, 11, 5]]) if (el(x, y, a, b, r)) { c = 7; f = ball(x, y, a, b, r) - .02; }
+  if (cloud(x, y, 17, 17, 1)) { c = 7; f = 1.1 - Math.max(0, y - 15) * .03; }
+  const H = 62; if (y > H) { c = 2; f = 1.16 - (y - H) * .012 + .14 * Math.sin(y * 1.3 + Math.sin(x / 5) * 2); if (Math.sin(x / 4 + y * 1.9) * Math.sin(x / 9 - y * .7) > .68) { c = 7; f = 1.05; } }
+  const t = (y - 27) / 45, L = 52 - 36 * t * t - 4 * t, R = 70 + 36 * t * t + 4 * t;
+  if (y > 27 && y < 73 && x > L + Math.sin(y * .9) && x < R + Math.sin(y * 1.2)) { c = 3; const u = (x - 61) / (R - L); f = 1.08 - u * .75 - t * .08 + (Math.sin(Math.atan2(y - 12, x - 61) * 30) > .45 ? -.17 : .05); }
+  for (const [x0, k, len, w] of [[56, -.42, 62, 3.8], [63, .1, 50, 3.4], [68, .5, 68, 3.5]]) { const q = x - x0 - k * (y - 28) - 2.4 * Math.sin(y / 4.5 + x0), W = w * (1 - (y - 28) / 90); if (y > 27 && y < len && Math.abs(q) < W) { c = 4; f = 1.08; if (Math.abs(q + .4) < W * .3) { c = 5; f = 1.14; } } }
+  if (el(x, y, 61, 28, 11, 4)) { c = 4; f = 1.15; if (el(x, y, 61, 28.4, 6.5, 1.8)) { c = 5; f = 1.25; } }
+  for (const [a, b, r] of [[57, 23, 3.4], [64, 19, 4.4]]) if (el(x, y, a, b, r, r * 1.5)) { c = 4; f = ball(x, y, a, b, r, r * 1.5) + .08; if (el(x, y, a, b + 2, r * .5)) { c = 5; f = 1.2; } }
+  for (const [a, b, r] of [[47, 14, 1.6], [76, 22, 1.8], [72, 28, 1.1], [44, 24, 1.2]]) if (el(x, y, a, b, r)) { c = 4; f = 1.15; }
+  const g = 70 - 3 * Math.sin(x / 6.5) * Math.sin(x / 17); if (el(x, y, 60, 79, 57, 11) && y > g - 2) { c = 5; f = 1.14 - (y - 68) * .017 + (Math.sin(x * 2.3) * Math.sin(y * 2.9) > .7 ? -.15 : 0); }
+  if (el(x, y, 60, 79, 58.5, 12.2) && !el(x, y, 60, 78, 57, 10.5) && y > 79) { c = 7; f = 1.08; }
+  for (const [a, b, r] of [[31, 72, 7], [40, 74, 5], [83, 73, 6], [94, 74, 6.5], [23, 74, 5]]) if (el(x, y, a, b, r, r * .65)) { c = 6; f = ball(x, y, a, b, r, r * .65) - (Math.sin(x * 2) * Math.sin(y * 2.4) > .5 ? .15 : 0); }
+  for (const [bx, tx, ty, k] of [[22, 13, 42, 1], [33, 39, 55, .68], [99, 107, 44, 1]]) { const s = (78 - y) / (78 - ty), cx = bx + (tx - bx) * s * s;
+    if (y > ty && y < 78 && Math.abs(x - cx) < (2.8 - s * 1.2) * k) { c = 3; f = (y % 3.6 < 1.2 ? .72 : 1.18) - (x > cx ? .2 : 0); }
+    for (const [dx, dy] of [[-18, 6], [-14, -7], [-2, -12], [13, -8], [18, 5], [5, 11]]) { const vx = dx * k, vy = dy * k, p = Math.max(0, Math.min(1, ((x - tx) * vx + (y - ty) * vy) / (vx * vx + vy * vy))), qx = x - tx - p * vx, qy = y - ty - p * vy + 5 * k * p * (1 - p) * 2;
+      if (Math.hypot(qx, qy) < 3.8 * k * (1 - p * .8) * (Math.sin(p * 30) > .6 ? .65 : 1.05)) { c = 6; f = qy < -.3 ? 1.24 : .9 - p * .1; if (Math.abs(qy) < .5) f = .72; } }
+    for (const d of [-2.2, 2.2]) if (el(x, y, tx + d * k, ty + 2.6 * k, 2.3 * k)) { c = 3; f = d < 0 ? 1.2 : .9; } }
+  for (const [a, b, r] of [[51, 76, 4], [69, 82, 3]]) if (el(x, y, a, b, r, r * .65)) { c = 3; f = ball(x, y, a, b, r, r * .65); }
+  return [c, f]; } },
+  sereia: { name: 'Sereia', pal: [null, [110, 200, 245], [30, 90, 190], [30, 180, 120], [232, 70, 50], [250, 195, 150], [130, 80, 150], [255, 218, 50]], paint(x, y) {
+  let c = 1, f = 1.22 - y * .007;
+  const sd = Math.hypot(x - 101, y - 15); if (sd < 11) { c = 7; f = 1.2 - sd * .016; } else if (sd < 18 && Math.cos(Math.atan2(y - 15, x - 101) * 10) > .55) { c = 7; f = 1.05; }
+  for (const [a, b] of [[18, 13], [80, 34]]) if (el(x, y, a, b, 11, 4) || el(x, y, a + 2, b - 3, 6, 4)) { c = 1; f = 1.3 - (y - b + 6) * .018; }
+  if (y > 45 + Math.sin(x * .2)) { c = 2; f = 1.18 - (y - 45) * .009; const w = Math.sin(y * .9 + Math.sin(x * .17) * 2.2); if (w > .75) f += .14; if (w > .9 && Math.sin(x * .31 + y) > .4) { c = 1; f = 1.15; } if (Math.abs(x - 101) < 9 - (y - 46) * .2 && Math.sin(y * 1.9) > .5) { c = 7; f = 1; } }
+  const ink = (d, k, l) => { if (d < 0) { c = k; f = l; } else if (d < .9) { c = k; f = .66; } };
+  const rk = poly(x, y, 3, 90, 9, 76, 23, 68, 34, 57, 62, 55, 76, 66, 93, 73, 104, 90);
+  if (rk) { c = 6; f = 1.12 - (y - 55) * .011 - (x - 50) * .002 + (Math.sin(x * .33 + y * .21) * Math.sin(y * .41 - x * .13) > .35 ? .13 : 0); if (y < 60 + Math.sin(x * .5) * 1.5) f += .14; if (Math.abs(y - 72 - Math.sin(x * .25) * 4 - x * .08) < .8) f = .68; }
+  if (y > 85 + Math.sin(x * .35) * 2.5) { c = 2; f = .95 + Math.sin(x * .5 + y) * .1; } if (Math.abs(y - 85 - Math.sin(x * .35) * 2.5) < 1.3) { c = 1; f = 1.28; }
+  const hair = (a, b, rx, ry) => { if (el(x, y, a, b, rx, ry)) { c = 4; f = ball(x, y, a, b, rx, ry) + .08 + (Math.sin((x + Math.sin(y * .25) * 5) * 1.1) > .6 ? .13 : 0); } };
+  hair(45, 23, 16, 15); hair(36, 34, 11, 13); hair(32, 45, 10, 11); hair(24, 52, 10, 7); hair(17, 49, 5, 5);
+  const tail = Math.min(...[[53, 53, 68, 58, 10], [68, 58, 83, 63, 8], [83, 63, 95, 57, 6], [95, 57, 100, 46, 4]].map(([px, py, qx, qy, r]) => seg(x, y, px, py, qx, qy) - r));
+  if (tail < 0) { c = 3; f = 1.14 + Math.max(tail, -5) * .035 - (y - 55) * .008; const u = x + (Math.floor(y / 4) % 2) * 3; if (Math.abs(Math.hypot(((u % 6) + 6) % 6 - 3, ((y % 4) + 4) % 4) - 3) < .6) f += .18; } else if (tail < .9) { c = 3; f = .64; }
+  for (const [p, q] of [[[99, 48, 88, 40, 84, 26, 94, 30, 101, 40], [91, 33]], [[99, 48, 101, 36, 108, 27, 118, 27, 114, 40, 107, 47], [111, 33]]]) if (poly(x, y, ...p)) { c = 3; f = 1.2 - (y - 26) * .012; if (seg(x, y, 100, 47, q[0], q[1]) < .7 || seg(x, y, 100, 47, q[0] + 4, q[1] + 5) < .6) f = .7; }
+  ink(Math.min(seg(x, y, 52, 27, 52, 33) - 3.2), 5, .92);
+  ink(Math.min(seg(x, y, 52, 37, 54, 49) - 8, seg(x, y, 46, 35, 59, 35) - 4), 7, 1.14 - (x - 46) * .014 - (y - 35) * .006);
+  if (Math.abs(y - 47) < 1.6 && c === 7 && Math.abs(x - 53) < 10) { c = 4; f = 1.1; }
+  for (const [s, ex, ey, hx, hy] of [[44, 38, 45, 39, 55], [61, 70, 43, 78, 36]]) { ink(Math.min(seg(x, y, s, 36, ex, ey), seg(x, y, ex, ey, hx, hy)) - 2.8, 5, s < 50 ? 1.05 : .98); ink(Math.hypot(x - hx, y - hy) - 3.4, 5, 1.06); ink(seg(x, y, s, 35, s + (ex - s) * .45, 35 + (ey - 35) * .45) - 3.8, 7, 1.08); }
+  ink(Math.hypot((x - 53) / 10.5, (y - 20) / 11) * 10.5 - 10.5, 5, ball(x, y, 53, 20, 14, 14) + .14);
+  for (const a of [49, 58]) { if (el(x, y, a, 21, 2, 2.6)) { c = 6; f = .62; } if (el(x, y, a - .6, 20, .9)) { c = 1; f = 1.3; } }
+  for (const a of [46, 61]) if (el(x, y, a, 25, 2.4, 1.6)) { c = 4; f = 1.25; }
+  if (Math.abs(x - 53.5) < 3.6 && Math.abs(y - 27.6 + (x - 53.5) ** 2 * .13) < .8) { c = 4; f = .8; }
+  if (el(x, y, 53, 20, 13, 14) && y < 15 - (x - 53) * .12 + Math.abs(Math.sin(x * .4)) * 2 || el(x, y, 42.5, 22, 4, 10)) { c = 4; f = 1.16 - (y - 8) * .015 + (Math.sin(x * .9 - y * .5) > .6 ? .13 : 0); }
+  const star = (a, b, r) => { const dx = x - a, dy = y - b, d = Math.hypot(dx, dy); if (d < r * (.55 + .45 * Math.max(0, Math.cos(5 * Math.atan2(dx, -dy))) ** 2)) { c = 7; f = 1.22 - d / r * .25; } };
+  star(43, 10, 5.5); star(25, 79, 7); star(74, 79, 4.5);
+  return [c, f]; } },
+  cavalo: { name: 'Cavalo', pal: [null, [110, 192, 244], [70, 168, 62], [178, 92, 36], [58, 30, 34], [252, 248, 236], [255, 204, 40], [222, 46, 70]], paint(x, y) {
+  let c = 1, f = .86 + y / 250;
+  if (el(x, y, 17, 16, 11)) { c = 6; f = ball(x, y, 17, 16, 11) + .08; }
+  if (cloud(x, y, 47, 13, .9) || cloud(x, y, 111, 45, .8)) { c = 5; f = 1.08 - (y % 14) * .006; }
+  if (y > 61 + 5 * Math.sin(x / 17 + 1)) { c = 2; f = .78 + .06 * Math.sin(x / 7 + y / 3); }
+  if (y > 70 + 3 * Math.sin(x / 23 + 4)) { c = 2; f = 1.12 - (y - 70) * .012 + .14 * Math.sin(x * 1.9 + Math.sin(y * .8) * 2); }
+  if (el(x, y, 60, 81, 34, 3.5)) f *= .68;
+  for (const [a, b, k] of [[7, 77, 9], [22, 87, 5], [104, 78, 8.5], [117, 87, 7], [87, 87, 5], [43, 86, 7.5], [66, 89, 7]]) { if (flower(x, y, a, b, k, 5)) { c = k > 6 ? 7 : 6; f = 1.12 - Math.hypot(x - a, y - b) * .03; } if (el(x, y, a, b, k * .32)) { c = k > 6 ? 6 : 7; f = 1.1; } }
+  // membro: dois trechos que afinam, com casco
+  const limb = (p, far) => { const [ax, ay, bx, by, cx, cy] = p; const t = (a, b, d, e, r, s) => { const u = d - a, v = e - b, k = Math.max(0, Math.min(1, ((x - a) * u + (y - b) * v) / (u * u + v * v))); return Math.hypot(x - a - k * u, y - b - k * v) < r + (s - r) * k; };
+    if (t(ax, ay, bx, by, 6.5, 3) || t(bx, by, cx, cy, 3, 2.3)) { c = 3; f = far ? .68 : 1.02; if (Math.hypot(x - cx, y - cy) < 7.5) { c = 5; f = far ? .78 : 1.1; } } if (el(x, y, cx, cy + .8, 3.6, 3)) { c = 4; f = far ? .75 : 1; } };
+  limb([46, 48, 32, 61, 31, 76], true); limb([75, 49, 86, 61, 78, 70], true);
+  // cauda
+  for (const [w, o] of [[5.5, 0], [3.5, 7], [3, -6]]) { const u = (40 - x) / 34; if (u >= 0 && u <= 1 && x > 7 + Math.abs(y - 56) * .5 && Math.abs(y - (40 - 9 * Math.sin(u * 3.4) + u * (8 + o))) < w * Math.sin(Math.min(1, u + .25) * 2.6) + .8) { c = 4; f = .95 + .3 * Math.sin(y * 1.1 + x * .25); } }
+  const neck = poly(x, y, 66, 39, 80, 20, 89, 13, 97, 22, 88, 36, 85, 52, 72, 54);
+  if (el(x, y, 46, 47, 15, 14) || el(x, y, 61, 49, 20, 11.5) || el(x, y, 75, 46, 13, 13.5) || neck) { c = 3; f = ball(x, y, 62, 44, 34, 22) + .04; if (neck) f += Math.max(0, Math.min(.1, (42 - y) * .012)); if (Math.abs(Math.hypot(x - 45, y - 50) - 12) < .8 && x > 48) f *= .82; }
+  limb([44, 51, 29, 58, 16, 68], false); limb([78, 51, 94, 56, 100, 70], false);
+  // cabeca
+  if (poly(x, y, 86, 17, 88, 3, 93, 14) || poly(x, y, 92, 15, 98, 4, 98, 18)) { c = 3; f = x < 94 ? .8 : 1.1; }
+  if (el(x, y, 93, 21, 8.5) || poly(x, y, 92, 13, 100, 17, 112, 30, 105, 37, 90, 28) || el(x, y, 108, 33, 5.5)) { c = 3; f = ball(x, y, 100, 22, 18, 16) + .03; }
+  if (poly(x, y, 95, 13, 99, 15, 111, 30, 108, 31)) { c = 5; f = 1.12; }
+  if (el(x, y, 108, 34, 5, 4.2)) { c = 5; f = .88; } if (el(x, y, 109.5, 33.5, 1.5)) { c = 4; f = .8; }
+  if (el(x, y, 95.5, 21, 2.6, 2.9)) { c = 4; f = .8; } if (el(x, y, 96.2, 20, 1)) { c = 5; f = 1.3; }
+  // crina e topete
+  for (const [a, b, d, e, w] of [[89, 12, 72, 9, 3.6], [85, 17, 63, 20, 4], [80, 23, 57, 27, 4.2], [75, 30, 55, 37, 4], [70, 36, 58, 43, 3], [91, 11, 101, 11, 2.6]]) { const u = d - a, v = e - b, k = Math.max(0, Math.min(1, ((x - a) * u + (y - b) * v) / (u * u + v * v))); if (Math.hypot(x - a - k * u, y - b - k * v - 2 * Math.sin(k * 5)) < w * (1 - .8 * k)) { c = 4; f = .9 + .35 * Math.sin(y * 1.3 - x * .4); } }
+  return [c, f]; } },
+  piramide: { name: 'Pirâmides', pal: [null, [92,48,146], [226,58,122], [247,134,36], [255,220,84], [108,44,38], [22,160,146]], paint(x, y) {
+  const w = y + 2.2 * Math.sin(x / 13 + y / 9); let c = w < 17 ? 1 : w < 33 ? 2 : w < 47 ? 3 : 4, f = c === 1 ? .82 + y / 60 : c === 2 ? .9 + (y - 17) / 70 : c === 3 ? .95 + (y - 33) / 75 : 1.1;
+  const sx = 29, sy = 42, d = Math.hypot(x - sx, y - sy); if (d < 19) f += .08; if (d < 12) { c = 4; f = 1.3 - d * .012; }
+  for (const [a, b, rx] of [[20, 25, 18], [42, 29, 12], [106, 15, 17], [62, 8, 11]]) if (el(x, y, a, b, rx, 1.7) || el(x, y, a + 5, b - 2, rx * .5, 1.6)) { c = b < 18 ? 2 : 1; f = y > b ? 1.25 : 1.02; }
+  for (const [a, b] of [[12, 9], [39, 6], [88, 7], [52, 19], [5, 22]]) if (Math.abs(x - a) + Math.abs(y - b) < 1.7) { c = 4; f = 1.3; }
+  const pyr = (ax, ay, h, hw, ridge) => { const t = (y - ay) / h; if (t < 0 || y > 64 || Math.abs(x - ax) > hw * t) return; const lit = x < ax + ridge * t; const row = (y - ay) % 4.2 < 1, brick = Math.abs(((x + Math.floor((y - ay) / 4.2) * 3.5) % 8) - 4) < .45;
+    c = lit ? 4 : 5; f = lit ? 1.04 - t * .14 : 1.22 - t * .34; if (row || brick) f -= lit ? .2 : .14; if (t < .14) { c = lit ? 4 : 3; f = lit ? 1.28 : .86; } };
+  pyr(50, 33, 31, 27, 7); pyr(111, 31, 33, 27, 4); pyr(81, 11, 53, 41, 11);
+  const g1 = 61 + 2.5 * Math.sin(x / 17 + 1) - Math.max(0, x - 92) * .5; if (y > g1) { c = 3; f = 1.06 - (y - g1) * .018 + (Math.sin(y * 1.7 + Math.sin(x / 7) * 3) > .75 ? -.1 : 0); }
+  const g2 = 71 + 4 * Math.sin(x / 21 - 1.2); if (y > g2) { c = 4; f = 1.08 - (y - g2) * .016 + (Math.sin(y * 1.3 - x / 5 + Math.sin(x / 9) * 2) > .8 ? -.13 : 0); if (y < g2 + 1.4) f = 1.28; }
+  if (el(x, y, 8, 84, 33, 9)) { c = 6; f = 1.12 - (y - 76) * .025 + (Math.sin(y * 2.2 + x / 6) > .6 ? .18 : 0); }
+  if (seg(x, y, 9, 76, 15, 46) < 2.2 - (76 - y) * .015) { c = 5; f = (y % 4 < 1.4) ? .72 : 1.05; }
+  for (const [ex, ey, mx, my] of [[-3, 51, 4, 41], [1, 37, 7, 35], [17, 31, 16, 36], [32, 39, 25, 36], [34, 54, 28, 42]]) { if (seg(x, y, 15, 46, mx, my) < 3.2 || seg(x, y, mx, my, ex, ey) < 2.3) { c = 6; f = y < my + (x - mx) * (ey - my) / (ex - mx) ? 1.14 : .76; } }
+  if (el(x, y, 14, 48, 2.2) || el(x, y, 18, 49, 2)) { c = 5; f = 1; }
+  for (const [a, b, k] of [[46, 82, .78], [70, 81, .92], [97, 80, 1.08]]) { const X = (x - a) / k, Y = (y - b) / k;
+    if (el(X, Y, 0, 7.5, 13, 1.6)) { c = 3; f = .74; }
+    const legs = seg(X, Y, -7, -5, -9, 7) < 1.3 || seg(X, Y, -4, -5, -3, 7) < 1.2 || seg(X, Y, 5, -5, 4, 7) < 1.2 || seg(X, Y, 8, -5, 10, 7) < 1.3;
+    if (legs || el(X, Y, 0, -7, 11, 5.2) || el(X, Y, -1, -11.5, 5.5, 5.5) || seg(X, Y, 8, -7, 14, -11) < 2.6 || seg(X, Y, 14, -11, 15, -19) < 1.9 || el(X, Y, 17.5, -20, 4, 2.4) || seg(X, Y, 15, -22, 14.5, -24) < .8 || seg(X, Y, -11, -8, -13, -1) < .8) { c = 5; f = Y < -10 ? 1.2 : .92; }
+    if (poly(X, Y, -6, -15, 4, -15, 6, -6, -7, -6)) { c = b === 81 ? 2 : 6; f = 1.12; if (Y > -8 || Math.abs(Y + 12) < .7) { c = 4; f = 1.15; } } }
+  return [c, f]; } },
+  robo: ((a) => ({ ...a, paint(x, y) { const [c, f] = a.paint(x, y); return [c === 4 ? 5 : c, f]; } }))({ name: 'Robô', pal: [null, [52, 44, 110], [222, 232, 240], [30, 160, 214], [86, 204, 84], [255, 196, 40], [228, 60, 74], [190, 100, 220]], paint(x, y) {
+  let c = 1, f = 1.02 - y / 300; if (x % 12 < .9 || y % 12 < .9) f += .16;
+  if (box(x, y, 3, 11, 33, 14)) { c = 5; f = y < 12.5 ? .9 : .68; } if (box(x, y, 87, 39, 118, 42)) { c = 5; f = y < 40.5 ? .9 : .68; }
+  const jar = (a, b, w, k) => { if (box(x, y, a - 1.6, b - 15, a + 1.6, b - 7)) { c = 2; f = 1.05; } if (el(x, y, a, b - 5, w, 5.5)) { c = y > b - 7 ? k : 2; f = ball(x, y, a, b - 5, w, 6) + .08; if (el(x, y, a - 2, b - 6, 1, 2)) { c = 2; f = 1.25; } } };
+  for (const [a, k] of [[9, 4], [19, 6], [28, 7]]) { if (box(x, y, a - 1.4, 1, a + 1.4, 6)) { c = 2; f = 1; } if (el(x, y, a, 7.5, 4.2, 3.8)) { c = k; f = ball(x, y, a, 7.5, 4.2, 4) + .1; } }
+  jar(95, 39, 6, 4); jar(109, 39, 6, 6);
+  if (el(x, y, 103, 14, 11)) { c = 2; f = 1.1; if (el(x, y, 103, 14, 8.5)) { c = 3; f = ball(x, y, 103, 14, 9); if (Math.abs((x - 103) * .5 + (y - 14)) < 1.2 || el(x, y, 100, 11, 2)) { c = 2; f = 1.2; } } }
+  if (y > 70) { c = 7; f = 1.08 - (y - 70) / 70; if (y < 73) f = 1.25; else if (y > 80 && (Math.floor((x + (y - 80) * (x - 60) / 30) / 12) + Math.floor((y - 80) / 5)) % 2) { c = 3; f = .92; } }
+  const arm = (a, b, d, e, g, h) => { const q = Math.min(seg(x, y, a, b, d, e), seg(x, y, d, e, g, h)); if (q < 3.4) { c = 2; f = (q < 1.5 ? 1.08 : .82) - (Math.floor((x + y) / 3) % 2) * .12; } };
+  arm(46, 47, 31, 48, 26, 34); arm(74, 47, 86, 55, 91, 61);
+  if (el(x, y, 26, 31, 6) && !(Math.abs(x - 26) < 2.2 && y < 30)) { c = 5; f = ball(x, y, 26, 31, 6.5); }
+  for (const a of [50, 70]) { if (box(x, y, a - 4, 67, a + 4, 80)) { c = 2; f = x < a ? 1 : .76; if (y % 4 < 1) f -= .2; } if (el(x, y, a, 82, 10, 6) && y < 84) { c = 6; f = ball(x, y, a, 82, 10, 7); } }
+  if (box(x, y, 43, 40, 77, 68)) { c = 5; f = 1.14 - (x - 43) / 110 - (y > 64 ? .2 : 0) + (y < 43 ? .1 : 0); if (box(x, y, 48, 45, 72, 63)) { c = 1; f = .75; if (el(x, y, 55, 52, 4.5)) { c = 6; f = ball(x, y, 55, 52, 4.5) + .1; } if (box(x, y, 62, 48, 69, 50) || box(x, y, 62, 53, 67, 55)) { c = 4; f = 1.15; } for (const [a, k] of [[53, 4], [60, 3], [67, 7]]) if (el(x, y, a, 59.5, 2.3)) { c = k; f = 1.18; } } }
+  if (box(x, y, 54, 37, 66, 40)) { c = 2; f = .72; }
+  if (seg(x, y, 60, 14, 60, 8) < 1.3) { c = 2; f = 1; } if (el(x, y, 60, 6, 4.6)) { c = 6; f = ball(x, y, 60, 6, 4.6) + .12; }
+  for (const a of [39, 81]) if (el(x, y, a, 25, 5, 8)) { c = 6; f = ball(x, y, a, 25, 5, 8); }
+  if (el(x, y, 46, 18, 6) || el(x, y, 74, 18, 6) || el(x, y, 46, 32, 6) || el(x, y, 74, 32, 6) || box(x, y, 40, 18, 80, 32) || box(x, y, 46, 12, 74, 38)) { c = 3; f = 1.22 - (y - 12) / 65 - (x - 40) / 200;
+    if (el(x, y, 60, 25, 17, 11)) { c = 1; f = .68; for (const a of [52, 68]) if (el(x, y, a, 22.5, 4.8)) { c = 4; f = 1.2; if (el(x, y, a - 1.3, 21, 1.7)) { c = 2; f = 1.3; } }
+      const m = Math.hypot(x - 60, y - 25); if (m < 9 && y > 29) { c = 5; f = 1.15; } } }
+  if (el(x, y, 92, 64, 5, 4)) { c = 2; f = 1; }
+  if (box(x, y, 89.5, 53, 94.5, 60) || el(x, y, 92, 65, 8, 7)) { c = 2; f = 1.15; if (y > 62 + Math.sin(x) * .6) { c = 4; f = ball(x, y, 92, 65, 8, 8) + .08; } if (el(x, y, 89, 61, 1, 3)) { c = 2; f = 1.3; } }
+  for (const [a, b, r] of [[94, 49, 2.6], [89, 44, 1.8]]) if (el(x, y, a, b, r)) { c = 4; f = 1.2; }
+  return [c, f]; } }),
+  unicornio: ((a) => ({ ...a, paint(x, y) { const [c, f] = a.paint(x, y); return [c === 3 ? 7 : c, f]; } }))(((a) => ({ ...a, paint(x, y) { const [c, f] = a.paint(x, y); return [c === 5 ? 4 : c, f]; } }))(({ name: 'Unicórnio', pal: [null, [86, 176, 240], [250, 244, 246], [226, 40, 84], [255, 142, 30], [255, 220, 40], [58, 176, 80], [134, 62, 190]], paint(x, y) {
+  let c = 1, f = 1.14 - y / 260;
+  const r = Math.hypot(x - 58, (y - 76) * 1.04);
+  if (r >= 43 && r < 73) { c = [7, 6, 5, 4, 3][Math.floor((r - 43) / 6)]; f = 1.12 - ((r - 43) % 6) * .045; }
+  for (const [a, b, s] of [[10, 73, 1.1], [108, 70, 1.15]]) if (cloud(x, y, a, b, s)) { c = 2; f = 1.1 - Math.max(0, y - b + 4) * .022; }
+  if (y > 77 + 3 * Math.sin(x / 13)) { c = 6; f = 1.08 - (y - 77) * .022 + .12 * Math.sin(x * 1.7 + y); }
+  for (const [a, b, k, q] of [[9, 84, 5.5, 3], [25, 86, 4.5, 5], [103, 85, 5.5, 7], [116, 81, 4, 3], [39, 87, 4, 7]]) { if (flower(x, y, a, b, k, 5)) { c = q; f = 1.12; } if (el(x, y, a, b, k * .32)) { c = 4; f = 1.15; } }
+  // crina: mechas coloridas
+  const lock = (p, w, q) => { for (let i = 0; i < p.length - 2; i += 2) { const a = p[i], b = p[i + 1], u = p[i + 2] - a, v = p[i + 3] - b, k = Math.max(0, Math.min(1, ((x - a) * u + (y - b) * v) / (u * u + v * v))), t = (i / 2 + k) / (p.length / 2 - 1), d = Math.hypot(x - a - k * u, y - b - k * v), h = w * (1 - .75 * t * t); if (d < h) { c = q; f = 1.14 - .34 * d / h + .12 * Math.sin((x - y) * .9 + t * 5); } } };
+  lock([66, 23, 84, 30, 89, 46, 100, 55, 110, 52], 8.5, 7); lock([65, 25, 77, 39, 80, 56, 91, 68, 102, 66], 8, 3); lock([62, 30, 72, 48, 72, 64, 80, 78, 93, 80], 7, 4);
+  // pescoco e cabeca
+  const neck = poly(x, y, 49, 31, 66, 24, 75, 44, 76, 66, 86, 90, 45, 90, 53, 66, 52, 51);
+  if (neck) { c = 2; f = 1.1 - Math.max(0, 68 - x) * .016 - Math.max(0, y - 66) * .006; }
+  if (poly(x, y, 59, 24, 68, 5, 71, 27)) { c = 2; f = 1.05; if (poly(x, y, 63, 22, 67, 11, 68, 24)) { c = 3; f = 1.25; } }
+  const head = el(x, y, 56, 36, 15, 14.5) || poly(x, y, 42, 31, 59, 49, 39, 64, 27, 53) || el(x, y, 34, 57, 10, 8.5);
+  if (head) { c = 2; f = ball(x, y, 49, 36, 30, 34) + .13; if (Math.abs(Math.hypot(x - 55, y - 37) - 15) < .9 && y > 41 && x > 44) f = .8; }
+  if (el(x, y, 33, 58, 9, 7.5)) { c = 2; f = .9 - (y - 55) * .012; }
+  if (el(x, y, 28.5, 55.5, 2, 2.4)) { c = 7; f = .8; }
+  if (Math.abs(y - 62.5 + (x - 34) * (x - 34) * .07) < .8 && x > 28 && x < 39) { c = 7; f = .9; }
+  if (el(x, y, 48, 49, 4.5, 3)) { c = 3; f = 1.28; }
+  // olho com cilios
+  if (el(x, y, 50, 39, 4.3, 5)) { c = 7; f = .66; } if (el(x, y, 51.4, 37, 1.7) || el(x, y, 48.8, 41.5, .9)) { c = 2; f = 1.25; }
+  if (seg(x, y, 46.5, 37, 42, 35) < .8 || seg(x, y, 47.5, 34.5, 45, 31) < .8 || seg(x, y, 50.5, 34.5, 49.5, 30.5) < .8) { c = 7; f = .66; }
+  // chifre espiralado
+  if (poly(x, y, 45, 25, 30, 2, 54, 21)) { c = 4; f = 1.18; if (((x * .55 + y * .85) % 6) < 2.4) { c = 5; f = 1.12; } }
+  // topete
+  lock([60, 23, 50, 21, 45, 27, 39, 28], 5, 7); lock([64, 22, 56, 27, 55, 31], 4, 3); lock([66, 22, 70, 35, 66, 46, 69, 56], 4.5, 5);
+  for (const [a, b, k] of [[13, 37, 4], [103, 30, 4.5], [113, 10, 3], [7, 8, 3.5]]) if (Math.pow(Math.abs(x - a), .6) + Math.pow(Math.abs(y - b), .6) < Math.pow(k, .6)) { c = 2; f = 1.25; }
+  return [c, f]; } }))),
+  pirata: { name: 'Navio pirata', pal: [null, [112, 196, 240], [22, 84, 168], [250, 244, 228], [218, 38, 48], [255, 204, 56], [112, 62, 38], [40, 164, 78]], paint(x, y) {
+  let c = 1, f = .84 + y / 200; const S = 62; const sd = Math.hypot(x - 80, y - 14); if (sd < 15) f += .1; if (sd < 8) { c = 5; f = ball(x, y, 80, 14, 8) + .08; }
+  for (const [a, b, k] of [[112, 56, .8], [8, 45, .85], [80, 38, .7]]) if (cloud(x, y, a, b, k)) { c = 3; f = 1.1 - Math.max(0, y - b + 2) * .05; }
+  if (y > S) { c = 2; f = 1.14 - (y - S) * .012 + .13 * Math.sin(y * 1.2 + Math.sin(x / 6) * 2); if (Math.sin(x / 4 + y * 1.6) * Math.sin(x / 11 - y * .6) > .66) { c = 1; f = .95; } }
+  if (el(x, y, 100, 73, 29, 13) && y < 77 + Math.sin(x / 4)) { c = 5; f = 1.2 - (y - 60) * .017 - (x - 85) * .003 + .05 * Math.sin(x * 1.7 + y * 2.3); }
+  if (el(x, y, 100, 77.5, 30, 3) && y > 76 + Math.sin(x / 4)) { c = 3; f = 1.08; }
+  const t = (64 - y) / 36, tx = 103 + 8 * t * t; if (t >= 0 && t <= 1 && Math.abs(x - tx) < 3.2 - t * 1.3) { c = 6; f = (y % 4 < 1.2 ? .85 : 1.18) - (x - tx) * .06; }
+  for (const [dx, dy, w] of [[-22, 8, 5.5], [-18, -10, 5.5], [1, -16, 5], [10, -7, 5.5], [11, 13, 5], [-9, 14, 4]]) { const u = x - 111, v = y - 28, p = Math.max(0, Math.min(1, (u * dx + v * dy) / (dx * dx + dy * dy))); const d = Math.hypot(u - p * dx, v - p * dy + Math.sin(p * 3.14) * 4); if (d < w * Math.sin(.35 + p * 2.6)) { c = 7; f = 1.18 - p * .25 - (v > dy * p - Math.sin(p * 3.14) * 4 ? .25 : 0); } }
+  if (el(x, y, 109, 30, 2.5) || el(x, y, 113.5, 31, 2.5)) { c = 6; f = ball(x, y, 111, 30, 5); }
+  for (const [a, b, k] of [[113, 67, 1.2], [75, 70, .8], [119, 72, .9]]) if (y <= b && Math.abs(x - a) < 7 * k && y > b - 7 * k + 5 * k * Math.abs(Math.sin((x - a) * 1.3 / k))) { c = 7; f = 1.15 - (y - b + 5) * .04; }
+  if (box(x, y, 81, 63, 97, 73) || el(x, y, 89, 63, 8, 4.5)) { c = 6; f = 1.15 - (x - 81) * .02; if (Math.abs(x - 83.5) < 1 || Math.abs(x - 94.5) < 1 || Math.abs(y - 65) < .9 || el(x, y, 89, 67, 2, 2.4)) { c = 5; f = 1.22; } }
+  for (const [a, b] of [[78, 73], [82, 74], [97, 74], [101, 72], [93, 75]]) if (el(x, y, a, b, 2.4, 1.7)) { c = 5; f = ball(x, y, a, b, 2.4, 1.7) + .05; }
+  for (const [m, top] of [[24, 8], [49, 3]]) if (Math.abs(x - m) < 1.3 && y > top && y < 64) { c = 6; f = x < m ? 1.1 : .75; }
+  for (const [m, a, b, w] of [[24, 16, 33, 12], [24, 36, 53, 14], [49, 10, 30, 15], [49, 34, 54, 18]]) { const v = (y - a) / (b - a), u = x - m - 3.5 * Math.sin(v * 3.14); if (v >= 0 && v <= 1 && Math.abs(u) < w * (.82 + .18 * v)) { c = 3; f = 1.12 - .2 * (u / w + .5) - (v > .9 ? .1 : 0); if (Math.floor((u + 40) / 6) % 2) f -= .07; if (m === 49 && a === 10 && v > .68 && v < .86 || m === 24 && a === 36 && v > .66 && v < .84) { c = 4; f = 1.12 - .2 * (u / w + .5); } } if (box(x, y, m - w * .9, a - 1.5, m + w * .9, a)) { c = 6; f = .8; } }
+  const su = x - 52.5, sv = y - 43; if (el(su, sv, 0, -2, 6, 5.5) || box(su, sv, -3.5, 0, 3.5, 6)) { c = 6; f = .62; } if (seg(su, sv, -9, 3, 9, 11) < 1.3 || seg(su, sv, 9, 3, -9, 11) < 1.3) { c = 6; f = .62; } if (el(su, sv, -2.5, -2, 1.7) || el(su, sv, 2.5, -2, 1.7)) { c = 3; f = 1.15; }
+  if (poly(x, y, 50, 1, 66, 3 + Math.sin(x), 61, 6, 67, 10, 50, 9) || poly(x, y, 23, 7, 10, 10, 23, 13)) { c = 4; f = 1.1 + .15 * Math.sin(x * .8); }
+  if (seg(x, y, 66, 57, 82, 46) < 1) { c = 6; f = .9; }
+  if (poly(x, y, 3, 49, 17, 52, 17, 58, 58, 58, 58, 53, 73, 50, 66, 70, 58, 75, 16, 75, 8, 66)) { c = 6; f = 1.2 - (y - 52) * .018 - ((y + Math.sin(x / 14) * 2) % 4 < 1 ? .2 : 0); if (Math.abs(y - 61 - Math.sin(x / 22)) < 2.3) { c = 4; f = 1.08; } if (y < 54.5 && (x < 17 || x > 58)) { c = 5; f = 1.02; }
+    for (const p of [18, 30, 42, 54]) { if (el(x, y, p, 67, 3)) { c = 5; f = 1.15; } if (el(x, y, p, 67, 1.8)) { c = 6; f = .62; } } }
+  if (y > 73 + 1.6 * Math.sin(x / 3) && Math.abs(x - 39) < 39 - (y - 73) * 2) { c = 3; f = 1.1 - (y - 73) * .04; if (y > 76 + 1.6 * Math.sin(x / 3)) { c = 2; f = .9 + .12 * Math.sin(x / 2 + y); } }
+  return [c, f]; } },
+  baleia: { name: 'Baleia', pal: [null, [34,40,112], [128,62,168], [46,142,226], [248,244,232], [255,206,50], [16,156,142], [244,112,132]], paint(x, y) {
+  let c = 1, f = .7 + y / 160; const w = y + 6 * Math.sin(x / 17) + 3 * Math.sin(x / 7);
+  if (w > 30) { c = 2; f = .86 + (w - 30) / 90; } if (w > 52) { c = 7; f = .94 + (w - 52) / 70; }
+  if (el(x, y, 103, 17, 12) && !el(x, y, 97, 13, 10.5)) { c = 5; f = ball(x, y, 103, 17, 12) + .12; }
+  for (const [a, b, r] of [[10,11,6], [25,27,3.5], [76,9,5], [84,31,3.5], [66,23,3], [114,40,4], [8,42,3.5], [20,5,2.5], [91,45,2.5]]) { const u = Math.abs(x - a), v = Math.abs(y - b); if (Math.sqrt(u) + Math.sqrt(v) < Math.sqrt(r) * 1.18 || u * u + v * v < r * r / 7) { c = 5; f = 1.26 - (u + v) / 25; } }
+  for (let i = 0; i < 44; i++) if (Math.hypot(x - (i * 47.3) % 120, y - (i * i * 7.7 + i * 3.1) % 46) < .9) { c = 4; f = 1.15; }
+  const S = 73.5 + 1.8 * Math.sin(x / 6);
+  // cauda
+  const tail = poly(x, y, 82,64, 93,54, 99,44, 97,38, 88,35, 85,28, 96,30, 102,35, 107,28, 119,24, 117,34, 108,40, 107,50, 102,62, 92,72);
+  if (tail) { c = 3; f = 1.18 - (x - 85) / 90 - (y - 30) / 160; }
+  // corpo
+  const d = ((x - 52) / 40) ** 2 + ((y - 59) / (21.5 + 1.5 * Math.tanh((52 - x) / 9))) ** 2;
+  if (d < 1) { c = 3; f = 1.24 - .34 * d - (y - 40) / 140 + .12 * Math.max(0, 1 - Math.hypot((x - 38) / 2, y - 44) / 7);
+    const belly = 64 + 6 * Math.sin((x - 8) / 30);
+    if (y > belly) { c = 4; f = 1.08 - (y - belly) / 55; if (Math.sin((y - belly) * 1.45 - (x - 40) ** 2 / 260) > .55) f -= .2; }
+    if (Math.abs(y - belly) < .9 && x < 62) { c = 1; f = .95; } }
+  if (el(x, y, 29, 55, 5.6)) { c = 4; f = 1.12; } if (el(x, y, 28, 55.5, 3.7)) { c = 1; f = .66; } if (el(x, y, 26.6, 53.8, 1.5)) { c = 4; f = 1.3; }
+  if (el(x, y, 24, 63.5, 4.5, 2.6)) { c = 7; f = 1.12; }
+  if (poly(x, y, 49,63, 59,62, 70,72, 72,79, 62,77, 53,71)) { c = 3; f = .9 - (x - 49) / 120; }
+  // esguicho
+  for (const s of [-1, 1]) for (let t = 0; t <= 1; t += .04) { const px = 44 + s * 23 * t, py = 36 - 50 * t + 46 * t * t; if (Math.hypot(x - px, y - py) < 1.6 + 2.6 * t) { c = 4; f = 1.22 - (x - px + y - py) / 30; } }
+  if (poly(x, y, 41.5,38, 43,22, 45,22, 46.5,38)) { c = 4; f = 1.1 - (x - 44) / 12; }
+  for (const [a, b, r] of [[44,18,4.5], [19,39,2.6], [70,38,2.6], [35,13,2.2], [54,12,2.4], [25,31,1.5], [63,29,1.5]]) if (el(x, y, a, b, r)) { c = 4; f = ball(x, y, a, b, r) + .2; }
+  // mar
+  if (y > S) { c = 6; f = 1.16 - (y - S) / 55 + .14 * Math.sin(y * 1.1 + 2 * Math.sin(x / 8));
+    if (y - S < 2.4 + 1.2 * Math.sin(x * .7) && x > 6) { c = 4; f = 1.12; }
+    if (y > 78 && Math.sin(x / 7 + y * .9) * Math.sin(x / 13 - y * .5) > .42) { c = 3; f = 1.12; }
+    if (y > 77 && Math.abs(x - 103) < 9 - (y - 77) * .2 && Math.sin(y * 1.8 + x * .2) > .25) { c = 5; f = 1.04; } }
+  return [c, f]; } },
+  melancia: { name: 'Melancia', pal: [null, [96,186,244], [232,44,62], [20,112,60], [146,212,58], [255,208,44], [252,244,226], [140,80,40]], paint(x, y) {
+  let c = 1, f = .9 + y / 200; if (el(x, y, 90, 12, 9)) { c = 5; f = ball(x, y, 90, 12, 9) + .12; } if (cloud(x, y, 58, 11, .8) || cloud(x, y, 16, 24, .6)) { c = 6; f = 1.08; }
+  if (y > 36 + 3 * Math.sin(x / 13)) { c = 4; f = 1.14 - (y - 36) * .006; if (Math.sin(x * 2.3 + y) * Math.sin(y * 1.9) > .7) f -= .16; }
+  for (const [a, b, r] of [[104, 29, 13], [116, 35, 10], [93, 36, 8]]) if (el(x, y, a, b, r)) { c = 3; f = ball(x, y, a, b, r) + .08 + .08 * Math.sin(x * 1.7) * Math.sin(y * 1.6); } if (box(x, y, 102, 40, 106, 50)) { c = 7; f = .9; }
+  if (poly(x, y, 12, 58, 108, 58, 123, 88, -3, 88)) { const d = y - 58, u = Math.floor((x - 60) / (1 + d / 75) / 10 + 20), v = Math.floor(d / 7.5); c = (u + v) % 2 ? 6 : 2; f = (u % 2 && v % 2) ? .84 : c === 6 ? 1.04 : 1.08; if (y > 85.5) { c = 5; f = x % 3 < 1.5 ? 1.05 : .82; } }
+  if (el(x, y, 34, 64, 31, 5)) f *= .68;
+  if (el(x, y, 33, 43, 29, 23)) { c = 4; f = ball(x, y, 33, 43, 29, 23) + .1; const a = (x - 33) / Math.sqrt(Math.max(.05, 1 - ((y - 43) / 23) ** 2)); if (Math.sin(a * .42 + .5 * Math.sin(y * .9)) > -.15) { c = 3; f = ball(x, y, 33, 43, 29, 23) + .06; } if (el(x, y, 21, 31, 6, 3.5)) f = 1.3; }
+  if (seg(x, y, 34, 21, 38, 15) < 1.6 || seg(x, y, 38, 15, 44, 16) < 1.1) { c = 7; f = 1.05; }
+  if (poly(x, y, 87, 46, 92, 31, 101, 27, 112, 31, 117, 46) && !poly(x, y, 91, 46, 95, 34, 101, 31, 109, 34, 113, 46)) { c = 7; f = (x + y) % 4 < 2 ? 1.1 : .82; }
+  if (poly(x, y, 85, 46, 119, 46, 114, 66, 90, 66)) { c = 7; f = 1.12 - (x - 85) * .009; const w = Math.floor(x / 4) + Math.floor(y / 3.5); if (w % 2) { c = 5; f = .76 - (x - 85) * .004; } if (y < 49.5) { c = 7; f = 1.25; } }
+  const R = Math.hypot((x - 67) / 1.12, y - 46), A = Math.atan2(y - 46, x - 67); if (el(x, y, 68, 80, 33, 5) && R > 33) f *= .68;
+  if (y > 46 && R <= 33) { c = 3; f = 1.04 - (x - 67) * .006 + (Math.sin(A * 14) > .4 ? .2 : 0); if (R < 29) { c = 4; f = 1.22; } if (R < 27) { c = 6; f = 1.1; } if (R < 24.5) { c = 2; f = 1.2 - R * .012 + .06 * Math.sin(x * 1.9) * Math.sin(y * 2.1); } if (y < 48.5 && R < 24.5) f = 1.28;
+    for (const [a, b] of [[50, 53], [61, 52], [73, 52], [85, 53], [55, 61], [67, 62], [79, 61], [62, 69], [73, 69]]) if (el(x, y, a, b, 1.6, 2.5)) { c = 7; f = y < b - .5 && x < a ? 1.05 : .62; } }
+  if (poly(x, y, 15, 66, 3, 81, 27, 81)) { c = 2; f = 1.18 - (x - 15) * .01; for (const [a, b] of [[15, 72], [11, 76], [19, 76]]) if (el(x, y, a, b, 1.1, 1.5)) { c = 7; f = .62; } }
+  if (y > 79 && el(x, y, 15, 77, 13, 8)) { c = y > 83 ? 3 : y > 81.5 ? 4 : 6; f = 1.08 - (x - 15) * .008; }
+  return [c, f]; } },
+  abelha: { name: 'Abelha', pal: [null, [70,170,235], [255,205,40], [48,32,40], [252,250,240], [228,70,140], [70,155,60], [190,105,35]], paint(x, y) {
+  let c = 1, f = 1.14 - y / 220 + .03 * Math.sin(x / 13 + y / 6);
+  if (cloud(x, y, 12, 14, .8) || cloud(x, y, 66, 9, .55)) { c = 4; f = 1.08; }
+  if (seg(x, y, 84, 7, 124, 2) < 3) { c = 7; f = .7 + .15 * Math.sin(x * 1.3); }
+  if (seg(x, y, 100, 4, 100, 14) < 1.5) { c = 3; f = .9; }
+  const h = (y - 40) / 29, w = 21 * Math.sqrt(Math.max(0, 1 - h * h * .85));
+  if (Math.abs(h) <= 1) { const k = (y - 11) % 9.7, b = w + 2.2 * Math.sin(Math.PI * k / 9.7) - 1; if (Math.abs(x - 100) < b) { c = 7; f = .76 + .5 * Math.sin(Math.PI * k / 9.7) - (x - 92) / 110; if (k < 1.2) f = .62; } }
+  if (el(x, y, 98, 52, 7, 8) || box(x, y, 91, 52, 105, 60)) { c = 3; f = y > 57 ? 1 : .75; }
+  const g = 72 + 4 * Math.sin(x / 15 + 1); if (y > g) { c = 6; f = 1.08 - (y - g) / 60 + .17 * Math.sin(x * 1.5 + Math.sin(y * .8) * 2); }
+  for (const [a, b, r, p, q] of [[13, 66, 12, 5, 2], [42, 77, 10, 4, 5], [73, 71, 11, 5, 2], [106, 79, 9, 4, 5], [26, 85, 7, 2, 4], [59, 87, 7, 4, 2], [90, 86, 7, 2, 4]]) {
+    if (seg(x, y, a, b, a + 2, 92) < 1.3 || el(x, y, a + 6, b + r + 4, 5, 2.4)) { c = 6; f = .72; }
+    const d = Math.hypot(x - a, y - b), t = Math.atan2(y - b, x - a), R = r * (.72 + .28 * Math.abs(Math.cos(t * 3)));
+    if (d < R) { c = p; f = .8 + .4 * d / r + (Math.abs(Math.cos(t * 3)) < .25 ? -.15 : 0); if (p === 4) f = .9 + .25 * d / r; }
+    if (d < r * .34) { c = q === p ? 7 : (p === 2 ? 7 : 2); f = ball(x, y, a, b, r * .4) + .05; } }
+  for (let i = 0; i < 9; i++) { const u = i / 9, a = 3 + u * 22, b = 57 - 17 * u + 7 * Math.sin(u * 7); if (el(x, y, a, b, 1.2)) { c = 4; f = 1.2; } }
+  const wing = (a, b, rx, ry, s) => { const X = (x - a) * Math.cos(s) + (y - b) * Math.sin(s), Y = (y - b) * Math.cos(s) - (x - a) * Math.sin(s), e = Math.hypot(X / rx, Y / ry);
+    if (e < 1.14) { c = 3; f = 1.1; } if (e < 1) { c = 4; f = .9 + .3 * e; if ((Y > -ry * .5 && Math.abs(X) < .5) || (Y > -ry * .2 && Y < ry * .5 && Math.abs(Math.abs(X) - (ry * .5 - Y) * .45) < .5)) { c = 1; f = 1.15; } } };
+  wing(63, 19, 8, 16, .45);
+  if (poly(x, y, 30, 39, 22, 45, 32, 47)) { c = 3; f = .8; }
+  for (const [a, b, d, e] of [[43, 55, 39, 64], [52, 57, 52, 66], [62, 55, 67, 63]]) if (seg(x, y, a, b, d, e) < 1.4 || el(x, y, d, e, 2.2)) { c = 3; f = 1; }
+  if (el(x, y, 48, 43, 20.5, 16.5)) { c = 3; f = 1; } if (el(x, y, 48, 43, 19, 15)) { const s = Math.floor((x - 29 + (y - 43) ** 2 / 45) / 6.6); c = s % 2 ? 3 : 2; f = ball(x, y, 44, 36, 24, 22) + .08; }
+  if (el(x, y, 70, 39, 15, 14.5)) { c = 3; f = 1; } if (el(x, y, 70, 39, 13.5, 13)) { c = 2; f = ball(x, y, 66, 33, 18) + .1; }
+  for (const [a, b] of [[67, 36], [78, 36]]) { if (el(x, y, a, b, 4.2, 5.2)) { c = 3; f = .8; } if (el(x, y, a + 1.2, b - 1.8, 1.7)) { c = 4; f = 1.25; } }
+  if (el(x, y, 64, 44, 3, 2) || el(x, y, 81, 43, 2.3, 2)) { c = 5; f = 1.15; }
+  if (el(x, y, 73, 43, 5, 4.5) && y > 44.5) { c = 3; f = .9; }
+  for (const [a, b, d, e] of [[66, 28, 64, 17], [74, 27, 81, 17]]) if (seg(x, y, a, b, d, e) < 1 || el(x, y, d, e, 2.6)) { c = 3; f = 1; }
+  wing(45, 19, 11, 18, -.45);
+  return [c, f]; } },
+  elefante: { name: 'Elefante', pal: [null, [255, 204, 88], [142, 140, 188], [240, 98, 144], [24, 118, 214], [176, 236, 246], [58, 158, 66]], paint(x, y) {
+  let c = 1, f = 1.14 - y / 260 - (Math.hypot(x - 14, y - 12) < 17 ? -.06 : 0); if (el(x, y, 14, 12, 9)) f = 1.3; if (cloud(x, y, 101, 9, .9)) { c = 5; f = 1.12; }
+  if (y > 52 + 4 * Math.sin(x / 9 + 1)) { c = 6; f = 1.04 - (y - 52) * .012 + (Math.sin(x * 1.9 + Math.sin(y) * 2) > .6 ? -.14 : 0); }
+  const leaf = (a, b, cx, cy, w) => { const d = seg(x, y, a, b, cx, cy), t = Math.min(1, Math.hypot(x - a, y - b) / Math.hypot(cx - a, cy - b)); if (d < w * (1 - t * .8)) { c = 6; f = x < a + (cx - a) * t ? 1.2 : .82; } };
+  leaf(7, 72, 3, 30, 3.5); leaf(9, 72, 17, 39, 3); leaf(112, 72, 117, 34, 3.5); leaf(110, 72, 103, 47, 3);
+  const W = y - 70 - 1.5 * Math.sin(x / 7); if (W > 0) { c = 4; f = 1.08 - W * .012; if (Math.sin(y * 1.5 + Math.sin(x / 5) * 2) > .82) f = 1.28; }
+  const gray = (cx, cy, rx, ry) => { if (el(x, y, cx, cy, rx + 1, ry + 1)) { c = 2; f = el(x, y, cx, cy, rx, ry) ? ball(x, y, cx, cy, rx, ry) : .68; return true; } return false; };
+  if (seg(x, y, 76, 59, 83, 52) < 2) { c = 2; f = .8; } if (el(x, y, 84, 51, 2.5, 3.5)) { c = 2; f = .66; }
+  gray(58, 61, 22, 16); for (const a of [42, 73]) { if (y < 77 && Math.abs(x - a) < 8.5 && y > 60) { c = 2; f = 1.12 - Math.abs(x - a + 3) / 24; } for (const d of [-4.5, 0, 4.5]) if (el(x, y, a + d, 74, 1.9, 2.1)) { c = 3; f = 1.18; } }
+  for (const s of [-1, 1]) { gray(55 + s * 27, 32, 17, 21); if (el(x, y, 55 + s * 29, 33, 11.5, 15.5)) { c = 3; f = 1.16 - Math.hypot(x - 55 - s * 24, y - 30) / 60; } }
+  gray(55, 33, 21, 22); for (const [a, b] of [[52, 10], [56, 8], [60, 10]]) if (seg(x, y, 56, 14, a, b - 2) < .9) { c = 2; f = .66; }
+  for (const a of [46, 64]) { if (el(x, y, a, 30, 4.6, 5.6)) { c = 5; f = 1.22; } if (el(x, y, a + .6, 31, 3.3, 4.2)) { c = 4; f = .62; } if (el(x, y, a - .6, 29, 1.5)) { c = 5; f = 1.3; } if (el(x, y, a + (a < 55 ? -5 : 5), 40, 4.5, 3)) { c = 3; f = 1.1; } }
+  const P = [[55, 38, 8], [54, 49, 7], [58, 58, 6], [68, 61, 5.3], [79, 56, 4.8], [87, 46, 4.3], [90, 37, 4]];
+  let best = 9, k = 0, r = 1; for (let i = 0; i < 6; i++) { const [a, b, w] = P[i], [d, e, v] = P[i + 1], q = seg(x, y, a, b, d, e) - (w + v) / 2; if (q < best) { best = q; k = i; r = (w + v) / 2; } }
+  if (best < 1 && y > 37) { c = 2; f = best > 0 ? .66 : 1.2 - (best + r) / r * .3; const [a, b] = P[k], [d, e] = P[k + 1], t = ((x - a) * (d - a) + (y - b) * (e - b)) / Math.hypot(d - a, e - b); if (best < -1.5 && (t + 40) % 4.5 < .9) f *= .86; }
+  gray(90.5, 35, 5.5, 3.2); if (el(x, y, 90.5, 34.5, 3, 1.6)) { c = 3; f = .9; }
+  if (seg(x, y, 45, 42, 41, 47) < 1.8 || seg(x, y, 65, 42, 69, 47) < 1.8) { c = 5; f = 1.3; }
+  const jet = (a, b, d, e, g, h, w) => { for (let i = 0; i <= 24; i++) { const t = i / 24, u = 1 - t, q = Math.hypot(x - u * u * a - 2 * u * t * d - t * t * g, y - u * u * b - 2 * u * t * e - t * t * h); if (q < 1 + w * t) { c = 5; f = q < w * t * .5 ? 1.28 : 1; } } };
+  jet(90, 32, 82, -6, 56, 6, 3.6); jet(91, 32, 96, 4, 114, 30, 3); jet(89, 32, 70, 8, 70, 18, 1.5);
+  for (const [a, b, s] of [[47, 5, 2.6], [40, 11, 2], [36, 19, 1.7], [115, 39, 2.4], [108, 45, 1.8], [101, 25, 1.8], [75, 23, 1.6], [101, 56, 1.5]]) if (el(x, y, a, b, s * .85, s * 1.2)) { c = 5; f = x < a ? 1.3 : .92; }
+  for (const a of [42, 73]) if (el(x, y, a, 77, 14, 3.2) && !el(x, y, a, 76, 9.5, 1.7)) { c = 5; f = 1.1; }
+  for (const [a, b, s] of [[29, 72, 2], [56, 74, 2.2], [87, 73, 2], [25, 66, 1.4], [91, 67, 1.3]]) if (el(x, y, a, b, s, s * 1.3)) { c = 5; f = 1.25; }
+  if (el(x, y, 18, 79, 10, 6) || poly(x, y, 9, 78, 6, 71, 15, 75)) { c = 1; f = ball(x, y, 18, 78, 11, 8) + .05; } if (el(x, y, 24, 71, 6)) { c = 1; f = ball(x, y, 24, 71, 7) + .08; } if (el(x, y, 19, 80, 5, 2.5)) { c = 1; f = .84; }
+  if (poly(x, y, 28.5, 71, 36, 73, 28.5, 75)) { c = 3; f = .95; } if (el(x, y, 25.5, 69.5, 1.3)) { c = 4; f = .62; }
+  return [c, f]; } },
+  coala: ((a) => ({ ...a, paint(x, y) { const [c, f] = a.paint(x, y); return [c === 7 ? 5 : c, f]; } }))(((a) => ({ ...a, paint(x, y) { const [c, f] = a.paint(x, y); return [c === 4 ? 2 : c, f]; } }))({ name: 'Coala', pal: [null, [108, 196, 240], [146, 142, 166], [250, 244, 232], [50, 36, 56], [188, 112, 56], [58, 150, 66], [244, 104, 150]], paint(x, y) {
+  let c = 1, f = .84 + y / 250; if (cloud(x, y, 16, 46, .7) || cloud(x, y, 103, 42, .8)) { c = 3; f = 1.08; }
+  if (y > 76 + 3 * Math.sin(x / 11)) { c = 6; f = .9 + .18 * Math.sin(x * .9 + Math.sin(y * .7) * 3) - (y - 76) / 90; }
+  const leaf = (a, b, t, l) => { const u = (x - a) * Math.cos(t) + (y - b) * Math.sin(t), v = (y - b) * Math.cos(t) - (x - a) * Math.sin(t); if (u > 0 && u < l && Math.abs(v) < l * .2 * Math.sin(Math.PI * u / l) + .3) { c = 6; f = v < 0 ? 1.22 : .9; if (Math.abs(v) < .55) f = .68; } };
+  const bark = (d, w) => { c = 5; f = 1.14 - (d / w + .35) ** 2 * .3 + .09 * Math.sin(d * 1.5 + Math.sin(y / 6) * 2.5); if (Math.sin(y / 5 + d / 4) + Math.sin(y / 11 - d / 7) > 1.45) f = 1.3; };
+  const tx = 71 + 2 * Math.sin(y / 23), D = x - tx, W = 10.5 + Math.max(0, y - 68) * .25; if (Math.abs(D) < W) bark(D, W);
+  if (seg(x, y, 76, 24, 108, 8) < 3.4) bark((y - 16) / 1.4, 5); if (seg(x, y, 66, 13, 25, 3) < 2.8) bark((y - 8) / 1.4, 4);
+  for (const [a, b, t, l] of [[27, 4, 2.6, 22], [27, 4, 1.8, 20], [38, 6, 1.3, 16], [44, 7, .5, 16], [52, 9, 2.4, 14], [105, 9, .7, 20], [104, 9, 1.7, 24], [95, 14, 2.2, 18], [96, 14, -.5, 22], [88, 18, 1.2, 19], [70, 6, -.3, 20], [69, 6, 3.4, 18], [72, 5, -1.3, 10], [6, 78, -1.9, 17], [112, 78, -1.1, 20], [104, 79, -2.3, 15]]) leaf(a, b, t, l);
+  for (const [a, b] of [[14, 15], [110, 26], [93, 7], [12, 81], [104, 70]]) { const r = Math.hypot(x - a, y - b), q = Math.atan2(y - b, x - a); if (r < 5.6 + 1.3 * Math.sin(q * 11)) { c = 7; f = 1.2 - r / 18 + .1 * Math.sin(q * 11); } if (r < 2) { c = 3; f = 1.1; } }
+  const fur = (dx, dy, a, b, rx, ry) => { if (el(x, y, a, b, rx + 1.3, ry + 1.3)) { c = 4; f = .9; } if (el(x, y, a, b, rx, ry)) { c = 2; f = ball(x, y, a, b - 2, rx * 1.25, ry * 1.25) + .06 + .05 * Math.sin(x * 2.1 + y) * Math.sin(y * 1.9); } };
+  fur(0, 0, 47, 61, 19, 21); if (el(x, y, 51, 61, 9, 14)) { c = 3; f = ball(x, y, 49, 58, 13, 18) + .05; }
+  for (const [a, b] of [[28, 16], [65, 16]]) { fur(0, 0, a, b, 12, 12); if (el(x, y, a, b, 8.5)) { c = 3; f = 1.04 + .14 * Math.sin(Math.atan2(y - b, x - a) * 14); } if (el(x, y, a, b + .5, 5.8)) { c = 7; f = 1.08 - (y - b) / 40; } }
+  fur(0, 0, 46.5, 31, 23, 19);
+  for (const [a, e] of [[36, 1], [57, -1]]) { if (el(x, y, a, 28, 4.6, 5)) { c = 3; f = 1.15; } if (el(x, y, a + e * .5, 28.5, 3.3, 3.9)) { c = 4; f = .75; } if (el(x, y, a - .7, 26.8, 1.3)) { c = 3; f = 1.3; } if (el(x, y, a - e * 5, 39, 4.6, 2.8)) { c = 7; f = 1.1; } }
+  if (el(x, y, 46.5, 35.5, 7.2, 9.5)) { c = 4; f = ball(x, y, 44, 31, 10, 13) + .05; } if (el(x, y, 44, 31, 2, 2.8)) { c = 2; f = 1.25; }
+  if (el(x, y, 46.5, 46, 4.5, 2.6) && y > 45.6) { c = 4; f = .8; } if (el(x, y, 46.5, 48, 2.6, 1.3)) { c = 7; f = 1; }
+  for (const [p, q, r, s2, t, u, w] of [[33, 54, 52, 61, 76, 49, 5.6], [36, 73, 55, 80, 73, 70, 6.4]]) { const d = Math.min(seg(x, y, p, q, r, s2), seg(x, y, r, s2, t, u)); if (d < w + 1.4) { c = 4; f = .9; } if (d < w) { c = 2; f = 1.24 - (d / w) ** 2 * .4 + .04 * Math.sin(x * 2.1 + y) * Math.sin(y * 1.9); } }
+  for (const [a, b] of [[79, 48], [75, 69]]) { if (el(x, y, a, b, 7.3, 7)) { c = 4; f = .9; } if (el(x, y, a, b, 6, 5.7)) { c = 2; f = ball(x, y, a, b - 1, 8, 8) + .08; } for (const k of [-3.6, 0, 3.6]) if (seg(x, y, a + 3, b + k, a + 8.5, b + k + 1) < 1.25) { c = 4; f = 1.15; } }
+  return [c, f]; } })),
+  iglu: { name: 'Iglu', pal: [null, [34, 48, 120], [56, 212, 136], [172, 78, 200], [242, 247, 252], [108, 184, 234], [240, 132, 36], [48, 34, 40]], paint(x, y) {
+  let c = 1, f = .76 + y / 170; for (const [a, b] of [[7, 6], [19, 25], [47, 4], [66, 33], [114, 36], [97, 5], [5, 42], [58, 20]]) if (Math.abs(x - a) + Math.abs(y - b) < 2.2) { c = 4; f = 1.2; }
+  const ray = .12 * Math.sin(x * 1.2 + Math.sin(x / 7) * 3), d = y - (19 + 10 * Math.sin(x / 20 + 2.6) + 2 * Math.sin(x / 6));
+  if (d > -12 && d < 9) { c = 2; f = 1.12 + d * .028 + ray; if (d < -4) { c = 3; f = 1.08 + (d + 8) * .03 + ray; } } const e = y - (42 - 8 * Math.sin(x / 24 - 1.4)); if (e > -4 && e < 4 && x > 46) { c = e < 0 ? 3 : 2; f = .94 + ray - Math.abs(e) * .03; }
+  for (const [a, t] of [[58, 47], [88, 42], [115, 49]]) if (y > t + Math.abs(x - a) * .75 && y < 66) { c = 5; f = x < a ? 1.04 : .76; if (y < t + 6 + 2 * Math.sin(x * 1.1)) { c = 4; f = x < a ? 1.14 : .9; } }
+  if (y > 61 + 2 * Math.sin(x / 15)) { c = 4; f = 1.1 - (y - 62) * .008; if (Math.sin(y * .75 + Math.sin(x / 11) * 2.5) > .72) { c = 5; f = 1.18; } } if (el(x, y, 34, 69, 37, 5)) { c = 5; f = .84; }
+  if (el(x, y, 32, 68, 30, 35) && y <= 69) { c = 4; f = ball(x, y, 32, 60, 34, 36) + .06;
+    const r = Math.floor((69 - y) / 7), u = Math.asin(Math.max(-1, Math.min(1, (x - 32) / (30 * Math.sqrt(Math.max(.02, 1 - ((y - 68) / 35) ** 2)))))) * 3.2 + (r % 2) * .5;
+    if ((69 - y) % 7 < 1.1 || (u + 10) % 1 < .11) { c = 5; f = .98; } else if (x > 49) { c = 5; f = 1.22 - (x - 49) * .012; } }
+  if (el(x, y, 48, 71, 15, 19) && y <= 73) { c = 4; f = 1.14 - (x - 34) * .008; const a = Math.atan2(73 - y, x - 48); if (!el(x, y, 48, 72, 11, 14.5) && (a * 2.6) % 1 < .14) { c = 5; f = .9; } } if (el(x, y, 48, 73, 10, 14) && y <= 73) { c = 7; f = .9; } if (el(x, y, 48, 73, 7, 10.5) && y <= 73) { c = 6; f = 1.3 - Math.hypot(x - 48, y - 69) * .045; }
+  if (seg(x, y, 40, 79, 76, 80) < .8 || seg(x, y, 76, 80, 106, 79) < .8) { c = 7; f = 1.1; }
+  if (seg(x, y, 5, 87, 42, 87) < 1.7 || seg(x, y, 42, 87, 48, 80) < 1.7) { c = 7; f = 1.15; }
+  for (const a of [10, 24, 37]) if (seg(x, y, a, 79, a, 86) < 1.4) { c = 7; f = 1.35; }
+  if (el(x, y, 16, 72, 10, 8) && y < 78) { c = 3; f = ball(x, y, 16, 72, 11, 9); if (Math.abs(x - 16 - (y - 72) * .3) < 1) { c = 4; f = 1; } }
+  if (el(x, y, 30, 73, 8, 6) && y < 78) { c = 2; f = ball(x, y, 30, 73, 9, 7); }
+  if (box(x, y, 4, 76, 43, 81)) { c = 6; f = y < 78 ? 1.2 : .9; if (x % 8 < .9) f = .68; } if (seg(x, y, 5, 77, 2, 64) < 1.6 || seg(x, y, 2, 64, 8, 62) < 1.6) { c = 6; f = 1.05; }
+  const dog = (px, by, s, k) => { const u = (x - px) / s, v = (y - by) / s, m = Math.abs(u); if (el(u, v, 2, 0, 18, 3.5)) { c = 5; f = .8; }
+    if (seg(u, v, 9 * k, -7, 19 * k, -13) < 4 || seg(u, v, 19 * k, -13, 17 * k, -25) < 3.6) { c = 7; f = 1.3; if (v < -21) { c = 4; f = 1.1; } } if (el(u, v, 0, -14, 13, 15)) { c = 7; f = 1.55 - (u + 13) * .022; if (el(u, v, 0, -13, 7.5, 14)) { c = 4; f = ball(u, v, 0, -16, 10, 16) + .1; } }
+    if (seg(m, v, 5, -13, 5.5, -2) < 3 || el(m, v, 6, -1, 4.2, 2.6)) { c = 4; f = m > 6.5 ? .9 : 1.14; if (v > -2 && Math.abs(m - 6) < .5) { c = 7; f = 1; } }
+    if (poly(m, v, 3, -40, 12.5, -48, 12, -32)) { c = 7; f = 1.3; if (poly(m, v, 7, -40, 11, -44, 10.6, -36)) { c = 6; f = 1.15; } }
+    if (el(u, v, 0, -32, 13, 11.5)) { c = 7; f = 1.6 - (u + 13) * .022;
+      if (el(u, v, 0, -26.5, 9.5, 7.5) || el(m, v, 6, -31, 5.5, 5) || el(m, v, 4.5, -37, 2.8, 1.8) || (m < 1.6 && v > -40)) { c = 4; f = 1.2 - (v + 40) * .008 - m * .006; }
+      if (el(m, v, 4.8, -32.5, 2.4, 2.6)) { c = 7; f = .75; } if (el(m, v, 4.2, -33.3, .9)) { c = 4; f = 1.3; }
+      if (el(u, v, 0, -27, 3, 2.3)) { c = 7; f = .8; } if (el(u, v, 0, -23.8, 2, 2)) { c = 3; f = 1.25; } }
+    if (Math.abs(v + 19.5 - u * u / 45) < 2.2 && m < 10) { c = 6; f = 1.05; } };
+  dog(108, 75, .8, 1); dog(80, 87, 1.02, 1);
+  return [c, f]; } },
+  girassol: { name: 'Girassol', pal: [null, [96, 184, 244], [255, 214, 30], [118, 66, 40], [44, 146, 54], [214, 40, 44], [250, 246, 236], [244, 128, 24]], paint(x, y) {
+  let c = 1, f = .82 + y / 200;
+  for (const [a, b, k] of [[13, 12, .9], [61, 8, .7], [108, 14, .85]]) if (cloud(x, y, a, b, k)) { c = 6; f = 1.1 - Math.max(0, y - b + 2) * .04; }
+  if (y > 40 + 4 * Math.sin(x / 17 + 1)) { c = 4; f = 1.12 - (y - 36) * .012; }
+  if (y > 49 + 2 * Math.sin(x / 23)) { c = 7; const u = (x - 60) / (y - 40); f = 1.05 + (Math.sin(u * 14) > .2 ? .14 : -.1); }
+  if (box(x, y, 67, 24, 78, 50) || el(x, y, 72.5, 24, 5.5)) { c = 6; const t = (x - 72.5) / 5.5; f = 1.05 - .22 * (t + 1) * .8 - (y % 6 < 1 ? .14 : 0); if (y < 24) { c = 5; f = ball(x, y, 72.5, 24, 5.5) + .1; } }
+  if (poly(x, y, 36, 52, 36, 34, 42, 25, 51, 20, 60, 25, 66, 34, 66, 52)) { c = 5; f = 1.06 - (x - 36) * .006 - (x % 4 < .8 ? .15 : 0); }
+  if (seg(x, y, 34, 34, 42, 24) < 1.5 || seg(x, y, 42, 24, 51, 19) < 1.5 || seg(x, y, 51, 19, 60, 24) < 1.5 || seg(x, y, 60, 24, 68, 34) < 1.5) { c = 6; f = 1.06; }
+  if (box(x, y, 44, 37, 58, 52)) { c = 6; f = 1; if (box(x, y, 45.5, 38.5, 56.5, 52) && Math.abs(Math.abs(x - 51) - Math.abs(y - 45) * .8) > 1) { c = 5; f = .78; } }
+  if (el(x, y, 51, 29, 3.5)) { c = 6; f = 1; if (el(x, y, 51, 29, 2.2)) { c = 3; f = .8; } }
+  if (y > 55 && y < 58 && x % 1 >= 0 || y > 51 && y < 62 && (x + 3) % 10 < 2) { c = 6; f = y > 57 ? .8 : 1.05; }
+  if (y > 74 + 2 * Math.sin(x / 7)) { c = 4; f = .82 + .22 * Math.sin(x * 1.7 + y * .6) * Math.sin(y * .9 - x * .5); }
+  for (const [a, b, r, p] of [[8, 66, .6, 0], [112, 65, .6, 2], [44, 70, .65, 1], [76, 71, .65, 3], [22, 35, 1.05, .5], [98, 33, 1.1, 0], [60, 63, .9, 1.5]]) {
+    const X = x - a, Y = y - b;
+    if (seg(x, y, a, b, a + 1.5, 92) < 1.5 * r + .5) { c = 4; f = X < .8 ? 1.12 : .72; }
+    for (const s of [-1, 1]) { const U = X * s - 1, V = y - (b + 25 * r + s * 3), u = (U * .87 - V * .5) / r, v = (U * .5 + V * .87) / r;
+      if (el(u, v, 9, 0, 9.5, 5)) { c = 4; f = (v < 0 ? 1.18 : .86) - (Math.abs(v) < .6 ? .28 : 0); } }
+    const d = Math.hypot(X, Y) / r, t = Math.atan2(Y, X) + p;
+    const w = Math.abs(Math.sin(t * 7)), z = Math.abs(Math.cos(t * 7));
+    if (d < 13 + 5 * z) { c = 7; f = .8 + .3 * z - (d > 16 ? .06 : 0); }
+    if (d < 11.5 + 6 * w) { c = 2; f = .86 + .26 * w - (Y > 0 ? .08 : 0) + (d > 14 ? .06 : 0); }
+    if (d < 8.6) { c = 7; f = .8; }
+    if (d < 7.4) { c = 3; const q = Math.sin((X + Y) / r * 2.1) * Math.sin((X - Y) / r * 2.1); f = 1.05 - (X + Y) / r * .025 + (q > .25 ? .22 : q < -.25 ? -.2 : 0); } }
+  return [c, f]; } },
+  coelho: { name: 'Coelho', pal: [null, [96, 184, 238], [250, 244, 234], [244, 98, 150], [255, 206, 40], [86, 174, 54], [140, 80, 200], [180, 104, 48]], paint(x, y) {
+  const m = Math.abs(x - 60);
+  let c = 1, f = .88 + y / 230; if (cloud(x, y, 20, 13, .8) || cloud(x, y, 101, 11, .7)) { c = 2; f = 1.08; }
+  if (el(x, y, 108, 29, 8)) { c = 4; f = ball(x, y, 108, 29, 8, 8) + .1; }
+  if (y > 40 + 3.5 * Math.abs(Math.sin(x / 9))) { c = 5; f = .72 + .12 * Math.sin(x * .9) * Math.sin(y * 1.1); }
+  if (y > 34 && y < 58 && (x < 36 || x > 84)) { const p = (x + 3) % 9; if (Math.abs(p - 4.5) < 2.4 && y > 36 + Math.abs(p - 4.5) * 1.5 || y > 44 && y < 47.5) { c = 7; f = (p < 4.5 ? 1.2 : .98) + .06 * Math.sin(y * 1.4 + x); } }
+  if (y > 57 + 2 * Math.sin(x / 11)) { c = 5; f = 1.18 - (y - 57) * .009 + (Math.sin(x * 2.1 + Math.sin(y * 1.3) * 2) > .6 ? -.17 : 0); }
+  for (const [a, b, r, k] of [[9, 53, 6.5, 3], [25, 61, 4.5, 6], [95, 61, 4.5, 3], [111, 52, 6.5, 6], [13, 68, 3.5, 4], [108, 66, 3.5, 4]]) { const d = Math.hypot(x - a, y - b), t = Math.atan2(y - b, x - a); if (d < r * (.78 + .24 * Math.cos(t * 6))) { c = k; f = 1.2 - d / r * .3; } if (d < r * .3) { c = k == 4 ? 7 : 4; f = 1.15; } }
+  for (const s of [-1, 1]) { const u = (x - 60 - s * 11) * .97 - (y - 17) * s * .24, v = (y - 17) * .97 + (x - 60 - s * 11) * s * .24, q = (u / 8) ** 2 + (v / 18) ** 2; if (q < 1) { c = 2; f = 1.14 - q * .28; if ((u / 3.8) ** 2 + ((v - 1) / 13) ** 2 < 1) { c = 3; f = 1.14 - v * .008; } } }
+  if (el(x, y, 60, 66, 23, 20)) { c = 2; f = ball(x, y, 60, 62, 28, 27) + .04; }
+  if (el(x, y, 60, 43, 22, 18)) { c = 2; f = ball(x, y, 60, 42, 30, 26) + .06; }
+  if (el(m, y, 9, 40, 4, 5)) { c = 7; f = .66; } if (el(x, y, 49.8, 38, 1.5) || el(x, y, 67.8, 38, 1.5)) { c = 2; f = 1.3; } if (el(m, y, 15, 48, 4.5, 3)) { c = 3; f = 1.14; }
+  if (el(m, y, 4, 50, 5.5, 4.2)) { c = 2; f = 1.22; } if (poly(x, y, 56, 44, 64, 44, 60, 49)) { c = 3; f = 1; } if (seg(x, y, 60, 48, 60, 52) < .8 || y > 51.5 && Math.abs(Math.hypot(m - 3, y - 51) - 3) < .8) { c = 7; f = .8; }
+  if (box(m, y, 0, 54, 2.8, 58)) { c = 2; f = 1.3; }
+  if (poly(m, y, 0, 61, 13, 56, 14, 67)) { c = 6; f = 1.18 - (y - 56) * .03; } if (el(m, y, 0, 61.5, 3.4)) { c = 6; f = .8; }
+  if (el(m, y, 19, 84, 11, 6)) { c = 2; f = ball(m, y, 19, 82, 13, 9) + .08; }
+  const egg = (a, b, r, k, k2, st, t = 0) => { const X = (x - a) * Math.cos(t) + (y - b) * Math.sin(t), Y = (y - b) * Math.cos(t) - (x - a) * Math.sin(t), w = r * (1 + .14 * Y / (r * 1.3)), q = (X / w) ** 2 + (Y / (r * 1.32)) ** 2; if (q >= 1.18) return; if (q >= 1) { c = 7; f = .7; return; } c = k; const s = Y / r; if (st == 0 ? Math.abs(s - .1 - .28 * Math.abs((X / r * 2.2 + 8) % 2 - 1)) < .26 : st == 1 ? Math.hypot((X / r * 1.9 + 9 + (Math.floor(Y / r * 1.9 + 9) % 2) / 2) % 1 - .5, (Y / r * 1.9 + 9) % 1 - .5) < .31 : Math.abs(s) < .2 || Math.abs(Math.abs(s) - .65) < .14) c = k2; f = 1.16 - q * .34; if (((X + r * .4) ** 2 + (Y + r * .65) ** 2) < r * r * .05) f = 1.3; };
+  egg(60, 74, 9.5, 4, 3, 0);
+  for (const s of [-1, 1]) if (el(x, y, 60 + s * 12, 74, 6, 4.8)) { c = 2; f = ball(x, y, 60 + s * 12, 73, 8, 7) + .12; }
+  egg(12, 79, 7.5, 3, 2, 2, -.25); egg(28, 78, 6.5, 6, 4, 1, .15); egg(93, 77, 7, 1, 2, 0, -.2); egg(108, 80, 7.5, 6, 3, 2, .3);
+  if (y > 85 + 2 * Math.abs(Math.sin(x * .7)) - 1 || y > 82 && Math.sin(x * 1.9) > .75 && m > 30) { c = 5; f = .86 + (x % 3 < 1.5 ? .2 : 0); }
+  return [c, f]; } },
+  aviao: { name: 'Avião', pal: [null, [104, 196, 244], [250, 249, 244], [222, 44, 52], [70, 160, 68], [254, 204, 52], [176, 98, 50], [132, 86, 190]], paint(x, y) {
+    let c = 1, f = .84 + y / 240; if (Math.hypot(x - 45, y - 11) < 12) f = 1.14; if (el(x, y, 45, 11, 7.5)) { c = 5; f = ball(x, y, 45, 11, 7.5) + .08; }
+    for (const [a, b, k] of [[16, 13, .9], [70, 9, .6], [110, 14, .85], [10, 43, .7]]) if (cloud(x, y, a, b, k)) { c = 2; f = 1.1 - Math.max(0, y - b + 3) * .035; }
+    const H = 52 + 2.5 * Math.sin(x / 13); if (y > H - 5 - 2 * Math.sin(x / 7 + 2)) { c = 7; f = 1.12 - (y - H + 6) * .025; }
+    if (y > H) { const d = y - H, v = 90 / (d + 13), u = (x - 62) / (d + 20) * 3.3 + .25 * Math.sin(v * 2), j = Math.floor(v), i = Math.floor(u), k = (((i * 2 + j * 3) % 5) + 5) % 5; c = [4, 5, 6, 7, 4][k]; f = 1.04 + .07 * ((i + j) & 1);
+      if (Math.sin((k % 2 ? u * 25 : v * 25)) > .35) f -= .17; if (u - i < .07 || v - j < .09) { c = 4; f = .68; } }
+    const R = 92 - (y - 52) * 1.7 + 9 * Math.sin(y / 5); if (y > H && Math.abs(x - R) < 1 + (y - H) * .09) { c = 1; f = 1.08 + .18 * Math.sin(y * 1.6 + x * .3); }
+    for (const [a, b, r] of [[8, 66, 4], [14, 68, 3.3], [3, 70, 3.8], [106, 80, 6], [115, 77, 5], [98, 85, 4.5], [83, 58, 2.4], [87, 59, 2]]) { if (el(x, y, a + 2, b + r * .8, r, r * .4)) { c = 4; f = .62; } if (el(x, y, a, b, r)) { c = 4; f = ball(x, y, a, b, r) - .04; } }
+    if (box(x, y, 23, 75, 39, 85)) { c = 2; f = x < 31 ? 1.08 : .9; if (box(x, y, 26, 79, 29, 85) || box(x, y, 33, 78, 36, 81)) { c = 6; f = .72; } } if (poly(x, y, 20, 76, 27, 68, 36, 68, 42, 76)) { c = 3; f = y % 3 < 1 ? .78 : 1.02; }
+    if (el(x, y, 62, 80, 17, 3.5)) f *= .72;
+    for (const a of [2, 9, 16]) if (seg(x, y, a, 30 + a % 7, a + 13, 30 + a % 7) < .7) { c = 2; f = 1.05; }
+    if (poly(x, y, 60, 29, 76, 29, 71, 8, 63, 8)) { c = 3; f = .74; if (y < 12) c = 5; }
+    if (poly(x, y, 29, 29, 23, 9, 33, 9, 45, 28)) { c = 3; f = 1.14 - (x - 23) * .012; if (y > 14 && y < 19) { c = 5; f = 1.08; } }
+    const t = (x - 26) / 74, top = 24 + 5 * (1 - Math.min(1, t * 2)), bot = 33 + 10 * Math.min(1, t * 1.8); if (el(x, y, 89, 33.5, 12, 10) && x >= 89 || x >= 26 && x < 89 && y > top && y < bot) { c = 3; f = 1.24 - (y - 23) * .024; if (y > 35 && y < 38) { c = 2; f = 1.08; } if (y >= 38) f += .04; }
+    for (const a of [50, 61]) if (el(x, y, a, 30, 3.7)) { c = 2; f = .9; if (el(x, y, a, 30, 2.5)) { c = 1; f = x + y < a + 29 ? 1.3 : .78; } }
+    if (poly(x, y, 70, 27, 74, 23, 83, 23.5, 86, 30, 70, 30)) { c = 1; f = x - y > 52 && x - y < 56 ? 1.3 : .8; }
+    if (poly(x, y, 24, 31, 38, 30, 37, 35, 26, 35)) { c = 5; f = 1.05; }
+    if (poly(x, y, 58, 36, 82, 36, 62, 61, 47, 61)) { c = 5; f = 1.14 - (y - 36) * .012; if (y > 55) { c = 3; f = .96; } if (Math.abs(y - 37.5) < 1.2) f = .72; }
+    if (el(x, y, 101, 33, 3.2)) { c = 5; f = ball(x, y, 101, 33, 3.2) + .05; } if (el(x, y, 104, 33, 1.8, 15)) { c = 2; f = Math.abs(y - 33) > 11 ? .72 : 1.2; }
+    return [c, f]; } },
+  pavao: { name: 'Pavão', pal: [null, [255, 186, 128], [34, 150, 70], [32, 62, 190], [36, 200, 206], [252, 208, 40], [96, 34, 112], [224, 58, 112]], paint(x, y) {
+  let c = 1, f = 1.14 - y / 260 + (cloud(x, y, 9, 10, .55) || cloud(x, y, 112, 12, .5) ? .12 : 0);
+  if (y > 70 + 2 * Math.sin(x / 13)) { c = 6; f = 1.04 - (y - 70) * .012 + .12 * Math.sin(x / 3 + Math.sin(y / 2) * 2); }
+  const X = x - 60, Y = y - 60, d = Math.hypot(X / 1.04, Y), a = Math.atan2(Y, X);
+  const sc = (n, o) => Math.abs(Math.sin((a + o) * n));
+  if (d < 52 + 5 * sc(8.5, 0) && Y < 14 - Math.abs(X) * .04) { c = 2; f = .9 + .22 * Math.sin(a * 60) * Math.sin(d * .5) + (d > 52 ? .12 : 0);
+    if (d < 34 + 3 * sc(7, .22)) { c = 4; f = .9 + .2 * Math.sin(a * 52 + d * .6); }
+    if (d < 23 + 2 * sc(9, 0)) { c = 2; f = .82 + .18 * Math.sin(a * 40 - d); } }
+  const eye = (r, n, o, s) => { for (let i = 0; i < n; i++) { const t = Math.PI + o + i * (Math.PI - 2 * o) / (n - 1), u = X / 1.04 - r * Math.cos(t), v = Y - r * Math.sin(t);
+    const p = (u * Math.cos(t) + v * Math.sin(t)) / s, q = (v * Math.cos(t) - u * Math.sin(t)) / s;
+    if (el(p, q, 0, 0, 7, 5.6)) { c = 5; f = 1.1 - q * .03; if (el(p, q, -.4, 0, 5, 4)) { c = 4; f = 1.08; } if (el(p, q, -1, 0, 3.4, 2.9)) { c = 3; f = .92; if (el(p, q, -1.6, 0, 1.4)) { c = 6; f = .8; } } } } };
+  eye(47, 11, -.12, 1); eye(29, 7, .02, .82);
+  for (const k of [-1, 1]) if (seg(x, y, 60 + k * 5, 72, 60 + k * 6, 83) < 1.3 || seg(x, y, 60 + k * 6, 83, 60 + k * 11, 84) < 1.1 || seg(x, y, 60 + k * 6, 83, 60 + k * 3, 85) < 1) { c = 5; f = .9; }
+  const m = Math.abs(X);
+  if (el(X, y, 0, 63, 14.5, 14) || poly(X, y, -5, 36, 5, 36, 9, 58, -9, 58)) { c = 3; f = ball(X, y, -4, 55, 20, 26) + .08; }
+  if (el(m, y, 11, 63, 6, 10)) { c = 4; f = .96 - (y % 4 < 1.3 ? .22 : 0) - (m - 11) * .02; if (y > 67) { c = 2; f = 1.02 - (m % 3 < 1 ? .2 : 0); } }
+  for (const [u, v] of [[-7.5, 22], [0, 20], [7.5, 22]]) { if (seg(X, y, u * .25, 28, u, v) < .8) { c = 6; f = .9; } if (el(X, y, u, v, 3)) { c = 5; f = 1.14; } if (el(X, y, u, v, 1.6)) { c = 3; f = 1; } }
+  if (el(X, y, 0, 34, 9, 9)) { c = 3; f = ball(X, y, -3, 30, 13, 13) + .1; }
+  if (el(m, y, 4.6, 32.5, 4, 3.2)) { c = 1; f = 1.3; } if (el(m, y, 4.2, 32.8, 2, 2.3)) { c = 6; f = .65; } if (el(X, y, -5, 31.8, .8) || el(X, y, 3.4, 31.8, .8)) { c = 1; f = 1.3; }
+  if (poly(X, y, -3.6, 36, 3.6, 36, 0, 45)) { c = 5; f = X < 0 ? 1.18 : .86; }
+  for (const [u, v, r] of [[8, 79, 7], [23, 85, 6], [37, 80, 4.5], [83, 81, 4.5], [97, 85, 6], [112, 78, 7.5]]) { const U = x - u, V = y - v, t = Math.atan2(V, U); if (Math.hypot(U, V) < r * (.75 + .35 * Math.abs(Math.sin(t * 2.5)))) { c = 7; f = 1.12 - V * .03; } if (el(U, V, 0, 0, r * .3)) { c = 5; f = 1.2; } }
+  return [c, f]; } },
+  cidade: ((a) => ({ ...a, paint(x, y) { const [c, f] = a.paint(x, y); return [c === 5 ? 6 : c, f]; } }))(((a) => ({ ...a, paint(x, y) { const [c, f] = a.paint(x, y); return [c === 7 ? 3 : c, f]; } }))({ name: 'Cidade', pal: [null, [34, 44, 116], [142, 62, 170], [255, 206, 58], [240, 60, 120], [50, 204, 214], [250, 242, 226], [250, 126, 40]], paint(x, y) {
+  let c = 1, f = .72 + y / 190; if (y + 4 * Math.sin(x / 15) > 36) { c = 2; f = .66 + (y - 34) / 70; }
+  for (const [a, b] of [[7, 8], [24, 17], [38, 5], [13, 31], [99, 34], [115, 6], [84, 3], [34, 24]]) if (Math.abs(x - a) + Math.abs(y - b) < 2.3) { c = 6; f = 1.2; }
+  const md = Math.hypot(x - 17, y - 15); if (md < 14) f += .1; if (md < 9.5) { c = 6; f = ball(x, y, 17, 15, 9.5) + .12; if (el(x, y, 14, 13, 2.2) || el(x, y, 20, 18, 1.8) || el(x, y, 19, 10, 1.2)) f -= .17; }
+  for (const [a, w, t, col] of [[0, 13, 43, 1], [13, 11, 56, 2], [24, 14, 36, 1], [38, 10, 58, 4], [92, 12, 46, 1], [104, 17, 39, 2]]) if (x >= a && x < a + w && y >= t && y < 74) { c = col; const u = (x - a) / w; f = col === 1 ? 1.12 - u * .4 : 1.02 - u * .34; if (y < t + 2) f += .2;
+    const i = Math.floor((x - a - 1.5) / 4), j = Math.floor((y - t - 4) / 6); if (x - a > 1.5 && (x - a - 1.5) % 4 < 2.5 && y - t > 4 && (y - t - 4) % 6 < 3.4 && x < a + w - 1) { const h = (i * 7 + j * 5 + a) % 6; if (h < 4) { c = h === 1 ? 7 : h === 2 && col !== 4 ? 5 : 3; f = 1.12; } else f = .66; } }
+  if (box(x, y, 29.5, 27, 32.5, 36)) { c = 1; f = 1.1; } if (el(x, y, 31, 26.5, 2.2)) { c = 4; f = 1.2; }
+  const X = x - 68, Y = y - 35, r = Math.hypot(X, Y), an = Math.atan2(Y, X);
+  if (poly(x, y, 66, 35, 70, 35, 87, 74, 80, 74, 68, 41, 56, 74, 49, 74)) { c = 6; f = 1.04 - (x - 49) * .006; }
+  if (r < 29) { const s = Math.abs(Math.sin(an * 6)) * r; if (s < 5.4 && r > 5) { c = 5; f = .9 + r / 90; } if (Math.abs(r - 18) < 1.2) { c = 3; f = 1.08; } }
+  if (Math.abs(r - 29) < 2.4) { c = 4; f = 1.06 - (X + Y) / 160; if (Math.abs(Math.sin(an * 18)) < .4) { c = 3; f = 1.25; } }
+  for (let k = 0; k < 12; k++) { const t = k * Math.PI / 6 + .26, a = 68 + 30 * Math.cos(t), b = 35 + 30 * Math.sin(t) + 2.5; if (el(x, y, a, b, 4.7, 4.5)) { c = [3, 7, 6, 4][k % 4]; f = ball(x, y, a, b, 4.7) + .1; if (Math.abs(y - b) < 1.3 && Math.abs(x - a) < 3.2) { c = 1; f = 1; } if (y < b - 2.6) { c = 7; f = 1.15; if (k % 4 === 1) c = 3; } } }
+  if (r < 6.5) { c = 7; f = ball(x, y, 68, 35, 6.5) + .12; if (r < 2.4) { c = 6; f = 1.2; } }
+  for (const [a, b, col] of [[5, 70, 7], [52, 71, 2], [86, 71, 7], [113, 70, 4]]) if (el(x, y, a, b, 8, 6) && y < 74) { c = col; f = 1.1 - (y - b + 4) * .045 - (Math.abs(x - a) % 4 < 1.2 ? .2 : 0); }
+  if (y >= 73 && y < 77) { c = 6; f = y < 74.5 ? 1.05 : .72; if (x % 14 < 1.6) f = .62; }
+  if (y >= 77) { c = 1; f = 1.08 - (y - 77) * .025 + .14 * Math.sin(y * 1.8 + x / 7);
+    for (const [a, w, col] of [[7, 4, 3], [20, 3, 7], [43, 4, 4], [57, 5, 5], [68, 3, 3], [79, 5, 5], [98, 3, 3], [112, 4, 4]]) if (Math.abs(x - a + 1.6 * Math.sin(y * 1.3)) < w - (y - 77) * .14 && Math.sin(y * 2.1 + a) > -.45) { c = col; f = 1.14 - (y - 77) * .02; }
+    if (Math.sin(x / 5 + y * 1.9) * Math.sin(x / 13 - y * .8) > .6) { c = 2; f = 1.12; } }
+  return [c, f]; } })),
+  fenix: ((a) => ({ ...a, paint(x, y) { const [c, f] = a.paint(x, y); return [c === 6 ? 5 : c, f]; } }))({ name: 'Fênix', pal: [null, [52,40,128], [182,52,148], [224,32,40], [252,128,16], [255,218,48], [255,248,228], [50,20,40]], paint(x, y) {
+    const u = Math.abs(x - 60), w = Math.sin(x * .09 + Math.sin(y * .13) * 2) * 4; let c = y + w < 42 ? 1 : 2, f = c == 1 ? .78 + y / 140 : .8 + (y - 42) / 130;
+    for (const [a, b] of [[9, 9], [23, 34], [112, 40], [104, 8], [44, 6], [79, 5], [6, 52]]) if (Math.abs(x - a) + Math.abs(y - b) < 2.6) { c = 6; f = 1.15; }
+    const d = Math.hypot(x - 60, y - 30); if (d < 23) { c = d < 16 ? 5 : 4; f = d < 16 ? 1.16 - d * .008 : 1.08; } if (d >= 23 && d < 34 && Math.cos(Math.atan2(y - 30, x - 60) * 18) > .8) { c = 4; f = .96; }
+    const feather = (p, ax, ay, bx, by, r) => { const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((p - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy))), e = Math.hypot(p - ax - t * dx, y - ay - t * dy), R = r * (1 - t * t * .85) * (.6 + Math.min(t, .4));
+        if (e < R + .9) { c = 7; f = 1; } if (e < R) { c = t > .66 ? 3 : t > .34 ? 4 : 5; f = 1.14 - e / R * .24; if (e < .55 && t < .9) { c = t > .66 ? 4 : t > .34 ? 5 : 6; f = 1.08; } } };
+    for (const g of [[20, 26, 58, 2, 5.5], [24, 32, 59, 15, 5.5], [24, 37, 56, 28, 5.5], [21, 42, 50, 40, 5.5], [17, 46, 40, 50, 5]]) feather(u, ...g);
+    for (const g of [[10, 24, 42, 2, 5.5], [15, 30, 46, 11, 5.5], [15, 36, 42, 23, 5], [12, 41, 35, 35, 5], [8, 45, 27, 45, 4.5]]) feather(u, ...g);
+    if (poly(u, y, 7, 50, 11, 37, 20, 25, 33, 12, 47, 3, 39, 19, 30, 34, 18, 45)) { const row = Math.floor((y + u * .75) / 7), v = (y + u * .75) % 7, h = ((u - y * .75 + row * 3.5) % 7 + 7) % 7 - 3.5, s = v + h * h * .22; c = s < 3.3 ? 6 : s < 4.6 ? 5 : s < 5.6 ? 4 : 3; f = 1.1 - s * .025; }
+    { const e = Math.min(seg(u, y, 7, 50, 11, 37), seg(u, y, 11, 37, 20, 25), seg(u, y, 20, 25, 33, 12), seg(u, y, 33, 12, 47, 3)); if (e < 2.8) { c = 7; f = 1; } if (e < 1.9) { c = 3; f = 1.2 - e * .1; } }
+    const G = 80 - Math.abs(Math.sin(x * .14 + 1)) * 5 + (u < 30 ? 4 : 0);
+    for (let i = 0; i < 13; i++) { const a = 3 + i * 9.6, h = 9 + (i * 7 % 5) * 2.2, t = (G + 3 - y) / h; if (Math.abs(x - 60) > 27 && t > 0 && t < 1 && Math.abs(x - a - Math.sin(t * 4 + i) * 2.5) < 4.6 * (1 - t)) { c = t < .35 ? 5 : t < .65 ? 4 : 3; f = 1.1; } }
+    if (y > G) { c = 7; f = 1.02 + Math.sin(x * .55 + Math.sin(y * .5) * 2) * Math.sin(y * .8 + x * .13) * .24; if (y - G < 1.4) { c = 4; f = .9; } if (Math.sin(x * 1.7 + y * .9) * Math.sin(y * 1.6 - x * .7) > .86) { c = 5; f = 1; } }
+    for (const [k, len, ph] of [[-2, 21, 1], [2, 21, 4], [-1, 27, 2.5], [1, 27, 5.6], [0, 30, 0]]) { const t = (y - 54) / len; if (t > 0 && t < 1) { const m = 60 + k * 17 * t + Math.sin(t * 6 + ph) * 3 * (k ? 1 : .6), e = Math.abs(x - m), r = 1.5 + t * 1.8; if (e < r + .9) { c = 7; f = 1; } if (e < r) { c = t < .3 ? 5 : t < .66 ? 4 : 3; f = 1.15 - e / r * .25; } }
+        const a = 60 + k * 17 + Math.sin(6 + ph) * 3 * (k ? 1 : .6), b = 53 + len; if (el(x, y, a, b, 5.4, 6.4)) { c = 7; f = 1; } if (el(x, y, a, b, 4.5, 5.5)) { c = 3; f = 1.12; } if (el(x, y, a, b, 3, 3.8)) { c = 5; f = 1.14; } if (el(x, y, a, b + .5, 1.5, 2)) { c = 1; f = 1.2; } }
+    const neck = seg(x, y, 60, 46, 58, 27) < 4.6, head = el(x, y, 60, 24, 7.5, 7), body = el(x, y, 60, 49, 9.5, 14);
+    for (const [a, b, r] of [[47, 8, 2.4], [56, 4, 2.6], [66, 8, 2.2]]) { if (seg(x, y, 61, 20, a, b) < 2.1) { c = 7; f = 1; } if (seg(x, y, 61, 20, a, b) < 1.2) { c = 4; f = 1.15; } if (el(x, y, a, b, r + .8)) { c = 7; f = 1; } if (el(x, y, a, b, r)) { c = 5; f = 1.2; } }
+    if (el(x, y, 60, 24, 8.5, 8) || el(x, y, 60, 49, 10.5, 15) || seg(x, y, 60, 46, 58, 27) < 5.6) { c = 7; f = 1; }
+    if (body || neck || head) { c = 4; f = head ? ball(x, y, 61, 24, 11, 10) + .08 : ball(x, y, 60, 47, 14, 19) + .08; const q = el(x, y, 60, 52, 6, 10); if (q) { c = 6; f = 1.1 - ((y + Math.abs(x - 60) * .7) % 4 < 1.1 ? .24 : 0); } if (head && y < 22) { c = 3; f = 1.12; } }
+    if (poly(x, y, 54, 22, 43, 27, 47, 28, 46, 33, 55, 28)) { c = 6; f = x < 48 ? .84 : 1.05; if (seg(x, y, 44, 27, 54, 26) < .8 || seg(x, y, 43, 27, 54, 21) < .8 || seg(x, y, 43, 27, 46, 33) < .8 || seg(x, y, 46, 33, 55, 28) < .8) { c = 7; f = 1.1; } }
+    if (el(x, y, 58, 23, 3.2, 3)) { c = 6; f = 1.2; } if (el(x, y, 57.4, 23.3, 1.8, 2)) { c = 7; f = .7; } if (el(x, y, 58, 22.5, .9)) { c = 6; f = 1.3; }
+    return [c, f]; } }),
 };
 const LEVELS = [
   { key: 'maca', cars: '12471127102283222421133632224311740115511243131543' },
@@ -383,6 +1270,46 @@ const LEVELS = [
   { key: 'foguete', cars: '7308311a7112203110521102031a5251781412621211013b3011483112131181112503119621314232a2211413113621182111851216111347113220317612162113320214636184121420316521273121742714401253271630' },
   { key: 'tucano', cars: '1197212a626203011a207270112b20234816136212951117715291013252133032321343132722221281011573113201276122610128412134011751615201246323422327222155331543' },
   { key: 'borboleta', cars: '13b30712624387163012128617260113a103348131362315101213232220639222161023471238104340013310222534272023461126532153312443' },
+  { key: 'coruja', cars: '53781531006301072911721736170013b3052483121631181013a22311402192051940333004347312413135613322041342214522342142832225531343361541' },
+  { key: 'tartaruga', cars: '730134127313a004220313b42530306328311772139001350371223131302286211a4243413229401247332263622323342312561123301382042433127321245312441' },
+  { key: 'castelo', cars: '738712388143042510335311363b3272262334014248153a32331425167113821635132136313220329425183131741535633332023423334511253142443' },
+  { key: 'sorvete', cars: '2250122b3222a522277113581711307191062a20224001351153373232207226312930135631332241523414421382241553337221243121541' },
+  { key: 'trem', cars: '420326310371b325121332173729625202372601537114358373a42631305250021263224101392032471122323161012463338321232211442137322253241632' },
+  { key: 'farol', cars: '22b20738716221333173230304338363401226111312213a22313633151012571322321392053830333206165213422537201163013530' },
+  { key: 'girafa', cars: '5181142a62522003202053b30214007195242383736015177213a2012500333732171013122233003323041932128524282262463126101235322422137326153041642' },
+  { key: 'bolo', cars: '619513307361910330202318373871733016358311410328611306333120132102351123831134711274113310335231346313253726511343161541' },
+  { key: 'astronauta', cars: '3250343a102248113122728001131051841129101347322851634131323072761233631342151731123303174071432215312155351543' },
+  { key: 'joaninha', cars: '3270123b2032032229615240122583421305327323a20123103226343671128101392272423122324143051563228426134213722624517153131541' },
+  { key: 'sapo', cars: '13483222003350341a202271121a422216313120419524147321673624113292212230217211332223463315211383032422116534253311541' },
+  { key: 'pinguim', cars: '52881111732370152b425200343083711137202241b205287161811424016112352583428616214213a204176233300634111337143232139222382031342324636142341430125512253111541' },
+  { key: 'dino', cars: '5230371310737715306333481237113186132a221213042411133731322053920223326244213822225631342112732124332155361541' },
+  { key: 'cogumelo', cars: '5117372030526016220052b4232771225814216352a32438216240033120733734223243511239321331031621218402356132730134304352012632' },
+  { key: 'leao', cars: '722837310341a52720324250122711425833313223952522524372132941134716331122222128315145242840315231333021563325534343333443' },
+  { key: 'polvo', cars: '62203330322226242a00235015301311910735816377122140129312351111940127611172113220133732242313363228303134323333127303155341541' },
+  { key: 'panda', cars: '6301333b32434812216371700431733312243a3232411217627157121420439322222273832433221352112442317402363232530' },
+  { key: 'moinho', cars: '51910721735302243110334835241371710319315215311232134712285112761638001184141742133612332112432615511253311543' },
+  { key: 'raposa', cars: '730135196163203223622213223611421233225243a206141022462635731392023820512303151013561316205233223720624324153211640' },
+  { key: 'abacaxi', cars: '51a62730035201023801510533296253b3262711717712217362481124014212013a20233113247313922332201226313521413304255113561735311342213543' },
+  { key: 'dragao', cars: '3304233b422238153403727114312253a32112521331121373439325321011721116621236312842633213134232742624513343361543' },
+  { key: 'vulcao', cars: '731525296153b2221032324625187262503528003311033213422521266213a2021562627621222011613124231392073832414301272013332715331345121541' },
+  { key: 'sereia', cars: '2380113052622836293162200230107340362142337112386132581412632272133571138417146212413512437313342253137511256313321515511353143441' },
+  { key: 'cavalo', cars: '235017211322871233833386162a32411502337331223135113323213920437525241013363138221172032332115315155313441' },
+  { key: 'piramide', cars: '430033147252183538114378163022312103131033b304161151362437715340323a201312042562614134323232721139302283241662514521233223732424221362262532' },
+  { key: 'robo', cars: '73a52338117303013b3213381634015213071a3212821133132357151362132305171013932717315332212840324211346112431217421245131541' },
+  { key: 'unicornio', cars: '63a0021303213107302023b30435831250121a402312013163629107137371573239424341171721132207142073832415631233221442437307362212532' },
+  { key: 'pirata', cars: '2291122b621305221701237813301063b2251163533812192141962633011171142273122133312232a421257361513132223172172930123633233211752333231383261551125317243211543' },
+  { key: 'baleia', cars: '61601310636177263383429623371112213312637320123a22331204186243922515131337112230118201162132320613531346321421317515163111741214307164232530' },
+  { key: 'melancia', cars: '41772533016121322a4261362317114212362952231307282131511224734185242731322304233232521327411346113410115331345161543' },
+  { key: 'abelha', cars: '624012187263381122105214243a221281013313322427347323932115521165232842723301342343430315337373211541' },
+  { key: 'elefante', cars: '43100429214338152b3222a5263301318112214221a302325223930117216347112411112305133323342138303332153732114402164012530' },
+  { key: 'coala', cars: '63483523002250323a32631201306322862139003241113373229425123351423117232134222830524631144212742234316164031542' },
+  { key: 'iglu', cars: '530134281173b3043032633017348142273418614312032a225132013571234132322043920322633382211663134235134312730224531243121541' },
+  { key: 'girassol', cars: '4210043020428117196243b22219212127372601228623338373a3223130616114322053473129302240061510722631165263822133201155213730224326153031630' },
+  { key: 'coelho', cars: '5190053a0023030330736211371a4151800234015338313120219514146271323426715376171821218417156213411232301234212521136317175121652124323164122530' },
+  { key: 'aviao', cars: '41a104300373b525296263032431831116341900525834127343b1073403128622131321920330235114313a3051153228001347331233119401134051511133632252132832134201373051541' },
+  { key: 'pavao', cars: '62b20614006281173032221135195243583621732250151862330232313043a3253473325111292221240428322152022621133632233213730515511342211541' },
+  { key: 'cidade', cars: '118112307313581612523350113a3042130634111257321821122202194233830233301342163463124314155313441' },
+  { key: 'fenix', cars: '7320353030713724126273603222133377121710238614313223a20134837151021571413202223033922416105135373820114204346351343527321263032532' },
 ];
 // grão = cor (3 bits) + luz (5 bits)
 const lightOf = v => .62 + (v >> 3) * .022;
@@ -418,8 +1345,8 @@ let COL = ART.peixe.pal;
 const css = (c, f = 1) => `rgb(${COL[c].map(v => Math.min(255, Math.round(v * f))).join(',')})`;
 const $ = id => document.getElementById(id), cv = $('cv'), ctx = cv.getContext('2d');
 // progresso guardado só neste aparelho
-const KEY = 'areia-em-transito-1'; let save = { done: [], cur: 0 };
-try { const q = JSON.parse(localStorage.getItem(KEY)); if (q && Array.isArray(q.done)) save = { done: q.done.filter(n => LEVELS[n]), cur: LEVELS[q.cur] ? q.cur : 0, marks: !!q.marks, quiet: !!q.quiet, nomusic: !!q.nomusic }; } catch (e) { /* começa do zero */ }
+const KEY = 'areia-em-transito-1'; let save = { done: [], cur: 0, vm: 100, ve: 100, stars: {} };
+try { const q = JSON.parse(localStorage.getItem(KEY)); if (q && Array.isArray(q.done)) save = { done: q.done.filter(n => LEVELS[n]), cur: LEVELS[q.cur] ? q.cur : 0, marks: !!q.marks, quiet: !!q.quiet, nomusic: !!q.nomusic || (!!q.quiet && q.vm === undefined), vm: q.vm >= 10 && q.vm <= 100 ? +q.vm : 100, ve: q.ve >= 10 && q.ve <= 100 ? +q.ve : 100, stars: Object.fromEntries(Object.entries(q.stars || {}).filter(([n, v]) => LEVELS[n] && [1, 2, 3].includes(v))) }; } catch (e) { /* começa do zero */ }
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* segue sem salvar */ } };
 const isOpen = n => n === 0 || save.done.includes(n) || save.done.includes(n - 1);
 if (!isOpen(save.cur)) save.cur = 0;
@@ -427,16 +1354,37 @@ let marks = !!save.marks, LEVEL = loadLevel(save.cur), tip = 0;
 const TIPS = ['Toque no veículo que está piscando.', 'Só recolhe a sua cor, na fileira de baixo.', 'A seta é a saída. Com outro na frente, não sai.', '5 na pista sem cor embaixo: você perde!'];
 function goTo(n) { stopPhoto(); save.cur = n; store(); LEVEL = loadLevel(n); $('levels').hidden = true; reset(); }
 const thumbs = {};
+function screen(id) {
+  for (const p of ['pMenu', 'pGrid', 'pSet', 'pHelp']) $(p).hidden = p !== id;
+  $('levels').hidden = false; $('levels').scrollTop = 0;
+}
+function showMenu() {
+  $('bPlay').textContent = LEVEL.n === undefined ? 'Continuar: sua foto' : LEVEL.n || save.done.length ? `Continuar: fase ${LEVEL.n + 1}` : 'Jogar';
+  const d = ART[LEVELS[LEVEL.n || 0].key], x = $('mArt').getContext('2d'), im = x.createImageData(GW, GH), pic = LEVEL.pic, pal = LEVEL.pal || d.pal;
+  for (let i = 0; i < pic.length; i++) { const q = pal[pic[i] & 7], l = lightOf(pic[i]); im.data.set([q[0] * l, q[1] * l, q[2] * l, 255], i * 4); } x.putImageData(im, 0, 0);
+  const n = Object.values(save.stars).reduce((a, v) => a + v, 0);
+  $('mStats').textContent = `${save.done.length} de ${LEVELS.length} fases · ★ ${n}`;
+  screen('pMenu'); $('bPlay').focus();
+}
+let drawing = 0;
 function showLevels() {
+  const wait = [], turn = ++drawing;
   $('grid').replaceChildren(...LEVELS.map((d, n) => {
     const b = document.createElement('button'), c = document.createElement('canvas'), t = document.createElement('span'), a = ART[d.key], ok = isOpen(n);
-    c.width = GW; c.height = GH; const x = c.getContext('2d'), im = x.createImageData(GW, GH), g = thumbs[d.key] = thumbs[d.key] || levelPic(d.key);
-    for (let i = 0; i < g.length; i++) { const q = a.pal[g[i] & 7], l = lightOf(g[i]); im.data.set(ok ? [q[0] * l, q[1] * l, q[2] * l, 255] : [150, 134, 112, 255], i * 4); }
-    x.putImageData(im, 0, 0); t.textContent = (n + 1) + '. ' + (ok ? a.name : 'Fechada'); 
-    if (save.done.includes(n)) { const e = document.createElement('small'); e.textContent = 'Concluída'; t.append(e); }
+    c.width = GW; c.height = GH; const x = c.getContext('2d');
+    x.fillStyle = 'rgb(150,134,112)'; x.fillRect(0, 0, GW, GH);
+    // a miniatura é desenhada depois, uma de cada vez, para a lista abrir na hora; fase fechada é só um quadro
+    if (ok) wait.push({ n, draw() { const g = thumbs[d.key] = thumbs[d.key] || levelPic(d.key), im = x.createImageData(GW, GH);
+      for (let i = 0; i < g.length; i++) { const q = a.pal[g[i] & 7], l = lightOf(g[i]); im.data.set([q[0] * l, q[1] * l, q[2] * l, 255], i * 4); } x.putImageData(im, 0, 0); } });
+    t.textContent = (n + 1) + '. ' + (ok ? a.name : 'Fechada');
+    if (save.done.includes(n)) { const q = save.stars[n], e = document.createElement(q ? 'em' : 'small'); e.textContent = q ? '★'.repeat(q) + '☆'.repeat(3 - q) : 'Concluída'; if (q) e.setAttribute('aria-label', `${q} de 3 estrelas`); t.append(e); }
     b.append(c, t); b.disabled = !ok; if (n === LEVEL.n) b.className = 'now'; b.onclick = () => goTo(n); return b;
   }));
-  $('levels').hidden = false; ($('grid').querySelector('.now') || $('grid').querySelector('button')).focus();
+  // primeiro as fases perto da atual, que é onde a lista abre
+  wait.sort((p, q) => Math.abs(p.n - (LEVEL.n || 0)) - Math.abs(q.n - (LEVEL.n || 0)));
+  const next = () => { if (turn !== drawing || $('levels').hidden || $('pGrid').hidden || !wait.length) return; wait.shift().draw(); setTimeout(next); };
+  setTimeout(next);
+  screen('pGrid'); ($('grid').querySelector('.now') || $('grid').querySelector('button')).focus();
 }
 let pct = 0, hints = 3, G, road, track, puffs = [], cars, occ, parts, total, left, over, stable, moves, scale = 1, hintId = -1, hintT = 0, sound = true, ac = null;
 
@@ -467,25 +1415,25 @@ function note(c, out, f, t, d, vol, type = 'sine', att = .005) {
   o.connect(a).connect(out); o.start(t); o.stop(t + d);
 }
 /*SOM-END*/
-let music = !save.nomusic, band = null, song = null, loading = false;
+let music = !save.nomusic, band = null, bandGain = null, song = null, loading = false;
 function audio() { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended' && !document.hidden) ac.resume(); return ac; }
 function beep(f, d = .09, type = 'sine', vol = .25) {
   if (!sound) return;
-  try { const c = audio(); note(c, c.destination, f, c.currentTime, d, vol, type); } catch (e) { /* sem som, o jogo segue */ }
+  try { const c = audio(); note(c, c.destination, f, c.currentTime, d, vol * save.ve / 100, type); } catch (e) { /* sem som, o jogo segue */ }
 }
 // A música vem dentro do jogo (MUSICA, no fim do arquivo): composição própria tocada com gravações de marimba,
 // harpa e chocalho em domínio público (CC0, Versilian Community Sample Library). Meio segundo de folga em cada ponta.
 const LOOP = 16 * 8 * 60 / 112 / 2;
 function playMusic() {
   try {
-    if (!sound || !music) { if (band) { band.stop(); band = null; } return; }
+    if (!music) { if (band) { band.stop(); band = null; } return; }
     if (document.hidden) return;
     const c = audio();
     if (!song) {
       if (loading) return; loading = true;
       c.decodeAudioData(Uint8Array.from(atob(MUSICA), x => x.charCodeAt(0)).buffer, b => { song = b; playMusic(); }, () => { /* sem música, o jogo segue */ });
     } else if (!band) {
-      const g = c.createGain(); g.gain.value = .55; g.connect(c.destination);
+      const g = bandGain = c.createGain(); g.gain.value = .55 * save.vm / 100; g.connect(c.destination);
       band = c.createBufferSource(); band.buffer = song; band.loop = true; band.loopStart = .5; band.loopEnd = .5 + LOOP; band.connect(g); band.start(0, .5);
     }
   } catch (e) { /* sem som, o jogo segue */ }
@@ -505,14 +1453,14 @@ function pour(on) {
       falling = { g: ac.createGain(), s: ac.createBufferSource() }; falling.g.gain.value = 0; falling.g.connect(ac.destination);
       falling.s.buffer = fallingBuf; falling.s.loop = true; falling.s.loopStart = .25; falling.s.loopEnd = 2.25; falling.s.connect(falling.g); falling.s.start(0, .25);
     }
-    if (on !== fallingOn) { fallingOn = on; falling.g.gain.setTargetAtTime(on ? .45 : 0, ac.currentTime, on ? .03 : .07); }
+    if (on !== fallingOn) { fallingOn = on; falling.g.gain.setTargetAtTime(on ? .45 * save.ve / 100 : 0, ac.currentTime, on ? .03 : .07); }
   } catch (e) { /* sem som, o jogo segue */ }
 }
 // o aviso de atualização fica 5 s na tela antes de dar lugar à instrução da fase
 let hold = 0;
 const say = t => {
   const m = $('msg'), old = m.textContent; m.textContent = t;
-  if (t.startsWith('Jogo atualizado')) { hold = performance.now() + 5000; setTimeout(() => { if (m.textContent === t) m.textContent = old; }, 5000); }
+  if (t.startsWith('Jogo atualizado')) { $('mNote').textContent = t; hold = performance.now() + 5000; setTimeout(() => { if (m.textContent === t) m.textContent = old; }, 5000); }
 };
 function reset() {
   setPalette(LEVEL.pal);
@@ -524,7 +1472,7 @@ function reset() {
     const h = c.dir & 1; c.x = LX + (c.gx + (h ? c.len / 2 : .5)) * C; c.y = LY + (c.gy + (h ? .5 : c.len / 2)) * C;
     c.a = [-Math.PI / 2, 0, Math.PI / 2, Math.PI][c.dir]; c.z = 1; c.bump = 0; c.flash = 0; return c;
   });
-  $('over').hidden = true; $('pct').textContent = '0% coletado'; pct = 0; hints = 3; hintLabel(); tip = LEVEL.n === 0 ? 0 : TIPS.length; $('name').textContent = LEVEL.n === undefined ? 'Sua foto' : `Fase ${LEVEL.n + 1}: ${ART[LEVELS[LEVEL.n].key].name}`; say('Toque em um veículo com a frente livre.');
+  $('over').hidden = true; $('pct').textContent = '0% coletado'; pct = 0; $('bar').firstChild.style.width = '0'; $('confetti').replaceChildren(); hints = 3; hintLabel(); tip = LEVEL.n === 0 ? 0 : TIPS.length; $('name').textContent = LEVEL.n === undefined ? 'Sua foto' : `Fase ${LEVEL.n + 1}: ${ART[LEVELS[LEVEL.n].key].name}`; say('Toque em um veículo com a frente livre.');
 }
 // só manda esperar se algum veículo da pista ainda tem o que recolher
 function fullMsg() { const e = exposed(G); return road.some(v => e[v.c]) ? 'Pista cheia: espere um veículo encher.' : 'Pista cheia. Olhe a fileira de baixo!'; }
@@ -573,7 +1521,7 @@ function update(dt) {
     left--; fallingAt = performance.now();
     if (parts.length < 500) parts.push({ x: SX + x * PX, y: SY + GH * PX, car: v, dx: (Math.random() - .6) * carLen(v) * .6, dy: (Math.random() - .5) * 8, v: val, t: 0 });
   });
-  const pc = Math.floor((total - left) / total * 100); if (pc !== pct) $('pct').textContent = (pct = pc) + '% coletado';
+  const pc = Math.floor((total - left) / total * 100); if (pc !== pct) { $('pct').textContent = (pct = pc) + '% coletado'; $('bar').firstChild.style.width = pc + '%'; }
   if (performance.now() >= hold && tip < TIPS.length && moves >= tip && stable && left && road.every(v => v.state === 'load')) { hint(true); say(TIPS[tip++]); }
   if (!left) { if (cars.every(v => v.state === 'gone')) finish(true); }
   else if (stable && track.length >= CFG.max) finish(false);
@@ -584,6 +1532,15 @@ function finish(win) {
   $('oP').textContent = win ? `Toda a areia foi coletada com ${moves} veículos.` : 'Nenhum veículo na pista encontra areia da sua cor na fileira de baixo.';
   const more = win && LEVEL.n < LEVELS.length - 1;
   if (win && LEVEL.n !== undefined) { if (!save.done.includes(LEVEL.n)) save.done.push(LEVEL.n); if (more) save.cur = LEVEL.n + 1; store(); if (!more) $('oP').textContent = 'Era a última fase. Agora experimente uma foto sua.'; }
+  const got = win ? Math.max(1, hints) : 0;
+  $('stars').hidden = !win; $('stars').setAttribute('aria-label', `${got} de 3 estrelas`);
+  [...$('stars').children].forEach((e, i) => e.className = i < got ? 'on' : '');
+  if (win) {
+    if (LEVEL.n !== undefined) { save.stars[LEVEL.n] = Math.max(got, save.stars[LEVEL.n] || 0); store(); }
+    if (got < 3) $('oP').textContent += ' Sem usar dicas, são 3 estrelas.';
+    [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, .22), 130 * i));
+    $('confetti').replaceChildren(...Array.from({ length: 60 }, (_, i) => { const e = document.createElement('i'); e.style.cssText = `left:${Math.random() * 100}%;background:${['#e23b3b', '#ffb81f', '#2f8f3a', '#2f7fd6', '#b657c9'][i % 5]};animation-delay:${Math.random() * .8}s`; return e; }));
+  }
   $('oB').textContent = more ? 'Próxima fase' : win ? 'Jogar de novo' : 'Tentar de novo'; $('oB').onclick = more ? () => goTo(LEVEL.n + 1) : reset; $('over').hidden = false; $('oB').focus();
   (win ? [523, 659, 784, 1047] : [330, 262, 196]).forEach((f, i) => setTimeout(() => beep(f, .22), i * 130));
 }
@@ -705,15 +1662,28 @@ cv.addEventListener('pointerdown', e => {
   const r = cv.getBoundingClientRect(), x = Math.floor(((e.clientX - r.left) / r.width * W - LX) / C), y = Math.floor(((e.clientY - r.top) / r.height * H - LY) / C);
   if (occ[y] && occ[y][x]) tap(occ[y][x]);
 });
-$('bRestart').onclick = reset; $('bLevels').onclick = $('oL').onclick = showLevels; $('bClose').onclick = () => { $('levels').hidden = true; }; $('bHint').onclick = () => hint();
-const soundLabel = () => { $('bSound').textContent = 'Som: ' + (sound ? 'sim' : 'não'); $('bSound').setAttribute('aria-pressed', sound); };
-$('bSound').onclick = () => { sound = !sound; save.quiet = !sound; store(); soundLabel(); playMusic(); };
+$('bRestart').onclick = reset; $('bLevels').onclick = $('oL').onclick = showLevels; $('bHint').onclick = () => hint();
+$('bMenu').onclick = showMenu; $('bPlay').onclick = () => { $('levels').hidden = true; };
+$('bSettings').onclick = () => { eraseLabel(); screen('pSet'); }; $('bHelp').onclick = () => screen('pHelp');
+for (const b of document.querySelectorAll('.back')) b.onclick = showMenu;
+// apagar pede um segundo toque em até 4 segundos
+let erasing = 0;
+const eraseLabel = () => { clearTimeout(erasing); erasing = 0; $('bErase').textContent = 'Apagar progresso'; };
+$('bErase').onclick = () => {
+  if (!erasing) { $('bErase').textContent = 'Toque de novo para apagar tudo'; erasing = setTimeout(eraseLabel, 4000); return; }
+  eraseLabel(); stopPhoto(); save.done = []; save.stars = {}; save.cur = 0; store(); LEVEL = loadLevel(0); reset(); $('bErase').textContent = 'Progresso apagado';
+};
+$('vMusic').value = save.vm; $('vSound').value = save.ve;
+$('vMusic').oninput = e => { save.vm = +e.target.value; store(); if (bandGain) bandGain.gain.value = .55 * save.vm / 100; };
+$('vSound').oninput = e => { save.ve = +e.target.value; store(); }; $('vSound').onchange = () => beep(660, .12);
+const soundLabel = () => { $('bSound').textContent = 'Efeitos sonoros: ' + (sound ? 'sim' : 'não'); $('bSound').setAttribute('aria-pressed', sound); };
+$('bSound').onclick = () => { sound = !sound; save.quiet = !sound; store(); soundLabel(); beep(660, .12); };
 const musicLabel = () => { $('bMusic').textContent = 'Música de fundo: ' + (music ? 'sim' : 'não'); $('bMusic').setAttribute('aria-pressed', music); };
 $('bMusic').onclick = () => { music = !music; save.nomusic = !music; store(); musicLabel(); playMusic(); }; musicLabel();
 sound = !save.quiet; soundLabel();
 // o aparelho só libera o som depois do primeiro toque; fora da tela, tudo para
 addEventListener('click', playMusic); addEventListener('pointerdown', playMusic);
-document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else if (sound) ac.resume(); });
+document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else if (sound || music) ac.resume(); });
 const marksLabel = () => { $('bMarks').textContent = 'Símbolos para daltônicos: ' + (marks ? 'sim' : 'não'); $('bMarks').setAttribute('aria-pressed', marks); };
 $('bMarks').onclick = () => { save.marks = marks = !marks; store(); marksLabel(); draw(); }; marksLabel();
 // a foto é lida só neste aparelho; nada é enviado
@@ -741,7 +1711,7 @@ function makePhoto(d) { // calcula em segundo plano para não travar a tela; se 
   } catch (e) { here(); }
 }
 function loadPhoto(u) {
-  stopPhoto(); photoBusy(true); say('Transformando a foto em areia…');
+  stopPhoto(); photoBusy(true); $('levels').hidden = true; say('Transformando a foto em areia…');
   const im = new Image(), free = () => { if (u.startsWith('blob:')) URL.revokeObjectURL(u); };
   im.onload = () => { const d = usePhoto(im, im.naturalWidth, im.naturalHeight); free(); makePhoto(d); };
   im.onerror = () => { free(); stopPhoto(); say('Não consegui abrir esse arquivo. Use uma foto JPG ou PNG.'); };
@@ -750,7 +1720,7 @@ function loadPhoto(u) {
 $('bPhoto').onclick = () => $('file').click();
 $('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) loadPhoto(URL.createObjectURL(f)); };
 addEventListener('resize', resize);
-reset(); resize();
+reset(); resize(); showMenu();
 let last = performance.now(), acc = 0; const DT = 1 / 60;
 function frame(t) { // para enquanto a lista de fases ou o resultado cobre o jogo
   if ($('levels').hidden && $('over').hidden) { acc += Math.min(.1, (t - last) / 1000); while (acc >= DT) { update(DT); acc -= DT; } draw(); }
