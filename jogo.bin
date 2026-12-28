@@ -1,5 +1,5 @@
-AREIA1 1 4
-LQBwD49x2CnLO7pC3tKTUF05kfKa7GL10JVroNkHfiwHxfjGMBGajjcHYuob/DCsSZlpl3d2DDVXGNuORXUt38pXCeMILv36nqmjUKZU07i9bNdVnycUK+59IU87VJlTUhuIZqKnyfov13W15sPcAeMH8MVETUWDMzP2cOeQUmScC0kIvevAwhsUP45TlmZYU6iSqzgEeMoP5a4wu9bs74dl0/+RSbpwcKnLXd0W/2vtZkQnbM/+8h93AztIRjBGpQgCK49GmqEbJJYXNtzpLJNqDiTA4miHw1chd9cNblpd/hWRen8UbqwcHFcwPDtaUNLzPPhGeSt/8lMwAxubnFcX//NHJon7rxzU/i0jKH1yOF/TgXopxotgDlazHpHkB/NkWf+7y67Qj3Rvu8YiZU1IylO8CrV7M2ghdneTT5uiY+8m9zX4qfI6N4ZNySPR5ngL/fstUSv/PZMpShIN78jjsKnV/StMEbnQXUycqWoE0y/IXc5wuiF3tBtQCzim
+AREIA1 2 4
+tgFZOEwcbAVTcXAU3A04akrcA31oaVzeG9K5JSzPk5tBRtAA01Alk/clqFYbqO5EmPl2VrOc2c0hrgeSda6RMs+kq6//H8tME+WqdMPlH0Qx4O8kPHjFZ3ihY8CtwSvwoH5Kl3rI47XB9IYDeP+NNLMUqYYGe7RzeVy7gpS0xiRmzx5Z5W0zip1VBXpBXgrAT07OQgCkUStqGgtfLvI+RC1/D7nU3iRVfphliK/cZvfrgdzKcnYiKj+MfABw5q8PnSOQaMCzjbv9hcAZbtfEBg0NFxLi0gq8mHLzGz2BEHb0FilRtGR1AYWkmJBnW80CKAwK+axe6PU/totX/JEmyunNmS6FbqFBZhG06qBgrvBpcuryXP00hEeajTfrUN3w3PuyWKO0z0lDE+sNZOnf0f9iyfTZtKTdt8wMOQ6jm8tzSmMEGVkPj68g9rVVU0Mpl2oAKKcACeFs6h3Ohh6nyf54Blg1lvgaHrm93WKT8DVJ2rxQMTUgPMIMzV+ejsji
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -468,7 +468,12 @@ function beep(f, d = .09, type = 'sine', vol = .08) {
     o.connect(a).connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
   } catch (e) { /* sem som, o jogo segue */ }
 }
-const say = t => { $('msg').textContent = t; };
+// o aviso de atualização fica 5 s na tela antes de dar lugar à instrução da fase
+let hold = 0;
+const say = t => {
+  const m = $('msg'), old = m.textContent; m.textContent = t;
+  if (t.startsWith('Jogo atualizado')) { hold = performance.now() + 5000; setTimeout(() => { if (m.textContent === t) m.textContent = old; }, 5000); }
+};
 function reset() {
   setPalette(LEVEL.pal);
   G = LEVEL.pic.slice(); road = []; track = []; puffs = []; parts = []; moves = 0; over = false; stable = true; hintId = -1;
@@ -529,7 +534,7 @@ function update(dt) {
     if (parts.length < 500) parts.push({ x: SX + x * PX, y: SY + GH * PX, car: v, dx: (Math.random() - .6) * carLen(v) * .6, dy: (Math.random() - .5) * 8, v: val, t: 0 });
   });
   const pc = Math.floor((total - left) / total * 100); if (pc !== pct) $('pct').textContent = (pct = pc) + '% coletado';
-  if (tip < TIPS.length && moves >= tip && stable && left && road.every(v => v.state === 'load')) { hint(true); say(TIPS[tip++]); }
+  if (performance.now() >= hold && tip < TIPS.length && moves >= tip && stable && left && road.every(v => v.state === 'load')) { hint(true); say(TIPS[tip++]); }
   if (!left) { if (cars.every(v => v.state === 'gone')) finish(true); }
   else if (stable && track.length >= CFG.max) finish(false);
 }
