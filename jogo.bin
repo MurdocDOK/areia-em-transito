@@ -1,11 +1,11 @@
-AREIA1 6 4
-baFvq2orR/8IW6nPeY2DBmwDjj7he27A1+gGnvgJobIMttjicIN2N8OFhMD7nYQ0Qel77RfYazeobtfxTDFSV7gmyKSfRG1HhO/YD5IkET9asltoW4bdrAtrdAs/fJIhg+wkGxtNS6z9FQONInX3Yi5G5hPm49MsxNAeTePXTvSHl9H4eVFcJjTwpceoYjWHH4PtcnkRS2dWU2lzbKRhj819gGS1oqo+Q4d9bpiX3z0/nzo3IUpkK/mR7ytvVc7ikVOYgJASm8rHP/q/7bweJwb9KrDyxgzj0gBYY4fxfS8M44CCA6RhkoWU8KSMs2WJE/0s60+FY2PYLlHMMOUTT36ia6MYukSokD3hyh1BIOCqDyi3lfgVHFK1na0NdFgV8UmpcCG//1LPT29ut2NaslIRvqsdhKegBeMY+p8RYr6OYPECl+KBjODmyPU5ofirWPEJXJBZmHMhvXTQxED1l1OZN8gw/eVNp6OQHcKwAukCEmiUbFTpeBxIxDriWxgd
+AREIA1 7 4
+Z2+PUNi7YOliiomScw5qofxvdh0vJusauFAby8ivOCjHRHbJD8id/4k8HZbhpjfzw+pU0hVb6lqqnJm2oijRh/XJE4vhlJoXX0vTbLDxiJfCufNkNllhbyS4/c/CUQOUxzHu7aD5LiAoEJMgtycQzpYsuSDKxjiWdqsLkg5Ox+CUcS08DhNohARfZTUO2aam0g385L6dykJNhPp0ptVo5CQwsdDJ3fsssrkyNtu00ePTbZRo4LlsvzPpyWXAYBZeeWjt7O7dji9AZxTZ3K8Hn0fG560X/zePcdP4Uc6wSx+EbtNGxIQGy8AlSD1mj03qftBzdAmNJQ2X2M7HQ3AZY4SzrnXBtox1/+kUzAU7inO5LBrf4VJbD2w5S13i9hiTConAbe/FtSpMrWOST1UCN5xYLpdF6R2J/JvFQXffXMAnC1P7eqH+moHffJUWSSOXCGBoD9nAtuLCHBJy6Sef0Qx+d8L3gkLxxpEP70RbljIZmKPAfvueD/p7oD7s1y59
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Areia em Trânsito</title>
+<title>Dune Haulers</title>
 <meta name="claude:search" content="Jogo de quebra-cabeça em português: um desenho feito de grãos de areia desaba enquanto carros, caminhões e ônibus de cada cor saem de um estacionamento congestionado para recolher a areia. São 50 fases com progresso salvo no aparelho, e o jogador pode usar uma foto própria como fase. Parecido com car jam, bus jam e sand puzzle.">
 <style>
   :root { color-scheme: light; }
@@ -94,7 +94,7 @@ baFvq2orR/8IW6nPeY2DBmwDjj7he27A1+gGnvgJobIMttjicIN2N8OFhMD7nYQ0Qel77RfYazeobtfx
 </style>
 </head>
 <body>
-<header><h1 id="name">Areia em Trânsito</h1><span id="pct">0%</span></header>
+<header><h1 id="name">Dune Haulers</h1><span id="pct">0%</span></header>
 <nav>
   <button id="bMenu">Menu</button>
   <button id="bHint">Dica: 3</button>
@@ -107,7 +107,7 @@ baFvq2orR/8IW6nPeY2DBmwDjj7he27A1+gGnvgJobIMttjicIN2N8OFhMD7nYQ0Qel77RfYazeobtfx
 <div id="over" hidden><div id="confetti" aria-hidden="true"></div><div id="card" role="dialog" aria-labelledby="oT"><div id="stars" role="img"><i>★</i><i>★</i><i>★</i></div><h2 id="oT"></h2><p id="oP"></p><button id="oB">Jogar de novo</button> <button id="oL">Ver fases</button></div></div>
 <div id="levels" hidden>
 <div id="pMenu" class="pane" role="dialog" aria-labelledby="mT">
-  <h2 id="mT">Areia em<b>Trânsito</b></h2><canvas id="mArt" width="180" height="135" aria-hidden="true"></canvas><p id="mStats"></p><p id="mNote" aria-live="polite"></p>
+  <h2 id="mT" lang="en">Dune<b>Haulers</b></h2><canvas id="mArt" width="180" height="135" aria-hidden="true"></canvas><p id="mStats"></p><p id="mNote" aria-live="polite"></p>
   <button id="bPlay">Jogar</button><button id="bLevels">Fases</button><button id="bPhoto">Usar foto</button><button id="bSettings">Configurações</button><button id="bHelp">Como jogar</button>
 </div>
 <div id="pGrid" class="pane" role="dialog" aria-labelledby="lT" hidden><header><h2 id="lT">Fases</h2><button class="back">Voltar</button></header><div id="grid"></div></div>
